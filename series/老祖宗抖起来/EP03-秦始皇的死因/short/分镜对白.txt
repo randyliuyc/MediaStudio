@@ -1,0 +1,26 @@
+# 段落|标注|画面|角色|字幕（/为换行）
+hook|演绎|petition|li|臣有本奏！
+hook|演绎|curtain|zhao|准。
+hook|主持|wide|sima|等等。陛下已经驾崩了。
+hook|主持|sima|sima|我是司马光。车里有人应声，/车外还有一股怪味。
+hook|主持|suspect|sima|谁在替皇帝演戏？/猜猜看。
+hook|演绎|qin|qin|朕都没开口，/你们倒挺忙。
+clue|史载|carriage|sima|《史记》说，百官照常奏事，/车里的宦官代为应允。
+clue|演绎|li|li|外头看，一切照旧。
+clue|演绎|zhao|zhao|闻起来，可不照旧。
+clue|史载|fish|sima|《本纪》说，天热，车里发臭。/于是随从的车载了鲍鱼混味。
+clue|字义|fish|sima|这鲍鱼是腌的咸鱼。/宫里瞒事，路上靠咸鱼打掩护。
+clue|演绎|qin|qin|案还没翻，咸鱼倒先翻身了。
+clue|史载|seal|sima|还有一桩。赵高、李斯和胡亥/合谋伪造诏书，立胡亥为太子。
+clue|演绎|li|li|一句话里三个名字。/你还真一个都没落下。
+turn|主持|docket|sima|有遮掩，也有人得利。/像谋杀吗？先排个顺序。
+turn|史载|route1|sima|秦始皇在平原津得病，/到沙丘平台去世。
+turn|史载|palace|sima|《李斯列传》也记沙丘病重，/给扶苏的信封好了，没送出。
+turn|史载|timeline|sima|秘不发丧、伪造诏书，都在死后。/咸鱼是车队再上路后装的。
+turn|主持|split|sima|鱼能解释怎么瞒死讯。/能证明谁在死前动了手吗？
+turn|演绎|qin|qin|他换的是诏书。/朕的死因，别也替朕写了。
+test|推测|medicine|zhao|那丹药呢？陛下派人求过神药。
+test|推测|medicine|sima|求过药，能证明吃过吗？/陵里的水银，也不是服药记录。
+test|推断|illness|sima|病重去世最贴近记载。/得的什么病，史书没说。
+close|演绎|reaction|qin|那车里替朕应的那一声呢？
+close|主持|verdict|sima|那一声，是在瞒您已经死了。/至于您怎么死的，确切死因未知。

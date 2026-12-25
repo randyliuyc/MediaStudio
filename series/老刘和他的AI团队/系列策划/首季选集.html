@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>老刘和他的 AI 团队 · 首季选集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#222522);font:14px/1.65 var(--font-sans,system-ui),sans-serif;--line:var(--border,#dededb);--s:var(--muted,#f4f5f6);--dim:var(--muted-foreground,#616771);--r:var(--radius,10px);--p:var(--chart-2,#087c77);--d:var(--chart-1,#ba4c26);--o:var(--chart-4,#6455b1)}
+header,.heads,.tag,.who,.nav,.amounts,.choices,summary,.demo{display:flex;align-items:center}
+header{justify-content:space-between;gap:9px;padding:5px 0 12px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(18px,3.8vw,23px);letter-spacing:.025em;line-height:1.4}
+header small{font:600 10px/2 var(--font-mono,monospace);color:var(--dim);letter-spacing:.14em}
+.heads{gap:4px}
+figure{text-align:center;min-width:36px;font-size:11px;color:var(--dim)}
+img{display:block;width:clamp(36px,8.1vw,53px);height:auto;border-radius:50%;margin:auto}
+input{position:absolute;opacity:0;height:1px;width:1px}
+.nav,.choices{gap:5px;flex-wrap:wrap}
+label{border:1px solid var(--line);cursor:pointer;border-radius:24px;display:inline-block;font-size:13px;padding:5px 12px;white-space:nowrap}
+input:focus-visible + label,summary:focus-visible{outline:2px solid var(--ring,#347ad3);outline-offset:1px}
+label:hover,summary:hover{background:var(--accent,#ecf0f4);color:var(--accent-foreground,#1e292d)}
+input:checked+label{background:var(--foreground,#232627);color:var(--background,#fff);border-color:transparent}
+.help{font-size:12px;color:var(--dim);margin:8px 0 2px}
+summary{list-style:none;cursor:pointer;gap:8px;padding:9px 1px;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;color:var(--dim);font-weight:400;font-size:15px}
+details[open]>summary:after{content:"－"}
+.unit{border-top:1px solid var(--line)}
+.unit>.heading{display:flex;align-items:center;gap:8px;border:none;border-radius:0;white-space:normal;margin:0;padding:9px 1px;line-height:1.6}
+.unit input:checked+.heading{background:transparent;color:inherit}
+.unit input:checked+.heading:hover{background:var(--accent,#ecf0f4);color:var(--accent-foreground,#1e292d)}
+.unit>.heading:after{content:"＋";margin-left:auto;color:var(--dim);font-weight:400}
+.unit input:checked+.heading:after{content:"－"}
+.unit>.heading{font-size:15px;line-height:1.65;font-weight:650}
+.n{font:600 12px/1.3 var(--font-mono,monospace);font-variant-numeric:tabular-nums;color:var(--dim);min-width:20px}
+.unit>.heading small{font-size:11px;color:var(--dim);font-weight:400}
+.ep{margin-left:10px;border-top:1px dashed var(--line)}
+.ep>summary{font-size:14px;font-weight:550}
+.tag{font-size:11px;white-space:nowrap;font-weight:500;gap:5px;color:var(--dim)}
+.tag:before{content:"";background:var(--c);width:7px;height:7px;border-radius:50%}
+.p{--c:var(--p)}.d{--c:var(--d)}.o{--c:var(--o)}
+.ep>p,.inside{margin:1px 0 12px 28px;font-size:13px;line-height:1.76}
+.ep em{display:block;color:var(--dim);font-size:12px;font-style:normal;margin-top:4px}
+.test{padding:16px;border-radius:var(--r);background:var(--s);margin-top:10px}
+.test>summary{padding:0;font-weight:650}
+.test p{margin:8px 0;font-size:13px}
+.choices label{padding:4px 10px;font-size:12px}
+.result{display:none}
+.amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amounts b{font-size:25px;line-height:1.4;letter-spacing:.02em;display:block}
+.amounts small{display:block;font-size:12px;color:var(--dim)}
+.test .amounts{padding:12px 0 0}
+.test:has(#hold:checked) .hold,.test:has(#pass:checked) .pass,.test:has(#bad:checked) .bad{display:block}
+main:has(#prod:checked) .ep:not(.p),main:has(#dev:checked) .ep:not(.d),main:has(#orca:checked) .ep:not(.o){display:none}
+main:has(#prod:checked) .unit:not(:has(.p)),main:has(#dev:checked) .unit:not(:has(.d)),main:has(#orca:checked) .unit:not(:has(.o)){display:none}
+main:has(.nav input:not(#all):checked) .unit>.heading{display:none}
+main:has(.nav input:not(#all):checked) .unit{border:0}
+main:has(#all:checked) .unit:not(:has(>input:checked)) .ep{display:none}
+main:has(.nav input:not(#all):checked) .ep{margin-left:0}
+@media(max-width:441px){label{padding:5px 8px;font-size:12px}.nav{gap:4px}
+.unit>.heading{font-size:14px}.ep>summary{font-size:13px}.ep{margin-left:2px}.heads{gap:2px}summary{gap:6px}.unit>.heading small{font-size:10px}}
+.lead{margin:3px 0 15px;border-top:1px solid var(--line)}
+.lead>details{border-bottom:1px solid var(--line)}
+.lead summary{font-weight:650;line-height:1.55;padding:11px 0}
+.lead summary:before{content:"";width:4px;height:17px;flex:none;background:var(--p)}
+.lead>details:nth-child(2) summary:before{background:var(--d)}
+.lead>details:last-of-type summary:before{background:var(--o)}
+.lead details[open]{padding-bottom:10px}
+.lead details details{margin-left:12px;border-top:1px dashed var(--line)}
+.lead details details summary{font-size:13px;padding:8px 0}
+.lead details details summary:before{display:none}
+.lead p{font-size:15px;line-height:1.9;margin:12px 0;max-width:44em}
+.lead small,.lead .turn{color:var(--dim);font-size:12px}
+body{max-width:850px;margin:0 auto;padding:clamp(14px,4vw,38px)}
+header{padding-bottom:20px}header small{letter-spacing:.06em}
+h1{font-size:clamp(20px,4.8vw,31px)}
+.lead>details>summary,.unit>.heading{padding-block:15px}
+.ep>summary{padding-block:12px}.ep>p,.ep em,.test p{font-size:14px}
+.lead p{max-width:none}.help{margin-bottom:16px}
+.caption{line-height:1.8;font-size:14px;color:#38453f;margin-bottom:22px}
+@media(max-width:500px){.heads figure{min-width:29px}.heads img{width:30px}.ep>p{margin-left:5px}.heads{gap:2px}.heading small{white-space:nowrap}header small{font-size:9px}.unit>.heading{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><small>第一季 ／ 五章十六集 · 2026.12.25</small><h1>老刘和他的 AI 团队</h1></div>
+<div class="heads">
+<figure><img alt="萧何，赭黄底，文冠" src="分集资料/laoliu-593-xiaohe.png"/><figcaption>萧何</figcaption></figure>
+<figure><img alt="韩信，朱红底，武盔" src="分集资料/laoliu-593-hanxin.png"/><figcaption>韩信</figcaption></figure>
+<figure><img alt="张良，青绿底，白衣" src="分集资料/laoliu-593-zhangliang.png"/><figcaption>张良</figcaption></figure>
+</div></header><p class="caption">我写过程序，做过项目经理，也带过团队。这一次，我想把工厂里的经验做进软件，看看自己还得重新学些什么。</p>
+<div class="lead">
+<details><summary>全系列序言　这一次，轮到我自己了</summary>
+<small>老刘第一人称试读稿 · 约 4～5 分钟 · 放在第 01 集片头</small>
+<p>我叫老刘。做企业信息化快三十年了。我写过程序，当过项目经理，后来也带团队、管企业。</p>
+<p>这些年，我一直在帮工厂琢磨一件事。原来这么干的活儿，有了新的技术，能不能换个更好的干法？</p>
+<p>现在，轮到我自己了。</p>
+<p>以前我自己写程序，后来我带着人写。今天，AI 也能写了。我这快三十年攒下来的经验，哪些更有用了？哪些反倒得放下？</p>
+<p>有人把这一轮 AI 带来的变化，比作人类用上了电，有人说像当年有了计算机。我自己有个感觉，它的影响可能还要大。说不定，将来我们回过头来看，会觉得这是一次像从农业社会走向工业社会那样大的转变。</p>
+<p>我很看好这场变革。它会改变生产力，也会改变生产关系。就拿我自己来说，过去一件事要几个人配合着做，现在有些活儿，我可以带着几个 AI 一起试了。写程序的人、管项目的人、带团队的人，各自该干什么？最后谁对交出去的东西负责？</p>
+<p>有些岗位已经受到了冲击。一个人干了十几年、几十年的工作，突然发现 AI 也能干了，他担心今后的日子怎么过，我能理解。</p>
+<p>有人觉得，往后什么工作都会被替代，大家都得失业。也有人觉得，生产出来的东西极大丰富了，人人自然就能有高收入、高福利。我觉得，这两种看法都把话说得太满了。</p>
+<p>有一件事我想得挺清楚。这场变化，我躲不开。我得亲自下场，看看过去这将近三十年积累的经验，哪些还能用，哪些得重新学。</p>
+<p>我手里正好有件一直想做的事。过去我们做 TotalLINK，跟着一家家企业去解决具体问题。有些想法，当年受人手限制，没能做得那么透。现在我想带着 AI 团队，把这些年积累的经验做进一套适合中小制造企业的管理软件，叫 TotalLINKSuite。</p>
+<p>这就是《老刘和他的 AI 团队》的由来。</p>
+<p>这个系列最早做了几版样片。我看完总觉得可惜。几句话就把一件事讲完了，可当初为什么这么选？另一个办法当时为什么也有道理？后来是谁说服了谁？这些最值得跟同行聊的东西，给剪掉了。</p>
+<p>所以我想，咱们就像记一段历史一样，把这个过程好好留下来。</p>
+<p>做企业软件的朋友，可以跟我到车间里看一看，两张订单是怎么变成一套排产设计的。正在用 AI 做开发的朋友，可以看看我怎么选技术、怎么派活、怎么验收，又为什么干到一半，我亲自叫了停。</p>
+<p>想自己动手的，咱们就打开 Orca，一起组支小队。给每个成员定职责、起名字、画头像，再交给他们一件真能检查结果的事。</p>
+<p>做成了的，咱们看结果。走过弯路的，我把当时怎么想的也讲出来。还没试过的，咱们先记着，等试过了再回来看。</p>
+<p>我也是个正在学的人。我愿意把自己当成一个活生生的例子。哪怕你跟我做的工作完全不同，看完以后，能想到自己手上有一件事，明天可以换个办法试试，我就觉得这套片子值得做。</p>
+<p>能赶上这么一个大变革的时代，我特别激动，也特别荣幸。我也想做整个洪流中的一滴水，为这场变革做一点小小的贡献。</p>
+<p>这是我的一个理想，也是我的一份执着。</p>
+<p class="turn">〔片名后，桌上出现两张示意订单〕</p><p>咱们就从我当年在一家色纺企业碰到的问题讲起。我先请你帮我排两张订单。</p></details>
+<details><summary>第 08 集　我认同土豆姐的理念，为什么还要自己做取舍？</summary>
+<p>AI 告诉我，工作台改好了。测试有记录，截图一共八张。你觉得这次交付，我可以收了吗？</p><p><strong>我这边碰到的问题特别简单。我打不开它。</strong></p>
+<p>你要问按钮放得对不对、页面排得清不清楚，截图能帮上忙。你要问我晚一点回来，能不能打开这个版本亲手试一遍，哪张截图能回答？</p>
+<p class="turn">先替下面三个问题选一种证据，再点开看。</p>
+<details><summary>①　我只改供应商名称，为什么还要看账期？</summary><p>两个人先后编辑时，旧档案可能把另一个人刚改好的账期覆盖掉。验证时把“应当改变”和“绝不能跟着变”都写下来，保存以后再读一遍。该场景来自隔离测试库的返修记录。</p></details>
+<details><summary>②　移动一个按钮，要跑三组盲评吗？</summary><p>先在不同屏宽下核对位置、可见性、操作与权限。三组盲评用来比较不同说明对 AI 完成任务的帮助。先想清要作哪个决定，再选证据。</p></details>
+<details><summary>③　每项验收都要从头再做一遍吗？</summary><p>先检查现有证据是否对应本次版本、覆盖这次风险。证据冲突或缺失时补验，关键业务保留独立复核。问答、布局和数据写入适用的材料不同。</p></details>
+<small>历史回顾与教学演示分开。完整专题稿附两段跟做提问和材料出处。</small></details>
+<details><summary>取材簿　从日常会话里找下一期</summary>
+<p><strong>只点了一下停用，为什么还要核重量？</strong> 一份物料档案只变了状态，未编辑的高精度重量末位也变了。给验收表加一栏“必须保持原样的字段”。</p>
+<p><strong>数据保护住了，人为什么还不能继续干活？</strong> 切换公司时，先验证不会把草稿写错地方，再检查迟迟等不到结果时，用户有没有恢复操作的办法。</p>
+<p><strong>同一个问题连续退回几次，要不要换人？</strong> 每次检查是否排除了一个可能，是否有下一步能验证的假设。把有进展的排查和重复尝试分开。</p>
+<small>前两条来自隔离环境的验证。后一条是团队的介入原则，不能据此声称换人更快。</small>
+</details></div>
+<main>
+<div class="nav" role="group" aria-label="按学习方向查找选集">
+<input id="all" type="radio" checked="checked" name="way"/><label for="all">顺着看 16</label>
+<input id="prod" type="radio" name="way"/><label for="prod">产品设计 5</label>
+<input id="dev" type="radio" name="way"/><label for="dev">带队开发 6</label>
+<input id="orca" type="radio" name="way"/><label for="orca">Orca 实操 5</label>
+</div>
+<p class="help">点章节或集名看选题和练习。最下方可以试算一道生产题。</p>
+<section class="unit"><input type="checkbox" id="unit1" checked/><label for="unit1" class="heading"><span class="n">壹</span>车间里的两张订单<small>01 – 04</small></label>
+<details class="ep p"><summary><span class="n">01</span><span class="tag">产品</span>两张订单，为什么要先合后分？</summary>
+<p>前纺条件相容，做到粗纱再按纱支分流。保留两张来源单，分清生产任务与机台排程。<em>带走一张从需求、工序到交付的关系图。</em></p></details>
+<details class="ep d"><summary><span class="n">02</span><span class="tag">带队</span>AI 建议先验一张单，我为什么没同意？</summary>
+<p>一张单可以先查投料与报工。两张单才能追问合做后数量怎么分回去。还要单独验一道工序分给多台机器。<em>带走第一轮验收表。这一段只确认了验证范围。</em></p></details>
+<details class="ep o"><summary><span class="n">03</span><span class="tag">Orca</span>我要组支小队，先把哪件事交给谁？</summary>
+<p>拿上集的验收表，在练习项目里写职责、交付物、请示条件。让负责人安排一次只读走查，再找人独立复核。<em>带走可套用的角色说明和派工消息。按后来的分工做教学复演。</em></p></details>
+<details class="ep o"><summary><span class="n">04</span><span class="tag">Orca</span>我给 AI 起了名字，还画了头像</summary>
+<p>从 12 月 24 日原话和上方三张原头像出发。拍一次起名、写提示词、选图、换图、核对小圆头像的过程。<em>带走“姓名 · 职责”命名表和一份可替换的绘图提示词。</em></p></details>
+</section>
+<section class="unit"><input type="checkbox" id="unit2"/><label for="unit2" class="heading"><span class="n">贰</span>一套系统的边界<small>05 – 07</small></label>
+<details class="ep p"><summary><span class="n">05</span><span class="tag">产品</span>工厂已经有 ERP，为什么还需要我这套？</summary><p>回到已有系统的工厂，问谁管主数据、谁排产、谁回写。把计划中的模拟回执与真实接入分开。<em>带走两套系统的数据分工表。</em></p></details>
+<details class="ep d"><summary><span class="n">06</span><span class="tag">带队</span>我说 Linux 也可以，方案里怎么只剩一种？</summary><p>数据库改选，两条原批注与三个建表模板的临时库执行回报。同一天的组件库比较却保留原方案。<em>带走选型记录和影响清单。</em></p></details>
+<details class="ep p"><summary><span class="n">07</span><span class="tag">产品</span>同一家公司，同一种料，均价算几个？</summary><p>两地进价不同，按公司与按地点分别算一遍。回到单据为什么要记地点。<em>带走一张两地计价例题。</em></p></details>
+</section>
+<section class="unit"><input type="checkbox" id="unit3"/><label for="unit3" class="heading"><span class="n">叁</span>从提高要求到全面停工<small>08 – 10</small></label>
+<details class="ep d"><summary><span class="n">08</span><span class="tag">带队</span>我认同土豆姐的理念，为什么还要自己做取舍？</summary><p>八张截图和一个打不开的预览，带我们回到采购收货、退货与两份提示词。对照别人的建议、业务风险和真正需要的证据。<em>带走四类验证取舍表和开工、交付两段练习。</em></p></details>
+<details class="ep d"><summary><span class="n">09</span><span class="tag">带队</span>12 月 22 日，我让团队停了下来</summary><p>生成、盘查、收尾工具越来越多。保留停工前的观察，翻到当晚指令，再翻到事后清点。<em>带走两次盘点的时间线。</em></p></details>
+<details class="ep o"><summary><span class="n">10</span><span class="tag">Orca</span>一个助手开三个会话，怎么查同一笔改动？</summary><p>用脱敏期初导入记录，在分支、合并请求、工作区三张表中找同一笔工作。<em>带走三份只读核查提问和一张汇总表。</em></p></details>
+</section>
+<section class="unit"><input type="checkbox" id="unit4"/><label for="unit4" class="heading"><span class="n">肆</span>重新分工，再把业务走一遍<small>11 – 13</small></label>
+<details class="ep d"><summary><span class="n">11</span><span class="tag">带队</span>缺料转采购，谁把整条流程验一遍？</summary><p>计划员勾选确认后，再确认一次。让实现者、联调人、负责人和独立复核人各说应提交什么证据。<em>带走一张验收分工表。防重复是待验要求。</em></p></details>
+<details class="ep p"><summary><span class="n">12</span><span class="tag">产品</span>一件都不能发，怎么只建议再做 40 件？</summary><p>区分待检、可发和在制，切换下方的检验结果，观察计划员与仓库的答案。<em>带走一组业务验算题。</em></p></details>
+<details class="ep o"><summary><span class="n">13</span><span class="tag">Orca</span>两个会话，怎样认准同一条决定？</summary><p>一边算补产，一边核发货。两边查同一份决定，换会话再让负责人复述规则和依据。<em>带走记忆、事项和本次会话的分工示例。</em></p></details>
+</section>
+<section class="unit"><input type="checkbox" id="unit5"/><label for="unit5" class="heading"><span class="n">伍</span>我亲手验收以后<small>14 – 16</small></label>
+<details class="ep p"><summary><span class="n">14</span><span class="tag">产品</span>这两排金额，原来是我让它这么放的</summary><p>从原币与本位币对齐，到同币且三项金额齐全、逐项相同才合并。用同币异额的模拟反例检查公共组件。<em>带走金额显示条件表。</em></p></details>
+<details class="ep d"><summary><span class="n">15</span><span class="tag">带队</span>512 项前端测试通过，为什么还得退回？</summary><p>重看第一轮复验查出的大小写差异，跟着同一批证据走到修复、再验和开发分支推送。<em>带走一张“换个条件再试”的复验单。</em></p></details>
+<details class="ep o"><summary><span class="n">16</span><span class="tag">Orca</span>过几天再问 AI，怎样查清究竟交到了哪一步？</summary><p>从事项查到交付回报，核对体验、复验、推送、合并和上线。换个会话再查一遍。<em>带走一条可复用的交付追问。未验证的格子留空。</em></p></details>
+</section>
+</main>
+<details class="test" id="demo" open><summary>试做第 12 集　这批货检完了，数字怎么变？</summary>
+<p>订单还欠 100 件。已安排的 60 件中，20 件尚未完工，40 件等检验。无其他库存、占用或供给。切换这 40 件的状态。</p>
+<div class="choices" role="group" aria-label="选择检验状态">
+<input type="radio" id="hold" name="s" checked="checked"/><label for="hold">还在待检</label>
+<input type="radio" id="pass" name="s"/><label for="pass">放行入库</label>
+<input type="radio" id="bad" name="s"/><label for="bad">全部报废</label></div>
+<div aria-live="polite">
+<div class="result hold"><div class="amounts"><div><small>仓库现在能发</small><b>0 件</b></div><div><small>计划建议新增生产</small><b>40 件</b></div></div><p>100 − 20 在制 − 40 待检 = 40。待检品不能发货，先把这一部分的补产建议缓下来。</p></div>
+<div class="result pass"><div class="amounts"><div><small>仓库现在能发</small><b>40 件</b></div><div><small>计划建议新增生产</small><b>40 件</b></div></div><p>100 − 20 在制 − 40 可用 = 40。原来待检的这批现在只在可用库存里算一次。</p></div>
+<div class="result bad"><div class="amounts"><div><small>仓库现在能发</small><b>0 件</b></div><div><small>计划建议新增生产</small><b>80 件</b></div></div><p>100 − 20 在制 = 80。报废品不能补上订单，之前暂缓的 40 件也要重新考虑。</p></div>
+</div>
+<small>按 12 月 23 日规则推演，仅示意同一笔订单。没有运行 ERP。</small>
+</details>
+</body>
+</html>

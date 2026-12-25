@@ -1,0 +1,13 @@
+{
+  "model": "qwen-audio-3.1-tts-flash",
+  "input": {
+    "voice": "longsanshu_v3.1",
+    "instruction": "用标准普通话，以沉稳温和的男中低音讲人文纪录片。像在展厅陪一位观众看器物，语气自然克制，咬字清楚，提问略带好奇，短暂停顿，句尾自然收住。",
+    "format": "wav",
+    "sample_rate": 24000,
+    "rate": 1.0,
+    "pitch": 1.0,
+    "volume": 50,
+    "enable_aigc_tag": true
+  }
+}

@@ -1,0 +1,23 @@
+《古物是怎么做出来的》第一集《瓷瓶里的鱼为什么会游》私下审看版
+
+Orca worker-show 的 runtime.source 为 admitted，model 为 gpt-6.3-astra，effort 为 high。配置和运行记录均未显示 speed，无法核实 Standard。未调整任何设置。
+
+成片与声音
+视频 1080×1920，9:16，H.264 yuv420p BT.709，25 fps，1125 帧。音频 AAC 48 kHz 单声道。两轨从 0 开始，各 45.000 秒。整体 -18.3 LUFS，真峰值 -4.1 dBFS。竖版封面 PNG 1080×1920。
+本机 Tingting 普通话语音，191 语速，按句合成。听校后重写并重录了镂空和左右鱼头提示。用成片 AAC 解码分段听完，另听了 13.90–18.00 及 28.40–33.20 秒跨段处，未发现错读、断字或削波。尾句在 43.37 秒结束，余下是原创合成音符收尾。合成语音仍有机器感。本版仅供私下审看，若用于公开传播建议换录真人旁白或另确认语音使用范围。配文列示的 CC BY 许可仅针对馆图和馆方说明。
+简体字幕随同一份 cue.json 逐句烧录，提前约 60 毫秒显示，尾部最多延长 230 毫秒且不与下一句重叠。最长 780 像素，中心 y=1607。片尾正式器名和馆方署名保留原字形。真品两处标注在 37.53 秒撤下，到 39.72 秒留出约 2.19 秒看细节。
+
+来源及改动
+国立故宫博物院故瓷017646N000000000，清乾隆《霽青描金游魚轉心瓶》。指定藏品页未列制作者，不推断个人作者。结构说明只按指定藏品记录。馆方直接图像请求返回 403，未使用需验证的下载接口。实际用图为 Wikimedia Commons 的馆图转载，非从馆站直下。转载页列数字典藏旧址 https://digitalarchive.npm.gov.tw/Antique/Content?uid=2&Dept=U 和 CC BY 4.0。上传者 Dk55547。PNG 内嵌原始档名 K1B017646N000000000PAB.tif，与馆号和记录相符。读取 tiff:artist、tiff:copyright 按 Big5 还原，分别为黨若洪、國立故宮博物院，详见 metadata.txt。本站资料原链接、转载页、授权链接和变更说明见成片目录发布配文。
+实际用图 npm.png 2124×2832，原文件地址 https://upload.wikimedia.org/wikipedia/commons/e/ef/%E9%9C%BD%E9%9D%92%E6%8F%8F%E9%87%91%E6%B8%B8%E9%AD%9A%E8%BD%89%E5%BF%83%E7%93%B6.png
+按源图标记 Adobe RGB (1998) 转 sRGB，缩放、裁切、推拉、上下边缘渐变和局部边缘延展、叠加文字与指示线。动画单独绘制，并非实物转动录像或精确复原。内胆与瓶颈纹样共用一个角度变量，鱼草绘在内胆曲面上，外壳及孔沿固定。没有推断内部装配。开场与特写采用简化正视窗形，比例、纹样、转速均为讲解示意。
+ 
+证据
+probe.json、decode.status、decode.log、loudness.log、sha256.txt、timings.log、decoded.jpg、check.log、windowcheck.log。已目检实际封面与成片 24 张抽帧，按 check.log 时间从左至右、从上至下。对比 18、19.6、21 秒的瓶颈、肩部、内胆及 24.5–30.48 秒各窗内外区域。check.log 的原始红色阈值会包含固定金边，故另以 windowcheck.py 排除静态金边和孔沿 4 像素色度过渡区，逐帧验证近景 593–777 帧，窗外变化红色像素峰值 0。26.48–29.64 秒能检出通过窗口的鱼纹。帧差仅作复核，结合画面与投影逻辑判断。
+ 
+复核时在成片目录将视频文件名代入以下命令
+ffprobe -v error -show_streams -show_format -of json '瓷瓶里的鱼为什么会游.mp4'
+ffmpeg -nostdin -v error -xerror -i '瓷瓶里的鱼为什么会游.mp4' -map 0:v -map 0:a -f null -
+ffmpeg -hide_banner -nostats -i '瓷瓶里的鱼为什么会游.mp4' -af ebur128=peak=true -f null -
+ffmpeg -ss 26.6 -i '瓷瓶里的鱼为什么会游.mp4' -frames:v 1 '26.6.png'
+原工作目录 /private/tmp/porcelain-fish-06232。校验表中的 review.mp4 和 cover.png 对应成片目录更名后的同一文件。没有向外部上传或发布。

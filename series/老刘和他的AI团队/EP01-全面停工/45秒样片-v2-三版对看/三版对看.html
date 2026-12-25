@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>老刘和他的 AI 团队 · 第一期选片</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;background:#101820;color:#f4efdf;font-family:system-ui,sans-serif;max-width:1490px;padding:3vw}header{display:flex;gap:14px;align-items:baseline;justify-content:space-between}h1{font-size:clamp(21px,2vw,32px);font-weight:610;margin:0 0 24px}header p{color:#c8bcab;font-size:14px;margin:0 0 20px}main{display:grid;grid-template-columns:minmax(0,3fr) minmax(285px,1fr);gap:2.4vw;align-items:start}video{width:100%;display:block;aspect-ratio:16/9;background:black}aside{display:grid;gap:15px}button{cursor:pointer;background:#18242f;color:inherit;border:1px solid #324350;padding:12px;display:grid;grid-template-columns:34% auto;text-align:left;align-items:center;gap:6px 12px;font:inherit;font-weight:600;border-radius:5px}button:hover,button[aria-pressed=true]{border-color:#f4ae56;background:#2a3234}button[aria-pressed=true] span{color:#ffbe6a}button img{width:100%;grid-row:1/3}small{color:#bdd0d6;font-size:13px;font-weight:400;line-height:1.55}a{color:#eadbba;text-decoration:underline}footer{margin-top:17px;color:#b7c1c7;display:flex;justify-content:space-between;font-size:14px;gap:9px}label{cursor:pointer} @media(max-width:850px){main{display:block}aside{margin-top:20px}header,footer{flex-wrap:wrap}button{grid-template-columns:25% auto}}</style>
+<header><h1>老刘和他的 AI 团队</h1><p>第一期　／　开场样片　·　每版 45 秒</p></header>
+<main><section><video controls playsinline preload="metadata" poster="工程/选片-C.jpg" src="C-连环画自述-带队这件事我得重新学.mp4"></video><footer><label><input type="checkbox" id="sync"> 切换时保留当前进度</label><a href="C-连环画自述-带队这件事我得重新学.mp4">单独打开 C 版</a></footer></section><aside><button type="button" data-file="A-车间纪实-两张订单能一起做吗.mp4" data-version="A" aria-pressed="false"><img alt="" src="工程/选片-A.jpg"><span>A　车间纪实</span><small>两张订单，能不能一起做？</small></button><button type="button" data-file="B-动画拆解-两边都能用为什么还要查.mp4" data-version="B" aria-pressed="false"><img alt="" src="工程/选片-B.jpg"><span>B　动画拆解</span><small>两个功能都能用，还担心什么？</small></button><button type="button" data-file="C-连环画自述-带队这件事我得重新学.mp4" data-version="C" aria-pressed="true"><img alt="" src="工程/选片-C.jpg"><span>C　连环画自述</span><small>带了这么多年团队，为什么要重新学？</small></button><small>内部试看，普通话男声为 AI 试配。车间、人物、单据和程序均为示意。</small></aside></main>
+<script>
+const player=document.querySelector('video'),buttons=document.querySelectorAll('button'),link=document.querySelector('a')
+buttons.forEach(b=>b.onclick=()=>{
+ const t=document.getElementById('sync').checked ? player.currentTime:0
+ for(const item of buttons)item.setAttribute('aria-pressed',String(item===b))
+ link.href=b.dataset.file
+ link.textContent='单独打开 '+b.dataset.version+' 版'
+ player.poster='工程/选片-'+b.dataset.version+'.jpg'
+ player.src=b.dataset.file
+ player.currentTime=t
+ player.play().catch(()=>{})
+})
+</script></html>
