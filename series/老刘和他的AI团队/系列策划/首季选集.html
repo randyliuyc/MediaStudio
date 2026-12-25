@@ -42,6 +42,10 @@ details[open]>summary:after{content:"－"}
 .p{--c:var(--p)}.d{--c:var(--d)}.o{--c:var(--o)}
 .ep>p,.inside{margin:1px 0 12px 28px;font-size:13px;line-height:1.76}
 .ep em{display:block;color:var(--dim);font-size:12px;font-style:normal;margin-top:4px}
+.order-table{border-collapse:collapse;width:100%;margin:8px 0;text-align:left}
+.order-table caption{text-align:left;color:var(--dim);padding-bottom:4px}
+.order-table th,.order-table td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.order-flow p{margin:8px 0}
 .test{padding:16px;border-radius:var(--r);background:var(--s);margin-top:10px}
 .test>summary{padding:0;font-weight:650}
 .test p{margin:8px 0;font-size:13px}
@@ -83,16 +87,17 @@ h1{font-size:clamp(20px,4.8vw,31px)}
 </style>
 </head>
 <body>
-<header><div><small>第一季 ／ 五章十六集 · 2026.12.25</small><h1>老刘和他的 AI 团队</h1></div>
+<header><div><small>第一季 ／ 五章十六集 · 2026.12.26</small><h1>老刘和他的 AI 团队</h1></div>
 <div class="heads">
 <figure><img alt="萧何，赭黄底，文冠" src="分集资料/laoliu-593-xiaohe.png"/><figcaption>萧何</figcaption></figure>
 <figure><img alt="韩信，朱红底，武盔" src="分集资料/laoliu-593-hanxin.png"/><figcaption>韩信</figcaption></figure>
 <figure><img alt="张良，青绿底，白衣" src="分集资料/laoliu-593-zhangliang.png"/><figcaption>张良</figcaption></figure>
 </div></header><p class="caption">我写过程序，做过项目经理，也带过团队。这一次，我想把工厂里的经验做进软件，看看自己还得重新学些什么。</p>
 <div class="lead">
-<p>《这一次，轮到我自己了》 <a href="序章-这一次轮到我自己了-纪录片分镜文稿-试读版.md">纪录片分镜试读版</a> · <a href="序章-纪录片声音分工试读稿.md">纪录片分声试读稿</a> · <a href="序章旁白-这一次轮到我自己了-口播校订稿V2.1.md">V2.1 原始定稿</a> · 老刘于 2026 年 12 月 25 日选定 V2.1</p>
+<p>《这一次，轮到我自己了》 <a href="序章-这一次轮到我自己了-产品定位与时代见证增补试读稿-多张色纺订单修订版.md">增补试读稿 · 多张色纺订单修订版</a> · 24 段，预计 06:29，待讨论</p>
 <details id="序章早期试读"><summary>早期试读存档　这一次，轮到我自己了</summary>
 <small>原试读安排 · 约 4～5 分钟 · 放在第 01 集片头</small>
+<p>旧稿参考 · <a href="序章-这一次轮到我自己了-产品定位与时代见证增补试读稿.md">原 24 段增补稿</a> · <a href="序章-这一次轮到我自己了-纪录片分镜文稿-试读版.md">原 21 段分镜稿</a> · <a href="序章-纪录片声音分工试读稿.md">原分声试读稿</a> · <a href="序章旁白-这一次轮到我自己了-口播校订稿V2.1.md">V2.1 原始定稿</a> · <a href="第01集-两张色纺订单-试拍分镜建议.md">第 01 集原四镜稿</a></p>
 <p>我叫老刘。做企业信息化快三十年了。我写过程序，当过项目经理，后来也带团队、管企业。</p>
 <p>这些年，我一直在帮工厂琢磨一件事。原来这么干的活儿，有了新的技术，能不能换个更好的干法？</p>
 <p>现在，轮到我自己了。</p>
@@ -135,13 +140,29 @@ h1{font-size:clamp(20px,4.8vw,31px)}
 <input id="orca" type="radio" name="way"/><label for="orca">Orca 实操 5</label>
 </div>
 <p class="help">点章节或集名看选题和练习。最下方可以试算一道生产题。</p>
-<section class="unit"><input type="checkbox" id="unit1" checked/><label for="unit1" class="heading"><span class="n">壹</span>车间里的两张订单<small>01 – 04</small></label>
-<details class="ep p"><summary><span class="n">01</span><span class="tag">产品</span>两张订单，为什么要先合后分？</summary>
-<p>前纺条件相容，做到粗纱再按纱支分流。保留两张来源单，分清生产任务与机台排程。<em>带走一张从需求、工序到交付的关系图。</em></p></details>
+<section class="unit"><input type="checkbox" id="unit1" checked/><label for="unit1" class="heading"><span class="n">壹</span>车间里的多张订单<small>01 – 04</small></label>
+<details class="ep p" id="ep01"><summary><span class="n">01</span><span class="tag">产品</span>多张色纺订单，哪一步才分开？</summary>
+<p>假如客户只改了外箱上的一张标签，前面那批棉花也得重新排吗？从一叠匿名订单里取四张，看看各单在哪道工序才分开。</p>
+<div class="inside order-flow">
+<p><strong>共用前纺</strong>　核对配方、原料和批次约束、工艺、粗纱规格、交期与产能后，相容的订单从拌棉（混棉），经梳棉、并条等，合排合做到粗纱。各单来源保留，原料按批次约束管理。</p>
+<table class="order-table">
+<caption>流程示意 · 同色、同规格粗纱卷装分配给三档细纱任务</caption>
+<thead><tr><th scope="col">订单来源</th><th scope="col">细纱任务</th><th scope="col">发货前怎样区分</th></tr></thead>
+<tbody>
+<tr><th scope="row">甲</th><td>第一档纱支</td><td>按甲单要求包装</td></tr>
+<tr><th scope="row">乙</th><td>第二档纱支</td><td>按乙单要求包装</td></tr>
+<tr><th scope="row">丙</th><td rowspan="2">第三档纱支，丙、丁的成纱和筒装相同</td><td>丙单外箱标签</td></tr>
+<tr><th scope="row">丁</th><td>丁单外箱标签</td></tr>
+</tbody>
+</table>
+<p>先只改丁单的外箱标签，再试试同色但配比不同。哪一步会变？若要求换筒管或改筒重，要在络筒前核对。</p>
+<p>若从头按成品逐单排，计划员还得汇总前纺需求、协调机台和交期，完工后再按单分摊和核对报工。试着沿“订单来源 → 生产任务 → 机台排程”把各单的数量对回去。图表供练习，排程与报工回写均待验证。</p>
+<p><a href="第01集-多张色纺订单-四镜试拍分镜修订版.md">第 01 集四镜修订版</a> · <a href="分集资料/首章与跟做练习.md">首章与跟做练习</a> · <a href="史料/多张色纺订单-业务核对与拍摄依据.md">业务核对与拍摄依据</a></p>
+</div></details>
 <details class="ep d"><summary><span class="n">02</span><span class="tag">带队</span>AI 建议先验一张单，我为什么没同意？</summary>
-<p>一张单可以先查投料与报工。两张单才能追问合做后数量怎么分回去。还要单独验一道工序分给多台机器。<em>带走第一轮验收表。这一段只确认了验证范围。</em></p></details>
+<p>一张单可以先查投料与报工。用多张订单，才能验共用工序后数量怎样逐单核对与回写。还要单独验一道工序分给多台机器。<em>带走第一轮验收表。这一段只确认了验证范围。</em></p></details>
 <details class="ep o"><summary><span class="n">03</span><span class="tag">Orca</span>我要组支小队，先把哪件事交给谁？</summary>
-<p>拿上集的验收表，在练习项目里写职责、交付物、请示条件。让负责人安排一次只读走查，再找人独立复核。<em>带走可套用的角色说明和派工消息。按后来的分工做教学复演。</em></p></details>
+<p>拿上集的验收表，在练习项目里写职责、交付物、请示条件。让负责人安排一次只读走查，再找人独立复核丁单的配比变化会影响哪些安排。<em>带走可套用的角色说明和派工消息。按后来的分工做教学复演。</em></p></details>
 <details class="ep o"><summary><span class="n">04</span><span class="tag">Orca</span>我给 AI 起了名字，还画了头像</summary>
 <p>从 12 月 24 日原话和上方三张原头像出发。拍一次起名、写提示词、选图、换图、核对小圆头像的过程。<em>带走“姓名 · 职责”命名表和一份可替换的绘图提示词。</em></p></details>
 </section>
