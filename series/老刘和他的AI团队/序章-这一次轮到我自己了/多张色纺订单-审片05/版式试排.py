@@ -13,15 +13,17 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "work"
 OUT = WORK / "版式试排"
-MASTER = WORK / "成片/这一次，轮到我自己了·序章·审片05.mp4"
 ASSETS = WORK / "素材/影像"
 TIMELINE = WORK / "配音/05实际时间轴.json"
-OUTPUT = OUT / "序章05·版式试排·37秒.mp4"
+ORIGINAL_PREVIEW = OUT / "序章05·版式试排·37秒.mp4"
+OUTPUT = OUT / "序章05·版式试排·37秒·校订.mp4"
+PHONE_COMPARISON = OUT / "版式试排·校订前后·手机上下对照·390px.jpg"
 SIZE = 1280, 720
 FPS = 30
 # First and last frame indexes, end exclusive. All offsets refer to review 05.
 EXCERPTS = ((662, 904), (1405, 1525), (4475, 5228))
-PAIRS = (690, 1440, 4530, 4820, 5010, 5160)
+PAIRS = ((126, "原问句 · 00:04.200"), (456, "共用前纺 · 00:15.200"),
+         (960, "回查留白 · 00:32.000"), (1065, "双行字幕 · 00:35.500"))
 
 PAPER, INK, MUTED = "#f4f5f0", "#152c33", "#41585d"
 LINE, BLUE, TEAL = "#bdcbc5", "#245873", "#174941"
@@ -116,8 +118,6 @@ def cap(d, words, *, on_photo=False):
     size = 39 if on_photo else 36
     if any(d.textlength(line, font=font(size)) > 1152 for line in lines):
         raise ValueError(f"Caption exceeds safe width: {words}")
-    if not on_photo:
-        d.line((64, 607, 1216, 607), fill=LINE, width=1)
     step = 47 if on_photo else 44
     top = 680-size-step*(len(lines)-1)
     for i, line in enumerate(lines):
@@ -141,17 +141,23 @@ def meeting(frame, words):
 def title(question, words):
     image = Image.new("RGB", SIZE, "#eff2ec")
     if question:
-        image.paste(photo("meeting", (726, 607), (.55, .53)), (554, 0))
+        photo_bottom = 588 if words in SPLITS else 607
+        picture = photo("meeting", (726, 607), (.55, .53))
+        image.paste(picture.crop((0, 0, 726, photo_bottom)), (554, 0))
     else:
+        photo_bottom = 720
         image.paste(photo("mill", (726, 720), (.76, .52)), (554, 0))
     d = ImageDraw.Draw(image)
-    d.line((553, 0, 553, 607 if question else 720), fill="#8fa69d")
+    rule_bottom = 587 if question and words in SPLITS else photo_bottom
+    d.line((553, 0, 553, rule_bottom), fill="#8fa69d")
     d.line((64, 180, 119, 180), fill=TEAL, width=2)
     badge(d, "AI 情境示意", dark=False)
     if question:
         text(d, (64, 114), "老刘过去常问", 30, True, TEAL)
         for i, line in enumerate(("如何利用新的", "信息技术手段", "帮助企业改善管理？")):
             text(d, (60, 213+75*i), line, 52, True)
+        if words and words not in SPLITS:
+            d.line((64, 607, 1216, 607), fill=LINE, width=1)
         cap(d, words)
     else:
         text(d, (64, 66), "老刘和他的 AI 团队", 27, fill=MUTED)
@@ -244,7 +250,7 @@ def diagram(frame, words):
         initial_source = "工序与追溯示意"
     else:
         heading, detail = "交货时回到四张原单", "沿外箱标签核对每张单的数量"
-        for i, y in enumerate((241, 330, 419, 508)):
+        for i, y in enumerate((259, 342, 425, 508)):
             block(d, (64, y-36, 468, y+36), WASHES[i], WASHES[i])
             block(d, (760, y-36, 1215, y+36), WASHES[i], WASHES[i])
             text(d, (89, y-23), f"外箱标签 {TAGS[i]}", 44, True, COLORS[i])
@@ -271,18 +277,6 @@ def render(frame, cues):
     return diagram(frame, words)
 
 
-def audio_edit():
-    pieces = []
-    for i, (a, b) in enumerate(EXCERPTS):
-        start, end = a*1600, b*1600
-        duration = end-start
-        pieces.append(f"[1:a]aresample=48000,atrim=start_sample={start}:end_sample={end},"
-                      f"asetpts=PTS-STARTPTS,afade=t=in:ss=0:ns=960,"
-                      f"afade=t=out:ss={duration-960}:ns=960[a{i}]")
-    return ";".join(pieces) + ";" + "".join(f"[a{i}]" for i in range(len(pieces))) + \
-        f"concat=n={len(pieces)}:v=0:a=1[a]"
-
-
 def decoded_frame(video, frame):
     output = subprocess.check_output([
         "ffmpeg", "-v", "error", "-ss", f"{frame/FPS:.9f}", "-i", str(video), "-frames:v", "1",
@@ -292,51 +286,35 @@ def decoded_frame(video, frame):
 
 
 def contact_sheet():
-    cells = ("亮底字幕", "片名", "共用前纺", "三路细纱", "丙丁分开贴签", "回查原单")
-    sheet = Image.new("RGB", (820, len(PAIRS)*258+46), PAPER)
-    d = ImageDraw.Draw(sheet)
-    text(d, (10, 15), "审片 05 原版 · 390 px", 18, True)
-    text(d, (420, 15), "版式试排 · 390 px", 18, True)
-    for i, (frame, name) in enumerate(zip(PAIRS, cells, strict=True)):
-        a = 0
-        for start, stop in EXCERPTS:
-            if start <= frame < stop:
-                a += frame-start
-                break
-            a += stop-start
-        y = 46+i*258
-        seconds = frame/FPS
-        text(d, (10, y), f"{int(seconds//60):02d}:{seconds%60:06.3f}  {name}", 16)
-        sheet.paste(decoded_frame(MASTER, frame), (10, y+24))
-        sheet.paste(decoded_frame(OUTPUT, a), (420, y+24))
-    sheet.save(OUT/"手机同帧对照·390px.jpg", quality=94)
-    # A stacked view retains about 390 screen pixels per frame on a phone.
-    phone = Image.new("RGB", (390, len(PAIRS)*500), PAPER)
+    frame_height = 220  # 720p scaled to 390 px at even dimensions.
+    pair_height = (31 + frame_height) * 2
+    phone = Image.new("RGB", (390, len(PAIRS)*pair_height), PAPER)
     d = ImageDraw.Draw(phone)
-    for i, name in enumerate(cells):
-        source_y = 46+i*258
-        y = i*500
-        text(d, (8, y+8), f"{name} · 审片 05 原版", 17, True)
-        phone.paste(sheet.crop((10, source_y+24, 400, source_y+244)), (0, y+31))
-        text(d, (8, y+259), f"{name} · 版式试排", 17, True)
-        phone.paste(sheet.crop((420, source_y+24, 810, source_y+244)), (0, y+280))
-    phone.save(OUT/"手机顺看·390px.jpg", quality=94)
+    for i, (frame, label) in enumerate(PAIRS):
+        y = i*pair_height
+        text(d, (8, y+8), f"{label} · 校订前", 17, True)
+        phone.paste(decoded_frame(ORIGINAL_PREVIEW, frame), (0, y+31))
+        below = y + 31 + frame_height
+        text(d, (8, below+8), f"{label} · 校订后", 17, True)
+        phone.paste(decoded_frame(OUTPUT, frame), (0, below+31))
+    phone.save(PHONE_COMPARISON, quality=94)
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    if not ORIGINAL_PREVIEW.is_file():
+        raise FileNotFoundError("The original 37-second preview supplies the approved audio.")
     data = json.loads(TIMELINE.read_text())
     assert data["fps"] == FPS
     cues = [cue for section in data["sections"] if section["id"] in {"03", "12", "13"}
             for cue in section["cues"]]
     temporary = OUTPUT.with_suffix(".partial.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pixel_format", "rgb24",
-           "-video_size", "1280x720", "-framerate", str(FPS), "-i", "pipe:0", "-i", str(MASTER),
-           "-filter_complex", audio_edit(), "-map", "0:v", "-map", "[a]", "-c:v", "libx264",
+           "-video_size", "1280x720", "-framerate", str(FPS), "-i", "pipe:0",
+           "-i", str(ORIGINAL_PREVIEW), "-map", "0:v", "-map", "1:a:0", "-c:v", "libx264",
            "-preset", "fast", "-threads", "5", "-crf", "18", "-vf", "scale=out_color_matrix=bt709",
            "-pix_fmt", "yuv420p",
-           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a",
-           "aac", "-b:a", "192k", "-movflags", "+faststart", str(temporary)]
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-c:a", "copy", "-movflags", "+faststart", str(temporary)]
     faces()
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         for start, stop in EXCERPTS:
