@@ -374,6 +374,24 @@ func domains(_ p: CGFloat, _ t: CGFloat, _ length: CGFloat) {
     note("独立部署及与已有 ERP 对接待验证")
 }
 func warehouseLane(_ p: CGFloat, _ t: CGFloat, _ length: CGFloat, _ beat: CGFloat) {
+    if t < 0.37 {
+        let travel = ease(t/0.37)
+        scene("blue-tote:3", 1, crop: 0.015)
+        box(0, 0, 1280, 720, fade(ink, 0.71*travel))
+        layer(travel) {
+            canvas.saveGState()
+            canvas.translateBy(x: 626, y: 354)
+            canvas.rotate(by: -0.42)
+            let w = 590 - 116 * travel
+            let h = 392 - 92 * travel
+            box(-w/2,-h/2,w,h,color(66,120,171),26)
+            box(-w/2+18,-h/2+18,w-36,h-36,color(32,65,103),17)
+            box(-w/2+62,-h/2+54,w-124,h-108,color(42,79,116),15)
+            canvas.restoreGState()
+        }
+        badge("AI 画面 · 流程示意")
+        return
+    }
     field("warehouse", p, "采购流程示意")
     let returning = t >= beat
     let left: CGFloat = 240

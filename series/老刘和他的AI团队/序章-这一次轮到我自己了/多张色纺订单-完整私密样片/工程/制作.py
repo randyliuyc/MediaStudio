@@ -47,7 +47,7 @@ CUTS = [
     [(0, "mill-wide"), (.35, "yarn-hands:1"), (.78, "desk-night")],
     [(0, "notebook"), (.27, "check"), (.84, "blue-tote:2")],
     [(0, "keyboard"), (.22, "desk"), (.48, "orders")],
-    [(0, "old-mill:2"), (.32, "preflight"), (.66, "dispatch-roving")],
+    [(0, "spindles"), (.32, "preflight"), (.66, "dispatch-roving")],
     [(0, "desk"), (.25, "plan"), (.48, "product"), (.79, "trace")],
     [(0, "domains")],
     [(0, "blue-tote:2"), (.38, "warehouse"), (.70, "blue-tote:3")],
