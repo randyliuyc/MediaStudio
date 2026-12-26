@@ -132,3 +132,27 @@ func retrospective(_ p: CGFloat, _ t: CGFloat, _ mode: String) {
         text(row.1,710,y+42,24,white)
     }
 }
+
+func concludingWitness(_ mode: String, _ p: CGFloat, _ t: CGFloat) {
+    let selected = ["outro-orders":"mill", "outro-plan":"meeting",
+                    "outro-team":"office","outro-desk":"screen","outro-pause":"office"]
+    photo(selected[mode]!,p,mode == "outro-pause" ? 0.015 : 0.028,-0.30)
+    badge("AI 画面 · 情境示意")
+    if mode == "outro-plan" {
+        box(71,382,535,140,fade(ink,0.96),8)
+        text("这批订单，先核条件再排产",92,429,29,white,strong)
+        for i in 0..<4 { smallKey(i,92+CGFloat(i)*55,459,34) }
+        arrow(314,475,363,475,brass,2)
+        text("保留来源",393,485,26,mist)
+    } else if mode == "outro-team" {
+        box(71,374,546,147,fade(ink,0.96),8)
+        text("带队做软件，任务交回后要核对",92,420,30,white,strong)
+        for (i,name) in ["安排任务","返还产物","核对结果"].enumerated() {
+            let x = 93+CGFloat(i)*170
+            enter(t,0.24+CGFloat(i)*0.60) {
+                text(name,x,481,24,brass,strong)
+                if i < 2 { arrow(x+116,472,x+157,472,brass,2) }
+            }
+        }
+    }
+}

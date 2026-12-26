@@ -43,7 +43,7 @@ CASES = [
     (2,5,260,("shots",("worksite","handoff")),"工地宽景转图纸交接和推车等候，返回开发工位","查安全着装、交接动作及断声"),
     (2,6,310,("shots",("review-wide","review-detail")),"白天会议与蓝箱订单复核，屏面对照原选择、改动与待验问题；全片改亮","对照复盘镜头、全片抽帧、示意角标"),
     (2,7,357,("voice","23-01"),"很幸运、也非常激动，接洪流中的一滴水","核男声明确与字幕一致，删去荣幸"),
-    (2,8,375,("voice","23-03"),"新增完整致谢，再亮第一集标题和箱标问题","核声音、字幕和独立片尾留白"),
+    (2,8,375,("voice","23-09"),"把会详细展开提前作叙事承接，原致谢保留在片尾","核较早的交代与男声致谢，两者各有字幕"),
 ]
 
 
@@ -87,11 +87,19 @@ def images(timeline):
     points = []
     for batch,number,old,reference,change,method in CASES:
         start,end = times(timeline,reference)
-        rows.append(f"| {batch:02d}/{number} | {old//60:02d}:{old%60:02d} | {stamp(start)}–{stamp(end)} | {change} | {method} |")
+        places = f"{stamp(start)}–{stamp(end)}"
+        if (batch,number) == (2,8):
+            a,b = times(timeline,("voice","22-05"))
+            places = f"{stamp(a)}–{stamp(b)}、{places}"
+        rows.append(f"| {batch:02d}/{number} | {old//60:02d}:{old%60:02d} | {places} | {change} | {method} |")
         new = (start+end)/2
         if reference[0] == "all":
             new = 4
         points.append((f"{batch:02d}/{number}",old,new))
+    a,b = times(timeline,("voices",("23-04","23-08")))
+    rows.extend(("", "## 片尾补充", "",
+                 f"{stamp(a)}–{stamp(b)}　Serena 从车间排产讲到带队，见证 AI 进化和企业管理变革，再把问题问给自己。"
+                 "前接老刘的洪流比喻，后留一拍回到男声致谢。第一集标题和外箱标签问题在男声结束后独立出现。"))
     rows.extend(("", "对照拼帧 " + " · ".join(f"[第 {n} 页](批注对照-{n:02d}.jpg)" for n in range(1,5)),
                  "", "镜内动作、转场和留白 [关键细节](关键细节.jpg)"))
     (QA/"16条批注对照.md").write_text("\n".join(rows)+"\n")
@@ -141,9 +149,10 @@ def detail_frames(timeline,font):
         (10,"dispatch-roving",.69,"不同支数分三路"),(16,"handoff",.73,"工地交接"),
         (17,"record",.15,"停工记录入点"),(17,"record",.86,"停工记录末段"),
         (20,"decisions",.33,"原选择与改动"),(20,"review-detail",.55,"手部及外箱标签核对"),
+        (23,"outro-team",.48,"片尾见证 · 带队"),(23,"outro-pause",.66,"片尾回到工位"),
         (24,"end-title",.48,"第一集标题"),(24,"end-question",.63,"外箱标签问题"),
     )
-    page = Image.new("RGB",(1300,8*400),(229,239,242))
+    page = Image.new("RGB",(1300,((len(wanted)+1)//2)*400),(229,239,242))
     draw = ImageDraw.Draw(page)
     for i,(section,kind,prop,label) in enumerate(wanted):
         s = shots[(section,kind)]
@@ -186,7 +195,9 @@ def brands(timeline,asr,source,label):
     original = {row["term"]:row for row in verified}
     take_by_id = {take["file"][:-4]:take for part in timeline["sections"] for take in part["takes"]}
     result = {}
-    for term,key,locale in (("AI","05-01","en"),("TotalLINK","10-01","en"),("TotalLINK Suite","11-02","en")):
+    occurrences = (("AI","05-01"),("TotalLINK","10-01"),("TotalLINK Suite","11-02"),
+                   ("AI","23-06"),("AI","23-07"))
+    for term,key in occurrences:
         existing = original[term]
         a,b = (round(existing[x]*48000) for x in ("start","end"))
         clip = donor[a:b]
@@ -208,12 +219,13 @@ def brands(timeline,asr,source,label):
         assert np.corrcoef(window,wanted)[0,1] > .999, term
         start = (first+offset-center)/48000
         stop = start+(b-a)/48000
-        destination = QA/f"{label}-词组-{term}.wav"
+        name = f"{term}-{key}" if key.startswith("23-") else term
+        destination = QA/f"{label}-词组-{name}.wav"
         subprocess.run(["ffmpeg","-v","error","-y","-ss",str(start),"-i",source,
                         "-t",str(stop-start),"-vn","-c:a","pcm_s16le",destination],check=True)
-        detected = recognition(asr,destination,locale)
-        result[term] = {"start":start,"end":stop,"identified":detected["text"]}
-        print(term, f"{start:.3f}–{stop:.3f}", detected["text"],flush=True)
+        detected = recognition(asr,destination,"en")
+        result[name] = {"start":start,"end":stop,"identified":detected["text"]}
+        print(name, f"{start:.3f}–{stop:.3f}", detected["text"],flush=True)
     return result
 
 
@@ -238,7 +250,9 @@ def cues(timeline):
         return next(s for s in t["shots"] if s["kind"] == "record")["inscription"]
     assert record(old) == record(timeline)
     assert record_b["end"]-record_b["start"] == record_a["end"]-record_a["start"]
-    assert timeline["sections"][23]["start"]/FPS > new_by_key["23-03"]["end"]+.80
+    assert new_by_key["23-04"]["start"] >= new_by_key["23-02"]["end"]+.90
+    assert new_by_key["23-09"]["start"] >= new_by_key["23-08"]["end"]+.90
+    assert timeline["sections"][23]["start"]/FPS > new_by_key["23-09"]["end"]+.80
     print("SRT、短句逐字对应、停工留白与片尾时序一致")
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from 稿件 import NEW, TERMS
+from 稿件 import NEW, OUTRO_NARRATOR, TERMS
 
 ROOT = Path(__file__).resolve().parents[1]
 REV = ROOT.parent / "多张色纺订单-读音校订版"
@@ -50,7 +50,7 @@ def main():
     for index, (key, line) in enumerate(NEW.items()):
         if args.only and key not in args.only:
             continue
-        speaker = "uncle_fu" if key[:2] in ("03", "23") else "serena"
+        speaker = "uncle_fu" if key[:2] in ("03", "23") and key not in OUTRO_NARRATOR else "serena"
         units = TERM.split(line)
         variants = [(key, plain(line))]
         if len(units) > 1 and (not args.alternate or args.alternate >= 3):
@@ -59,7 +59,8 @@ def main():
         for offset, (stem, content) in enumerate(variants):
             stem += f"-另{args.alternate}" if args.alternate else ""
             path = out / (stem + ".wav")
-            synth(tts, content, path, 1630 + index*13 + offset + 977*args.alternate,
+            old_ending_order = 1 if key == "23-01" else 0
+            synth(tts, content, path, 1630 + (index-old_ending_order)*13 + offset + 977*args.alternate,
                   speaker, "chinese", True)
             result = recognition(asr, path, "zh", True)
             log[stem] = {"input": content, "voice": speaker, **result}

@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-from 稿件 import NEW, OPTIONS, ORDER, REUSE, SCENES, TERMS
+from 稿件 import NEW, OPTIONS, ORDER, OUTRO_NARRATOR, REUSE, SCENES, TERMS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -42,7 +42,11 @@ SHOT_PLANS = {
     16: (("keyboard", "start"), ("tools", "16-02"), ("worksite", "16-03"), ("handoff", "16-04"),
          ("desk-night", "16-05")),
     20: (("review-wide", "start"), ("decisions", "20-02"), ("review-detail", "20-05")),
-    23: (("mill-wide", "start"), ("yarn-hands:1", "23-02"), ("yarn-hands:2", "23-03")),
+    22: (("desk", "start"), ("yarn-hands:0", "22-02"), ("mill-lit", "22-05")),
+    23: (("mill-wide", "start"), ("yarn-hands:1", "23-02"),
+         ("outro-orders", "23-04"), ("outro-plan", "23-05"),
+         ("outro-team", "23-06"), ("outro-desk", "23-07"),
+         ("outro-pause", "23-08"), ("yarn-hands:2", "23-09")),
 }
 
 
@@ -94,7 +98,11 @@ def new_line(key, text, old_dry, bank):
                 unit = old_dry[count(start):count(end)]
             elif word.strip(" ，。"):
                 stem = OPTIONS.get(f"{key}-分{i}", f"{key}-分{i}")
-                unit = trim(wav(PILOTS / (stem + ".wav")))
+                voice = wav(PILOTS / (stem + ".wav"))
+                if key == "23-06" and i == 2:
+                    # 整句小样的 AI 已由既有术语声源替换，保留后面的“的进化”。
+                    voice = voice[count(1.796):]
+                unit = trim(voice)
             else:
                 continue
             if units:
@@ -110,15 +118,15 @@ def new_line(key, text, old_dry, bank):
     threshold = max(75, .015*np.max(np.abs(final)))
     body = final[np.abs(final) >= threshold]
     level = np.sqrt(np.mean(body**2))
-    typical = 2780 if key[:2] in ("03", "23") else 3200
+    typical = 2780 if key[:2] in ("03", "23") and key not in OUTRO_NARRATOR else 3200
     gain = min(1.42, 28600/max(1, np.max(np.abs(final))), max(.67, typical / level))
     if len(split) > 1:
         gain = 1.
     final = np.rint(final * gain).astype(np.int16)
     metadata = {"take": variant, "tempo": pace, "gain": gain, "take_samples": len(final)}
-    if key == "02-01":
-        # 整句替换通过后，保留已经核过的下一句入点及画面切点。
-        window = 330622
+    if key in ("02-01","23-06"):
+        # 补配候选替换后，保留已经核过的下一句入点和画面切点。
+        window = {"02-01":330622,"23-06":279936}[key]
         assert len(final) <= window
         final = np.pad(final, (0,window-len(final)))
     return final, metadata
@@ -166,7 +174,7 @@ def assemble():
         if not any(key in NEW for key in keys):
             end = section["end"] + offset
             a,b = section["start"]*FPM, section["end"]*FPM
-            placements.append((n, frame*FPM, source_track[a:b]))
+            placements.append((n in ACTOR, frame*FPM, source_track[a:b]))
             takes = [relocate(t, offset/FPS) for t in entries.values()]
             captions.extend(relocate(c, offset/FPS) for c in original["cues"]
                             if section["start"]/FPS <= c["start"] < section["end"]/FPS)
@@ -178,26 +186,31 @@ def assemble():
             takes = []
             for key in keys:
                 prior = entries.get(REUSE.get(key,key))
+                actor_voice = n in ACTOR and key not in OUTRO_NARRATOR
                 if key in NEW:
                     text = NEW[key]
                     data, detail = new_line(key, text, old_voice, bank)
-                    source = ("Uncle Fu" if n in ACTOR else "Serena") + " 本机补配"
+                    source = ("Uncle Fu" if actor_voice else "Serena") + " 本机补配"
                 else:
                     text = prior["text"]
                     a,b = count(prior["start"]), count(prior["end"])
                     data, detail = source_track[a:b], {"source_window": [prior["start"], prior["end"]]}
                     source = "03 同一干声"
                 start, finish = cursor / RATE, (cursor+len(data))/RATE
-                placements.append((n, cursor, data))
-                takes.append(dict(file=key+".wav", text=text, source=source, start=start, end=finish))
+                placements.append((actor_voice, cursor, data))
+                takes.append(dict(file=key+".wav", text=text, source=source, start=start, end=finish,
+                                  speaker="老刘讲述 · 临时代读" if actor_voice else "纪录片旁白"))
                 captions.append(caption(start, finish, text))
                 audit[key] = {**takes[-1], **detail}
-                hold = (.54 if n in ACTOR else .27) if not text.endswith("，") else .17
+                hold = (.54 if actor_voice else .27) if not text.endswith("，") else .17
+                hold = {"23-02":1.00, "23-08":.97}.get(key,hold)
                 cursor += len(data) + count(hold)
             tail = .76 if n == 23 else .37
             end = math.ceil((cursor+count(tail))/FPM)
             part = dict(section=n, role=section["role"], start=frame, end=end, takes=takes,
                         lines=[t["text"] for t in takes])
+            if n == 23:
+                part["role"] = "老刘讲述原文 · 结尾 / 纪录片旁白"
         shots.extend(motion(part, section, old_shots))
         sections.append(part)
         frame = end
@@ -208,8 +221,8 @@ def assemble():
     dump(AUDIO/"时间轴.json", timeline)
     dump(QA/"配音来源及时码.json", audit)
     actor, voice = (np.zeros(frame*FPM, dtype=np.int16) for _ in range(2))
-    for n, offset, data in placements:
-        target = actor if n in ACTOR else voice
+    for actor_voice, offset, data in placements:
+        target = actor if actor_voice else voice
         target[offset:offset+len(data)] = data
     for signal, name in ((voice, base.STEMS[0]), (actor, base.STEMS[1])):
         save_pcm(AUDIO/(name+".wav"),array("h", signal.tobytes()))
@@ -245,7 +258,15 @@ def storyboard(timeline):
         n = part["section"]
         rows.extend((f"**{stamp(part['start']/FPS)} — {stamp(part['end']/FPS)} ｜{part['role']}**",
                      "", f"*{SCENES[n]}*", ""))
-        rows.extend(line for text in part["lines"] for line in ("> "+text, ""))
+        if n == 23:
+            role = None
+            for take in part["takes"]:
+                if take["speaker"] != role:
+                    role = take["speaker"]
+                    rows.extend((f"**{stamp(take['start'])} ｜{role}**",""))
+                rows.extend(("> "+take["text"],""))
+        else:
+            rows.extend(line for text in part["lines"] for line in ("> "+text, ""))
         rows.extend(("---", ""))
     REVISED.write_text("\n".join(rows))
 
@@ -273,7 +294,9 @@ def remux_audio():
         (OUT/(NAME+"·审片04.mp4"),"96k",("-af","volume=-0.85dB")),
     ):
         staged = path.with_suffix(".remux.mp4")
-        ff("-i",path,"-i",mix_path,"-map","0:v","-map","1:a","-c:v","copy",
+        codec_tag = base.call("ffprobe","-v","error","-select_streams","v:0","-show_entries",
+                              "stream=codec_tag_string","-of","csv=p=0",path,capture_output=True,text=True).stdout.strip()
+        ff("-i",path,"-i",mix_path,"-map","0:v","-map","1:a","-c:v","copy","-tag:v",codec_tag,
            *filters,"-c:a","aac","-b:a",bitrate,"-movflags","+faststart",staged)
         if filters:
             assert staged.stat().st_size < 43_000_000

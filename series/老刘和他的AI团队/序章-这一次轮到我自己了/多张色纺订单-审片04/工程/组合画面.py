@@ -108,6 +108,11 @@ func field(_ image: String, _ p: CGFloat, _ mark: String) {
     source = source.replace('case "review", "decisions", "orca":',
                             'case "decisions", "review-wide", "review-detail":\n'
                             '        retrospective(p,elapsed,mode)\n    case "review", "orca":')
+    source = source.replace('    case "end-title", "end-question":',
+                            '    case "outro-orders","outro-plan","outro-team","outro-desk","outro-pause":\n'
+                            '        concludingWitness(mode,p,elapsed)\n    case "end-title", "end-question":')
+    source = source.replace('if [3,19,23].contains(shot.section) {',
+                            'if [3,19,23].contains(shot.section) && !mode.hasPrefix("outro-") {')
     source = source.replace("fade(ink,0.91),6", "fade(ink,0.95),6")
     source = source.replace("[fade(ink,0), fade(ink,0.82)]", "[fade(ink,0), fade(ink,0.47)]")
     source = source.replace("fade(ink,0.86), 10", "fade(ink,0.96), 10")
