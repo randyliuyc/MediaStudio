@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TotalLINK Suite 操作培训</title>
+<style>
+:root { color-scheme: light; --ink:#122d2a; --pine:#155c4a; --rule:#cfddd5; --paper:#f4f7ef; --muted:#49625c; --white:#ffffff; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif }
+a { color:var(--pine); text-underline-offset:4px }
+button,a { touch-action:manipulation }
+:focus-visible { outline:3px solid #ac6417; outline-offset:3px }
+header { background:#113830; color:#f8fff6 }
+.wrap { width:min(1440px,calc(100% - 72px)); margin:auto }
+header .wrap { min-height:82px; display:flex; gap:18px; align-items:center; justify-content:space-between }
+header .identity { font-size:19px; font-weight:680; letter-spacing:.025em }
+header .version { font-size:13px; color:#c3e0d1; text-align:right }
+main { padding:40px 0 62px }
+h1 { font-size:clamp(28px,3.5vw,50px); line-height:1.19; letter-spacing:-.025em; margin:0 0 12px }
+h2,h3,p { margin-top:0 }
+.module { margin-bottom:28px; color:var(--muted) }
+.layout { display:grid; grid-template-columns:minmax(0,2.05fr) minmax(330px,1fr); gap:32px; align-items:start }
+.player { min-width:0 }
+video { width:100%; display:block; background:#082b2b; border-radius:8px 8px 0 0; aspect-ratio:8/5 }
+.now { border:1px solid var(--rule); border-top:0; background:var(--white); padding:18px 20px 19px }
+.now h2 { margin:0; font-size:clamp(18px,2vw,24px); line-height:1.37 }
+.now p { margin:7px 0 12px; color:var(--muted); font-size:15px }
+.file-links { display:flex; flex-wrap:wrap; gap:18px; font-size:14px }
+.rail { border-top:3px solid #397759; padding-top:13px }
+.rail h2 { margin:0 0 8px; font-size:19px }
+.lesson { border-bottom:1px solid var(--rule); margin:0; display:grid; grid-template-columns:63px 1fr auto; gap:7px; align-items:center; padding:12px 8px; text-decoration:none; color:var(--ink); font-weight:620; min-height:57px }
+.lesson:hover { background:#e6f0e4 }
+.lesson[aria-current="true"] { background:#dceee1; box-shadow:inset 4px 0 #247655 }
+.lesson span:first-child { color:var(--pine); font-size:13px }
+.lesson time { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.lesson span:first-child,.lesson time,.clock { white-space:nowrap }
+.chapters { margin-top:17px }
+.chapters summary { cursor:pointer; font-weight:610; padding:5px 0 }
+.chapters ol { padding-left:0; list-style:none; margin:8px 0 0 }
+.chapters li { margin:0 }
+.chapters button { background:transparent; border:0; color:var(--pine); border-radius:4px; padding:6px 8px; display:flex; gap:12px; align-items:baseline; text-align:left; font:inherit; font-size:14px; cursor:pointer; width:100% }
+.chapters button:hover { background:#e2eee1 }
+.clock { font-variant-numeric:tabular-nums; font-weight:610 }
+.future { margin-top:24px; border-top:1px solid var(--rule); padding-top:10px; color:var(--muted); font-size:14px }
+.future p { margin-bottom:7px }
+.future a { font-size:14px }
+@media(max-width:980px) { .layout { grid-template-columns:minmax(0,1.65fr) minmax(292px,1fr); gap:20px } .wrap { width:calc(100% - 32px) } }
+@media(max-width:730px) { .layout { display:block } .rail { margin-top:24px } header .wrap { min-height:65px } .wrap { width:calc(100% - 28px) } header .identity { font-size:16px } header .version { font-size:11px } main { padding-top:26px } .module { margin-bottom:16px } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="identity">TotalLINK Suite 操作培训</div><div class="version">本机归档<br>青透版 4b49bd8</div></div></header>
+<main class="wrap">
+<h1>客户支持门户 P1（青透版）</h1>
+<p class="module">七课按业务流程编排。课程与操作手册 v1.1。</p>
+<div class="layout">
+  <section class="player" aria-label="课程播放">
+    <video id="video" controls preload="metadata" playsinline aria-labelledby="now-title"></video>
+    <div class="now">
+      <h2 id="now-title"></h2>
+      <p id="now-detail"></p><p id="project-note" hidden>如需留在 MediaStudio 内置浏览器，请切换到工作区中已打开的私有库《系列索引.html》标签。也可以用桌面浏览器打开此项目页。</p>
+      <div class="file-links"><a id="open-video">单独打开成片</a><a id="open-srt">下载中文字幕</a></div>
+    </div>
+    <details class="chapters" open><summary>本课操作时间点</summary><ol id="chapters"></ol></details>
+  </section>
+  <aside>
+    <nav class="rail" aria-label="七课目录">
+      <h2>课程目录</h2><div id="lessons"></div>
+    </nav>
+    <div class="future"><p>ERP 培训模块预留</p><a href="file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95.md">制作与验证记录</a></div>
+  </aside>
+</div>
+<noscript><p>请打开本机 MediaStudio 私有库中的《课程目录.md》，从文件列表独立播放。</p></noscript>
+</main>
+<script>
+const lessons = [{"code": "P1-01", "title": "登录与角色导航", "filename": "P1-01 登录与角色导航 v1.1", "file": "P1-01 登录与角色导航 v1.1.mp4", "seconds": 105.04, "captions": 11, "chapters": [{"from": 6.52, "to": 24.12, "step": "受邀邮箱 → 登录", "key": "login", "clock": "00:07"}, {"from": 24.12, "to": 35.28, "step": "忘记密码 → 申请密码重置", "key": "password-reset", "clock": "00:24"}, {"from": 35.28, "to": 45.16, "step": "客户联系人｜问题单", "key": "contact", "clock": "00:35"}, {"from": 45.16, "to": 54.12, "step": "客户管理员｜组织联系人", "key": "customer", "clock": "00:45"}, {"from": 54.12, "to": 63.28, "step": "顾问｜待领取", "key": "consultant", "clock": "00:54"}, {"from": 63.28, "to": 73.44, "step": "平台管理员｜客户组织、账号、模块字典", "key": "platform", "clock": "01:03"}, {"from": 73.44, "to": 84.64, "step": "内部只读｜查阅问题与附件", "key": "readonly", "clock": "01:13"}, {"from": 84.64, "to": 92.0, "step": "手机｜打开导航", "key": "mobile", "clock": "01:25"}, {"from": 92.0, "to": 101.72, "step": "退出 → 返回登录页面", "key": "logout", "clock": "01:32"}], "details": "开通账号、登录，按角色找到日常入口。", "bytes": 3417881, "sha256": "b46f7d83896fecd017787f41e4b4649e8d5f0a9bebaa7945b8af6f6236388c76", "duration": "01:45", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-01%20%E7%99%BB%E5%BD%95%E4%B8%8E%E8%A7%92%E8%89%B2%E5%AF%BC%E8%88%AA%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-01%20%E7%99%BB%E5%BD%95%E4%B8%8E%E8%A7%92%E8%89%B2%E5%AF%BC%E8%88%AA%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-01.jpg"}, {"code": "P1-02", "title": "客户提单、上传附件与跟进进度", "filename": "P1-02 客户提单、上传附件与跟进进度 v1.1", "file": "P1-02 客户提单、上传附件与跟进进度 v1.1.mp4", "seconds": 92.76, "captions": 10, "chapters": [{"from": 8.56, "to": 14.8, "step": "问题单 → 提交支持问题", "key": "new", "clock": "00:09"}, {"from": 14.8, "to": 30.56, "step": "标题、分类、所属部门和问题描述", "key": "form", "clock": "00:15"}, {"from": 30.56, "to": 50.32, "step": "选择附件｜培训复现说明.txt", "key": "attachment", "clock": "00:31"}, {"from": 50.32, "to": 58.04, "step": "提交支持问题 → 待处理", "key": "submit", "clock": "00:50"}, {"from": 58.04, "to": 67.24, "step": "问题信息｜问题编号和附件", "key": "detail", "clock": "00:58"}, {"from": 67.24, "to": 77.08, "step": "关键词 → 查询", "key": "search", "clock": "01:07"}, {"from": 77.08, "to": 89.44, "step": "打开详情 → 状态时间线", "key": "timeline", "clock": "01:17"}], "details": "用一张演示工单走完提报、查找和进度核对。", "bytes": 3148038, "sha256": "1e737e1dd2ee2f248fc21b4cc9615962fc0189c028b80391b1bbc218419d1a3a", "duration": "01:33", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-02%20%E5%AE%A2%E6%88%B7%E6%8F%90%E5%8D%95%E3%80%81%E4%B8%8A%E4%BC%A0%E9%99%84%E4%BB%B6%E4%B8%8E%E8%B7%9F%E8%BF%9B%E8%BF%9B%E5%BA%A6%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-02%20%E5%AE%A2%E6%88%B7%E6%8F%90%E5%8D%95%E3%80%81%E4%B8%8A%E4%BC%A0%E9%99%84%E4%BB%B6%E4%B8%8E%E8%B7%9F%E8%BF%9B%E8%BF%9B%E5%BA%A6%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-02.jpg"}, {"code": "P1-03", "title": "顾问领取、公开回复与内部备注", "filename": "P1-03 顾问领取、公开回复与内部备注 v1.1", "file": "P1-03 顾问领取、公开回复与内部备注 v1.1.mp4", "seconds": 79.2, "captions": 8, "chapters": [{"from": 7.4, "to": 16.48, "step": "待领取 → 打开目标工单", "key": "queue", "clock": "00:07"}, {"from": 16.48, "to": 24.76, "step": "领取并确认", "key": "claim", "clock": "00:16"}, {"from": 24.76, "to": 33.96, "step": "添加记录 → 内部备注", "key": "note-type", "clock": "00:25"}, {"from": 33.96, "to": 43.64, "step": "保存内部备注｜仅内部可见", "key": "note-save", "clock": "00:34"}, {"from": 43.64, "to": 54.0, "step": "添加记录 → 公开回复", "key": "public-type", "clock": "00:44"}, {"from": 54.0, "to": 64.16, "step": "发送公开回复｜客户及顾问团队可见", "key": "public-send", "clock": "00:54"}, {"from": 64.16, "to": 75.88, "step": "客户视角｜公开回复与公开附件", "key": "customer-proof", "clock": "01:04"}], "details": "对照顾问和客户视角，核对同一工单的可见范围。", "bytes": 3117924, "sha256": "46f517c0d117670627307072d677c4ccf3cccc37cbe5bad222e00bc431cd8697", "duration": "01:19", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-03%20%E9%A1%BE%E9%97%AE%E9%A2%86%E5%8F%96%E3%80%81%E5%85%AC%E5%BC%80%E5%9B%9E%E5%A4%8D%E4%B8%8E%E5%86%85%E9%83%A8%E5%A4%87%E6%B3%A8%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-03%20%E9%A1%BE%E9%97%AE%E9%A2%86%E5%8F%96%E3%80%81%E5%85%AC%E5%BC%80%E5%9B%9E%E5%A4%8D%E4%B8%8E%E5%86%85%E9%83%A8%E5%A4%87%E6%B3%A8%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-03.jpg"}, {"code": "P1-04", "title": "客户确认解决、关闭与重开", "filename": "P1-04 客户确认解决、关闭与重开 v1.1", "file": "P1-04 客户确认解决、关闭与重开 v1.1.mp4", "seconds": 77.2, "captions": 8, "chapters": [{"from": 8.2, "to": 17.44, "step": "已回复 → 查看回复", "key": "reply", "clock": "00:08"}, {"from": 17.44, "to": 27.28, "step": "确认解决 → 已解决", "key": "confirm", "clock": "00:17"}, {"from": 27.28, "to": 38.8, "step": "关闭 → 填写关闭原因", "key": "close", "clock": "00:27"}, {"from": 38.8, "to": 45.08, "step": "确认关闭 → 已关闭", "key": "closed", "clock": "00:39"}, {"from": 45.08, "to": 54.32, "step": "重开 → 说明复发原因", "key": "reopen", "clock": "00:45"}, {"from": 54.32, "to": 65.0, "step": "确认重开 → 处理中", "key": "reopened", "clock": "00:54"}, {"from": 65.0, "to": 73.88, "step": "问题信息｜重开次数", "key": "history", "clock": "01:05"}], "details": "从已回复出发，查看三个客户操作及其状态结果。", "bytes": 3261445, "sha256": "b2c419359ed9fbfb9d824e364f49a04dd1fd9a3048f16442e36d59e6d162aa3e", "duration": "01:17", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-04%20%E5%AE%A2%E6%88%B7%E7%A1%AE%E8%AE%A4%E8%A7%A3%E5%86%B3%E3%80%81%E5%85%B3%E9%97%AD%E4%B8%8E%E9%87%8D%E5%BC%80%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-04%20%E5%AE%A2%E6%88%B7%E7%A1%AE%E8%AE%A4%E8%A7%A3%E5%86%B3%E3%80%81%E5%85%B3%E9%97%AD%E4%B8%8E%E9%87%8D%E5%BC%80%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-04.jpg"}, {"code": "P1-05", "title": "客户管理员日常管理", "filename": "P1-05 客户管理员日常管理 v1.1", "file": "P1-05 客户管理员日常管理 v1.1.mp4", "seconds": 92.64, "captions": 9, "chapters": [{"from": 7.6, "to": 16.2, "step": "客户管理员 → 组织联系人", "key": "contacts", "clock": "00:08"}, {"from": 16.2, "to": 26.16, "step": "邀请联系人｜核对姓名、邮箱和授权", "key": "invite-form", "clock": "00:16"}, {"from": 26.16, "to": 37.36, "step": "发送邀请 → 待接受", "key": "invite-send", "clock": "00:26"}, {"from": 37.36, "to": 48.92, "step": "待接受｜重发邀请", "key": "resend", "clock": "00:37"}, {"from": 48.92, "to": 59.96, "step": "设为客户管理员｜核对权限", "key": "promote", "clock": "00:49"}, {"from": 59.96, "to": 68.2, "step": "确认角色变更", "key": "promoted", "clock": "01:00"}, {"from": 68.2, "to": 79.28, "step": "停用联系人｜核对目标行", "key": "disable", "clock": "01:08"}, {"from": 79.28, "to": 89.32, "step": "确认停用｜历史问题可以查阅", "key": "disabled", "clock": "01:19"}], "details": "在组织联系人中处理邀请、角色和停用。", "bytes": 3713609, "sha256": "5e118ef5c59dfcada5321a6b7ba4ee3a3268671a812602436567e9d34c5a121c", "duration": "01:33", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-05%20%E5%AE%A2%E6%88%B7%E7%AE%A1%E7%90%86%E5%91%98%E6%97%A5%E5%B8%B8%E7%AE%A1%E7%90%86%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-05%20%E5%AE%A2%E6%88%B7%E7%AE%A1%E7%90%86%E5%91%98%E6%97%A5%E5%B8%B8%E7%AE%A1%E7%90%86%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-05.jpg"}, {"code": "P1-06", "title": "平台管理员日常管理", "filename": "P1-06 平台管理员日常管理 v1.1", "file": "P1-06 平台管理员日常管理 v1.1.mp4", "seconds": 123.8, "captions": 12, "chapters": [{"from": 7.12, "to": 17.56, "step": "客户组织 → 新建客户组织", "key": "org-form", "clock": "00:07"}, {"from": 17.56, "to": 30.0, "step": "保存组织｜本机发出首位管理员邀请", "key": "org-save", "clock": "00:18"}, {"from": 30.0, "to": 39.92, "step": "账号与邀请｜核对收件邮箱和状态", "key": "org-directory", "clock": "00:30"}, {"from": 39.92, "to": 53.52, "step": "组织编辑｜查看停用影响", "key": "org-edit", "clock": "00:40"}, {"from": 53.52, "to": 62.48, "step": "状态改为停用 → 保存", "key": "org-disable", "clock": "00:54"}, {"from": 62.48, "to": 70.36, "step": "恢复组织｜状态改回启用并保存", "key": "org-restore", "clock": "01:02"}, {"from": 70.36, "to": 81.0, "step": "账号｜按类型或状态缩小范围", "key": "account-list", "clock": "01:10"}, {"from": 81.0, "to": 89.08, "step": "账号类型 → 客户", "key": "account-filter", "clock": "01:21"}, {"from": 89.08, "to": 98.8, "step": "目标账号 → 停用并确认", "key": "account-disable", "clock": "01:29"}, {"from": 98.8, "to": 109.28, "step": "模块字典 → 新增模块", "key": "module-new", "clock": "01:39"}, {"from": 109.28, "to": 120.48, "step": "编辑模块｜取消勾选启用", "key": "module-disable", "clock": "01:49"}], "details": "维护客户组织、账户与模块字典。", "bytes": 5715085, "sha256": "03e750e76894eb01f14fc77475b7f397f1c143fea6b963123e9b2f4af57f2b40", "duration": "02:04", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-06%20%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%91%98%E6%97%A5%E5%B8%B8%E7%AE%A1%E7%90%86%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-06%20%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%91%98%E6%97%A5%E5%B8%B8%E7%AE%A1%E7%90%86%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-06.jpg"}, {"code": "P1-07", "title": "编辑冲突保留草稿与断网重试", "filename": "P1-07 编辑冲突保留草稿与断网重试 v1.1", "file": "P1-07 编辑冲突保留草稿与断网重试 v1.1.mp4", "seconds": 113.28, "captions": 10, "chapters": [{"from": 7.8, "to": 20.08, "step": "待处理 → 编辑｜保留输入和选中文件", "key": "draft", "clock": "00:08"}, {"from": 20.08, "to": 31.0, "step": "保存提示｜详情已有变更", "key": "conflict", "clock": "00:20"}, {"from": 31.0, "to": 43.6, "step": "点页内刷新详情｜保留草稿", "key": "refresh", "clock": "00:31"}, {"from": 43.6, "to": 56.44, "step": "同字段冲突｜核对后选择一方", "key": "resolve", "clock": "00:44"}, {"from": 56.44, "to": 65.44, "step": "确认并保存 → 核对最终详情", "key": "save", "clock": "00:56"}, {"from": 65.44, "to": 79.8, "step": "最终详情｜两份附件同时保留", "key": "saved-evidence", "clock": "01:05"}, {"from": 79.8, "to": 90.08, "step": "模拟断网｜按关键词查询失败", "key": "offline", "clock": "01:20"}, {"from": 90.08, "to": 99.68, "step": "恢复连接 → 重新加载", "key": "retry", "clock": "01:30"}, {"from": 99.68, "to": 109.96, "step": "重试成功｜原关键词与结果", "key": "result", "clock": "01:40"}], "details": "在同一工单中解决编辑冲突，再恢复列表查询。", "bytes": 4510266, "sha256": "ef2ee9596b3b28f25f058bb068d05bae2e3ef41de02aa2f98828bafadf53098a", "duration": "01:53", "media": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-07%20%E7%BC%96%E8%BE%91%E5%86%B2%E7%AA%81%E4%BF%9D%E7%95%99%E8%8D%89%E7%A8%BF%E4%B8%8E%E6%96%AD%E7%BD%91%E9%87%8D%E8%AF%95%20v1.1.mp4", "srt": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E6%88%90%E7%89%87/P1-07%20%E7%BC%96%E8%BE%91%E5%86%B2%E7%AA%81%E4%BF%9D%E7%95%99%E8%8D%89%E7%A8%BF%E4%B8%8E%E6%96%AD%E7%BD%91%E9%87%8D%E8%AF%95%20v1.1.srt", "poster": "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20%E6%93%8D%E4%BD%9C%E5%9F%B9%E8%AE%AD/%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81%E9%97%A8%E6%88%B7%20P1%EF%BC%88%E9%9D%92%E9%80%8F%E7%89%88%EF%BC%89/%E5%B0%81%E9%9D%A2/P1-07.jpg"}];
+const video = document.getElementById('video');
+const list = document.getElementById('lessons');
+let selected; video.addEventListener('error', () => { byId('project-note').hidden = false; });
+const byId = id => document.getElementById(id);
+
+for (const lesson of lessons) {
+  const link = document.createElement('a');
+  link.href = '#' + lesson.code;
+  link.className = 'lesson';
+  link.dataset.code = lesson.code;
+  const code = document.createElement('span');
+  const title = document.createElement('span');
+  const time = document.createElement('time');
+  code.textContent = lesson.code;
+  title.textContent = lesson.title;
+  time.textContent = lesson.duration;
+  link.append(code, title, time);
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    select(lesson.code, true, true);
+  });
+  list.appendChild(link);
+}
+
+function select(code, play, updateHash) {
+  const lesson = lessons.find(item => item.code === code) || lessons[0];
+  if (selected !== lesson.code) {
+    selected = lesson.code;
+    video.poster = lesson.poster;
+    video.src = lesson.media;
+    byId('now-title').textContent = lesson.code + ' ' + lesson.title;
+    byId('now-detail').textContent = lesson.duration + ' / ' + lesson.details;
+    byId('open-video').href = lesson.media;
+    byId('open-srt').href = lesson.srt;
+    byId('open-srt').download = lesson.srt.split('/').at(-1);
+    for (const link of list.children) link.setAttribute('aria-current', String(link.dataset.code === selected));
+    const chapterList = byId('chapters');
+    chapterList.replaceChildren();
+    for (const chapter of lesson.chapters) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const stamp = document.createElement('span');
+      stamp.className = 'clock';
+      stamp.textContent = chapter.clock;
+      button.append(stamp, document.createTextNode(chapter.step));
+      button.addEventListener('click', () => {
+        video.currentTime = chapter.from;
+        video.play().catch(()=>{});
+      });
+      item.appendChild(button);
+      chapterList.appendChild(item);
+    }
+  }
+  if (updateHash) history.pushState(null, '', '#' + lesson.code);
+  if (play) {
+    if (window.matchMedia('(max-width:730px)').matches) video.scrollIntoView({block:'start'});
+    video.play().catch(()=>{});
+  }
+}
+window.addEventListener('hashchange', () => select(location.hash.slice(1), false, false));
+select(location.hash.slice(1), false, false);
+</script>
+</body>
+</html>

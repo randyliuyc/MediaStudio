@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TotalLINK Suite 培训中心</title>
+<link rel="stylesheet" href="academy.css">
+<script defer src="catalog.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="./index.html">TotalLINK Suite Academy</a>
+    <nav aria-label="培训中心导航">
+      <a href="#catalog">课程</a><a href="#paths">岗位路径</a><a href="#coverage">覆盖矩阵</a><a href="#ledger">台账</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>TotalLINK Suite 培训中心</h1><p>按产品和功能找课程，也可以按岗位依次学习。</p></div>
+    <a href="README.md">系列与制作规范</a>
+  </section>
+  <section id="catalog" class="section">
+    <div class="module-heading"><h2>客户支持门户</h2><p>P1 · 问题单与日常管理</p></div>
+    <div class="learning">
+      <section id="player" class="player" aria-labelledby="lesson-title">
+        <video id="media" controls playsinline preload="metadata" aria-labelledby="lesson-title"></video>
+        <div class="lesson-info">
+          <p id="lesson-meta" class="lesson-meta"></p>
+          <h3 id="lesson-title"></h3><p id="lesson-detail"></p>
+          <div class="links"><a id="open-media">打开成片</a><a id="open-srt">打开 SRT</a><a id="open-poster">打开封面</a></div>
+          <p id="media-error" class="notice" hidden>当前页面无法读取私有媒体。可用桌面浏览器打开本页，或在 Orca 中直接打开<a id="archive">私有库系列索引</a>。</p>
+          <p id="seek-error" class="notice" role="status" hidden>视频尚未加载，请先确认私有媒体可访问。</p>
+          <details><summary>操作时间点</summary><ol id="chapters"></ol></details>
+        </div>
+      </section>
+      <aside aria-labelledby="course-list-title">
+        <h3 id="course-list-title">课程目录</h3>
+        <div class="filters">
+          <label>产品角色 <select id="role"><option value="">全部角色</option></select></label>
+          <label>课程类型 <select id="type"><option value="">全部课型</option></select></label>
+        </div>
+        <p id="empty" class="notice" role="status" hidden>此筛选暂无可播放课程。</p>
+        <nav id="lessons" aria-label="客户支持门户课程"></nav>
+        <p class="reserved">ERP · 预留，功能目录待核</p>
+      </aside>
+    </div>
+  </section>
+  <section id="paths" class="section">
+    <h2>岗位学习路径</h2>
+    <p>按列表顺序学习现有门户课。公共基础课和其他产品课程待制作及核验。</p>
+    <div id="path-content" class="paths"></div>
+  </section>
+  <section id="coverage" class="section">
+    <h2>功能覆盖矩阵</h2>
+    <p id="statistics"></p>
+    <p>统计范围为下表已登记功能；ERP 预留，旧片局部示范只作为参考。<a href="系列规划.md#覆盖与升级复核">查看统计口径</a></p>
+    <div class="scroll" role="region" aria-label="功能覆盖矩阵" tabindex="0">
+      <table><thead><tr><th scope="col">分类与功能</th><th scope="col">功能操作课</th><th scope="col">业务流程课</th><th scope="col">原理讲解课</th></tr></thead><tbody id="matrix"></tbody></table>
+    </div>
+  </section>
+  <section id="ledger" class="section">
+    <h2>课程台账</h2>
+    <p>永久编号和 P1 历史别名均可定位同一播放条目。当前七课保留旧版成片。</p>
+    <div class="scroll" role="region" aria-label="课程台账" tabindex="0">
+      <table><thead><tr><th scope="col">永久课号与旧别名</th><th scope="col">课程</th><th scope="col">适用产品基线</th><th scope="col">教材</th><th scope="col">主要受众</th></tr></thead><tbody id="records"></tbody></table>
+    </div>
+  </section>
+  <noscript><p>课程目录需要 JavaScript。可使用<a href="../TotalLINK%20Suite%20操作培训/README.md">旧版文字目录</a>查看课名。</p></noscript>
+</main>
+<footer class="wrap footer"><a href="模板/六版式.html">六版式预览</a><a href="../TotalLINK%20Suite%20操作培训/打开培训.html">旧版入口</a></footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六版式 · TotalLINK Suite 培训中心</title>
+<link rel="stylesheet" href="../academy.css">
+<style>
+:root {
+  --action: #008C87; --data: #3478D4; --attention: #D97706; --error: #C83C3C;
+  --success: #21875A; --neutral: #F3F7F9; --text: #183247;
+}
+main { padding: 28px 0 45px; }
+main > p { max-width: 48rem; }
+.variants { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 24px; }
+.previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+figure { margin: 0; scroll-margin-top: 12px; min-width: 0; }
+figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .55em; flex-wrap: wrap; margin: 0 0 .4em; }
+figcaption strong { font-size: 1.05rem; }
+.frame { background: white; border: 1px solid var(--line); aspect-ratio: 16 / 9; container-type: inline-size; position: relative; overflow: hidden; color: var(--text); }
+.stage {
+  --cover: 3.75cqw; --section: 2.91667cqw; --heading: 2.5cqw;
+  --diagram: 1.875cqw; --subtitle: 2.1875cqw; --note: 1.5625cqw;
+  height: 100%; padding: 4cqw 4.5cqw; display: flex; flex-direction: column; gap: 2.5cqw;
+}
+.stage h2 { font-size: var(--heading); font-weight: 700; margin: 0; line-height: 1.15; }
+.stage p { margin: 0; }
+.caption { position: absolute; left: 13%; right: 13%; bottom: 3%; text-align: center; background: rgb(24 50 71 / 87%); color: white; padding: .55cqw 1cqw; font-size: var(--subtitle); font-weight: 500; line-height: 1.32; }
+.brand-slot { align-self: flex-end; border: 1px dashed #6d8c9b; padding: .7cqw 1.25cqw; font-size: var(--note); font-weight: 400; color: var(--muted); background: white; }
+.brand-slot.pin { position: absolute; top: 3cqw; right: 4.5cqw; }
+.cover { background: linear-gradient(110deg, white 63%, var(--neutral) 63%); }
+.cover h2 { font-size: var(--cover); font-weight: 900; }
+.cover .module { font-size: var(--section); font-weight: 900; }
+.cover .info { font-size: var(--note); }
+.cover .illustration { position: absolute; top: 24cqw; right: 6cqw; width: 26cqw; height: 20cqw; }
+.art-object { width: 55%; position: absolute; padding: 1cqw 1.4cqw; background: white; border: 1px solid var(--line); border-left: .65cqw solid var(--action); font-size: var(--diagram); font-weight: 500; }
+.art-object:nth-child(2) { top: 7.5cqw; left: 8cqw; border-left-color: var(--data); }
+.art-object:nth-child(3) { top: 15cqw; left: 4cqw; border-left-color: var(--success); }
+.placeholder { background: repeating-linear-gradient(-45deg, white, white 3cqw, var(--neutral) 3cqw, var(--neutral) 6cqw); border: 1px dashed #6d8c9b; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: var(--note); }
+.screen { margin: 0 auto; width: 69%; aspect-ratio: 16/9; position: relative; }
+.screen span { background: white; padding: .6cqw 1cqw; }
+.click { position: absolute; bottom: 16%; left: 8%; border-left: .6cqw solid var(--action); color: var(--text); font-size: var(--diagram); font-weight: 500; }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 2cqw; align-items: center; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
+.node { padding: 2.3cqw 1.4cqw; background: var(--neutral); border-top: .6cqw solid var(--data); display: grid; gap: .6cqw; }
+.node:first-child { border-top-color: var(--action); }
+.node:last-child { border-top-color: var(--success); }
+.node span { font-size: var(--note); }
+.arrow { color: var(--data); font-size: 3cqw; }
+.frame[data-active] .node { transition: transform .25s ease, background .25s ease; }
+.frame[data-active="1"] .node:nth-of-type(1),
+.frame[data-active="2"] .node:nth-of-type(2),
+.frame[data-active="3"] .node:nth-of-type(3) { transform: translateY(-1cqw); background: var(--tint); }
+.compare, .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
+.panel { border: 1px solid var(--line); border-top: .6cqw solid var(--action); font-size: var(--diagram); padding: 2cqw; background: var(--neutral); }
+.panel p { font-weight: 500; }
+.panel small { display: block; font-size: var(--note); margin-top: .9cqw; }
+.compare .panel:last-child { border-top-color: var(--attention); }
+.zoom .placeholder { min-height: 17cqw; }
+.zoom .panel { border-top-color: var(--error); }
+.recap ul { font-size: var(--diagram); margin: 0; padding-left: 2.5cqw; }
+.recap li + li { margin-top: .6cqw; }
+.recap .next { margin-top: auto; padding: 1.15cqw 1.5cqw; background: var(--neutral); border-left: .6cqw solid var(--action); font-size: var(--diagram); }
+.recap .lockup { display: flex; align-items: center; gap: 1.5cqw; font-size: var(--note); }
+figcaption button { padding: .15em .5em; border: 1px solid var(--line); background: white; color: var(--accent); }
+@media (max-width: 720px) { .previews { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .frame[data-active] .node { transition: none; } }
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html">TotalLINK Suite Academy</a><a href="../视觉规范.md">视觉规范</a></div></header>
+<main class="wrap">
+<h1>六版式预览</h1>
+<p>V1.0 样片验证版。按 1920×1080 的字体比例预览；正式制作时替换 Logo、真实录屏与截图占位。</p>
+<nav class="variants" aria-label="版式导航">
+  <a href="#cover">封面</a><a href="#operation">实操</a><a href="#principle">原理动画</a><a href="#compare">左右对照</a><a href="#zoom">局部放大</a><a href="#recap">总结</a>
+</nav>
+<div class="previews">
+  <figure id="cover">
+    <figcaption><strong>封面</strong></figcaption>
+    <div class="frame"><div class="stage cover">
+      <span class="brand-slot">官方 Logo 占位</span>
+      <p class="module">客户支持门户 · 问题单</p>
+      <h2>顾问领取、公开回复<br>与内部备注</h2>
+      <p class="info">CSP-TKT-003 ／ 教材版本 v1.1</p>
+      <div class="illustration" aria-label="问题单处理主题插图"><div class="art-object">问题单</div><div class="art-object">内部备注</div><div class="art-object">公开回复</div></div>
+    </div></div>
+  </figure>
+  <figure id="operation">
+    <figcaption><strong>实操</strong></figcaption>
+    <div class="frame"><div class="stage">
+      <span class="brand-slot pin">Logo 占位</span>
+      <h2>在问题单中添加记录</h2>
+      <div class="screen placeholder" aria-label="真实完整系统录屏占位"><span>实际系统录屏占位</span><span class="click">当前操作：选择内部备注</span></div>
+      <p class="caption">打开添加记录，选择内部备注。</p>
+    </div></div>
+  </figure>
+  <figure id="principle">
+    <figcaption><strong>原理动画</strong><button type="button" id="advance" aria-controls="sequence">下一步</button></figcaption>
+    <div class="frame" id="sequence" data-active="1"><div class="stage">
+      <span class="brand-slot pin">Logo 占位</span>
+      <h2>一条公开回复如何流转</h2>
+      <div class="flow">
+        <div class="node"><strong>顾问</strong><span>生成公开回复</span></div><span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><strong>问题单</strong><span>写入公开记录</span></div><span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><strong>客户</strong><span>详情页可查阅</span></div>
+      </div>
+      <p class="caption" id="flow-line" role="status">顾问发布公开回复。</p>
+    </div></div>
+  </figure>
+  <figure id="compare">
+    <figcaption><strong>左右对照</strong></figcaption>
+    <div class="frame"><div class="stage">
+      <span class="brand-slot pin">Logo 占位</span>
+      <h2>可见范围随记录类型变化</h2>
+      <div class="compare">
+        <div class="panel"><strong>公开回复</strong><p>顾问和客户可见</p><small>适合告知处理进度与结果。</small></div>
+        <div class="panel"><strong>内部备注</strong><p>限顾问侧查阅</p><small>适合记录内部调查进展。</small></div>
+      </div>
+      <p class="caption">发送前检查记录类型。</p>
+    </div></div>
+  </figure>
+  <figure id="zoom">
+    <figcaption><strong>局部放大</strong></figcaption>
+    <div class="frame"><div class="stage">
+      <span class="brand-slot pin">Logo 占位</span>
+      <h2>确认记录类型再发送</h2>
+      <div class="zoom">
+        <div class="placeholder">实际界面截图占位<br>保留完整位置上下文</div>
+        <div class="panel"><strong>重点区域截取占位</strong><p>检查记录类型</p><small>操作前核对客户是否应当看到这条内容。</small></div>
+      </div>
+      <p class="caption">核对公开范围，再提交记录。</p>
+    </div></div>
+  </figure>
+  <figure id="recap">
+    <figcaption><strong>总结与片尾</strong></figcaption>
+    <div class="frame"><div class="stage recap">
+      <h2>领取之后，按可见范围分类</h2>
+      <ul><li>打开待领取工单并确认领取</li><li>内部进展记录在内部备注</li><li>需要客户看到的内容使用公开回复</li></ul>
+      <p class="next">下一课　客户确认解决、关闭与重开</p>
+      <p class="lockup"><span class="brand-slot">官方 Logo 占位</span> TotalLINK Suite 培训中心</p>
+    </div></div>
+  </figure>
+</div>
+</main>
+<script>
+const lines = ["顾问发布公开回复。", "问题单写入一条公开记录。", "客户打开详情，能查阅这条回复。"];
+const sequence = document.getElementById("sequence");
+document.getElementById("advance").addEventListener("click", () => {
+  const next = Number(sequence.dataset.active) % lines.length;
+  sequence.dataset.active = String(next + 1);
+  document.getElementById("flow-line").textContent = lines[next];
+});
+</script>
+</body>
+</html>
