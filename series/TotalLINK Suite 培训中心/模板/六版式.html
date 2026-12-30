@@ -50,7 +50,7 @@ figcaption strong { font-size: 1.05rem; }
 .frame[data-active="1"] .node:nth-of-type(1),
 .frame[data-active="2"] .node:nth-of-type(2),
 .frame[data-active="3"] .node:nth-of-type(3) { transform: translateY(-1cqw); background: var(--tint); }
-.compare, .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
 .panel { border: 1px solid var(--line); border-top: .6cqw solid var(--action); font-size: var(--diagram); padding: 2cqw; background: var(--neutral); }
 .panel p { font-weight: 500; }
 .panel small { display: block; font-size: var(--note); margin-top: .9cqw; }
@@ -64,13 +64,13 @@ figcaption strong { font-size: 1.05rem; }
 figcaption button { padding: .15em .5em; border: 1px solid var(--line); background: white; color: var(--accent); }
 @media (max-width: 720px) { .previews { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .frame[data-active] .node { transition: none; } }
-</style>
+.full{padding:0}.shot{position:absolute;inset:0;transform-origin:27% 24%;transition:transform .75s ease-in-out}.shot span{position:absolute;left:18%;top:20%;border:.28cqw solid #008c87;padding:.6cqw 1.1cqw;color:#006961;background:white;border-radius:.6cqw;font-size:1.9cqw}.near .shot{transform:scale(1.7)}@media(prefers-reduced-motion:reduce){.shot{transition:none}}</style>
 </head>
 <body>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html">TotalLINK Suite Academy</a><a href="../视觉规范.md">视觉规范</a></div></header>
 <main class="wrap">
 <h1>六版式预览</h1>
-<p>V1.0 样片验证版。按 1920×1080 的字体比例预览；正式制作时替换 Logo、真实录屏与截图占位。</p>
+<p>V1.1 全屏实操版。按 1920×1080 的字体比例预览；正式制作时替换 Logo、真实录屏与截图占位。</p>
 <nav class="variants" aria-label="版式导航">
   <a href="#cover">封面</a><a href="#operation">实操</a><a href="#principle">原理动画</a><a href="#compare">左右对照</a><a href="#zoom">局部放大</a><a href="#recap">总结</a>
 </nav>
@@ -85,15 +85,7 @@ figcaption button { padding: .15em .5em; border: 1px solid var(--line); backgrou
       <div class="illustration" aria-label="问题单处理主题插图"><div class="art-object">问题单</div><div class="art-object">内部备注</div><div class="art-object">公开回复</div></div>
     </div></div>
   </figure>
-  <figure id="operation">
-    <figcaption><strong>实操</strong></figcaption>
-    <div class="frame"><div class="stage">
-      <span class="brand-slot pin">Logo 占位</span>
-      <h2>在问题单中添加记录</h2>
-      <div class="screen placeholder" aria-label="真实完整系统录屏占位"><span>实际系统录屏占位</span><span class="click">当前操作：选择内部备注</span></div>
-      <p class="caption">打开添加记录，选择内部备注。</p>
-    </div></div>
-  </figure>
+  <figure id="operation"><figcaption><strong>全屏实操</strong></figcaption><div class="frame"><div class="stage full"><div class="shot placeholder">真实系统全屏画面占位<span>选择内部备注</span></div><p class="caption">打开添加记录，选择内部备注。</p></div></div></figure>
   <figure id="principle">
     <figcaption><strong>原理动画</strong><button type="button" id="advance" aria-controls="sequence">下一步</button></figcaption>
     <div class="frame" id="sequence" data-active="1"><div class="stage">
@@ -119,18 +111,7 @@ figcaption button { padding: .15em .5em; border: 1px solid var(--line); backgrou
       <p class="caption">发送前检查记录类型。</p>
     </div></div>
   </figure>
-  <figure id="zoom">
-    <figcaption><strong>局部放大</strong></figcaption>
-    <div class="frame"><div class="stage">
-      <span class="brand-slot pin">Logo 占位</span>
-      <h2>确认记录类型再发送</h2>
-      <div class="zoom">
-        <div class="placeholder">实际界面截图占位<br>保留完整位置上下文</div>
-        <div class="panel"><strong>重点区域截取占位</strong><p>检查记录类型</p><small>操作前核对客户是否应当看到这条内容。</small></div>
-      </div>
-      <p class="caption">核对公开范围，再提交记录。</p>
-    </div></div>
-  </figure>
+  <figure id="zoom"><figcaption><strong>同一界面推近结果</strong><button type="button" onclick="this.closest(&quot;figure&quot;).classList.toggle(&quot;near&quot;)">放大 / 还原</button></figcaption><div class="frame"><div class="stage full"><div class="shot placeholder">真实系统全屏画面占位<span>处理中 → 已回复</span></div><p class="caption">发送后，在原工单上核对已回复状态。</p></div></div></figure>
   <figure id="recap">
     <figcaption><strong>总结与片尾</strong></figcaption>
     <div class="frame"><div class="stage recap">

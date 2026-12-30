@@ -29,7 +29,7 @@ for (const role of new Set(academy.lessons.flatMap(lesson => lesson.roles))) {
 for (const [key, type] of Object.entries(academy.types)) {
   types.add(new Option(type, key));
 }
-byId("archive").href = new URL("系列索引.html", academy.mediaRoot).href;
+byId("archive").href = new URL(academy.modules.portal.reviewFolder + "/index.html", academy.mediaRoot).href;
 video.addEventListener("error", () => { byId("media-error").hidden = false; });
 
 function markCurrent() {
@@ -66,15 +66,18 @@ function showLesson(lesson) {
   if (lesson === current) return;
   current = lesson;
   const module = academy.modules[lesson.group];
-  const base = new URL(encodeURIComponent(module.mediaFolder) + "/", academy.mediaRoot);
-  const media = new URL("成片/" + encodeURIComponent(lesson.filename + ".mp4"), base);
-  const subtitle = new URL("成片/" + encodeURIComponent(lesson.filename + ".srt"), base);
-  const poster = new URL("封面/" + encodeURIComponent(lesson.alias + ".jpg"), base);
+  const base = new URL(encodeURIComponent(module.reviewFolder) + "/" + lesson.id + "/", academy.mediaRoot);
+  const original = new URL(encodeURIComponent(module.mediaFolder) + "/成片/" + encodeURIComponent(lesson.filename + ".mp4"), academy.mediaRoot);
+  const media = new URL(lesson.id + ".mp4", base);
+  const subtitle = new URL(lesson.id + ".srt", base);
+  const poster = new URL("封面.jpg", base);
   byId("media-error").hidden = true;
   byId("seek-error").hidden = true;
   video.poster = poster.href;
   video.src = media.href;
   byId("open-media").href = media.href;
+  byId("open-master").href = new URL(lesson.id + "-master.mp4", base).href;
+  byId("open-legacy").href = original.href;
   byId("open-srt").href = subtitle.href;
   byId("open-poster").href = poster.href;
   byId("lesson-meta").textContent = [lesson.id, lesson.alias, module.materialVersion, lesson.duration].join(" ／ ");
