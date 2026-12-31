@@ -26,10 +26,9 @@ let visibleLinks;
 for (const role of new Set(academy.lessons.flatMap(lesson => lesson.roles))) {
   roles.add(new Option(role, role));
 }
-for (const [key, type] of Object.entries(academy.types)) {
-  types.add(new Option(type, key));
+for (const key of new Set(academy.lessons.map(lesson => lesson.type))) {
+  types.add(new Option(academy.types[key], key));
 }
-byId("archive").href = new URL((academy.modules.portal.r03Folder || academy.modules.portal.reviewFolder) + "/index.html", academy.mediaRoot).href;
 video.addEventListener("error", () => { byId("media-error").hidden = false; });
 
 function markCurrent() {
@@ -47,7 +46,11 @@ function filterLessons() {
     if (types.value && lesson.type !== types.value) continue;
     const link = linkTo(lesson.id);
     link.className = "lesson";
-    link.replaceChildren(make("strong", lesson.title), make("time", lesson.duration), make("small", lesson.id + " / " + lesson.alias));
+    link.replaceChildren(
+      make("strong", lesson.title),
+      make("time", lesson.duration),
+      make("small", lesson.id + " · " + academy.types[lesson.type])
+    );
     if (!groups.has(lesson.featureGroup)) {
       const group = make("div");
       group.className = "lesson-group";
@@ -76,10 +79,8 @@ function showLesson(lesson) {
   video.poster = poster.href;
   video.src = media.href;
   byId("open-media").href = media.href;
-  byId("open-master").href = new URL(lesson.id + "-master.mp4", base).href;
   byId("open-srt").href = subtitle.href;
-  byId("open-poster").href = poster.href;
-  byId("lesson-meta").textContent = [lesson.id, lesson.alias, lesson.edition || module.materialVersion, lesson.duration].join(" ／ ");
+  byId("lesson-meta").textContent = [lesson.id, academy.types[lesson.type], lesson.duration].join(" ／ ");
   byId("lesson-title").textContent = lesson.title;
   byId("lesson-detail").textContent = lesson.details;
 
@@ -103,18 +104,8 @@ function showLesson(lesson) {
   markCurrent();
 }
 
-function openPanelForHash(key) {
-  if (key === "coverage") { byId("coverage-panel").open = true; return true; }
-  if (key === "ledger") { byId("ledger-panel").open = true; return true; }
-  return false;
-}
-
 function navigate() {
   const key = location.hash.slice(1);
-  if (openPanelForHash(key)) {
-    if (!current) showLesson(academy.lessons[0]);
-    return;
-  }
   const lesson = lessonById.get(key) || academy.lessons.find(item => item.alias === key);
   if (lesson) {
     showLesson(lesson);
@@ -138,65 +129,9 @@ function renderPaths() {
   }
 }
 
-function renderCoverage() {
-  const labels = { covered: "已覆盖", planned: "待做", na: "不适用" };
-  const types = Object.values(academy.types);
-  const counts = types.map(() => ({ covered: 0, applicable: 0 }));
-  for (const [group, feature, ...cells] of academy.coverage) {
-    const row = make("tr");
-    const heading = make("th", feature);
-    heading.scope = "row";
-    heading.prepend(make("small", group));
-    row.append(heading);
-    cells.forEach(([status, ...data], index) => {
-      const cell = make("td");
-      const label = make("strong", labels[status]);
-      label.className = status;
-      cell.append(label);
-      if (status !== "covered") cell.append(make("small", data.shift()));
-      if (status !== "na") counts[index].applicable++;
-      if (status === "covered") counts[index].covered++;
-      cell.append(...data.map(id => linkTo(id)));
-      row.append(cell);
-    });
-    byId("matrix").append(row);
-  }
-  const total = counts.reduce((sum, count) => ({
-    covered: sum.covered + count.covered,
-    applicable: sum.applicable + count.applicable
-  }), { covered: 0, applicable: 0 });
-  const fraction = count => count.applicable
-    ? count.covered + "/" + count.applicable + "（" + (100 * count.covered / count.applicable).toFixed(1) + "%）"
-    : "未核定";
-  byId("statistics").textContent = ["合计 " + fraction(total), ...types.map((type, index) => type + " " + fraction(counts[index]))].join("　");
-}
-
-function renderLedger() {
-  for (const lesson of academy.lessons) {
-    const module = academy.modules[lesson.group];
-    const row = make("tr");
-    const code = make("th");
-    code.scope = "row";
-    code.append(linkTo(lesson.id), make("small", lesson.alias));
-    row.append(code);
-    const title = make("td", lesson.title);
-    title.append(make("small", [module.product, module.name, academy.types[lesson.type], lesson.duration].join(" ／ ")));
-    row.append(title, make("td", module.productBaseline));
-    const version = make("td", lesson.edition || module.materialVersion);
-    version.append(make("small", module.delivery));
-    row.append(version, make("td", lesson.audiences.join("、")));
-    byId("records").append(row);
-  }
-}
-
 filterLessons();
 renderPaths();
-renderCoverage();
-renderLedger();
 navigate();
 roles.addEventListener("change", filterLessons);
 types.addEventListener("change", filterLessons);
 window.addEventListener("hashchange", navigate);
-document.querySelectorAll('.mast nav a[href^="#"]').forEach(link => {
-  link.addEventListener("click", () => { openPanelForHash(link.hash.slice(1)); });
-});

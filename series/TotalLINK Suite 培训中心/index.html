@@ -11,29 +11,28 @@
 <body>
 <header class="mast">
   <div class="wrap mast-inner">
-    <a class="brand" href="./index.html">TotalLINK Suite Academy</a>
+    <a class="brand" href="./index.html">TotalLINK Suite 培训中心</a>
     <nav aria-label="培训中心导航">
-      <a href="#catalog">课程</a><a href="#paths">岗位路径</a><a href="#coverage">覆盖矩阵</a><a href="#ledger">台账</a>
+      <a href="#catalog">课程</a><a href="#paths">岗位路径</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <section class="intro">
-    <div><h1>TotalLINK Suite 培训中心</h1><p>按产品和功能找课程，也可以按岗位依次学习。</p></div>
-    <a href="README.md">系列与制作规范</a>
+    <div><h1>TotalLINK Suite 培训中心</h1><p>按产品和功能查找课程，也可以按所在岗位依次学习。</p></div>
   </section>
   <section id="catalog" class="section">
-    <div class="module-heading"><h2>客户支持门户</h2><p>P1 · 全屏审看 R03（全套八课：售前全景动画＋七课原生 1080p 重录）</p></div>
+    <div class="module-heading"><h2>客户支持门户</h2><p>全景导览与日常操作（共 8 课）</p></div>
     <div class="learning">
       <section id="player" class="player" aria-labelledby="lesson-title">
         <video id="media" controls playsinline preload="metadata" aria-labelledby="lesson-title"></video>
         <div class="lesson-info">
           <p id="lesson-meta" class="lesson-meta"></p>
           <h3 id="lesson-title"></h3><p id="lesson-detail"></p>
-          <div class="links"><a id="open-media">打开成片</a><a id="open-master">无字幕母版</a><a id="open-srt">打开 SRT</a><a id="open-poster">打开封面</a></div>
-          <p id="media-error" class="notice" hidden>当前页面无法读取私有媒体。可用桌面浏览器打开本页，或在 Orca 中直接打开<a id="archive">私有库全屏审看页</a>。</p>
-          <p id="seek-error" class="notice" role="status" hidden>视频尚未加载，请先确认私有媒体可访问。</p>
-          <details><summary>操作时间点</summary><ol id="chapters"></ol></details>
+          <div class="links"><a id="open-media" target="_blank">单独打开视频</a><a id="open-srt" target="_blank">下载字幕（SRT）</a></div>
+          <p id="media-error" class="notice" hidden>当前页面暂无法读取课程视频，请使用桌面浏览器打开或确认课程媒体目录可访问。</p>
+          <p id="seek-error" class="notice" role="status" hidden>视频尚未加载完成，请稍候再试。</p>
+          <details><summary>章节时间点</summary><ol id="chapters"></ol></details>
         </div>
       </section>
       <aside aria-labelledby="course-list-title">
@@ -42,38 +41,17 @@
           <label>产品角色 <select id="role"><option value="">全部角色</option></select></label>
           <label>课程类型 <select id="type"><option value="">全部课型</option></select></label>
         </div>
-        <p id="empty" class="notice" role="status" hidden>此筛选暂无可播放课程。</p>
+        <p id="empty" class="notice" role="status" hidden>当前筛选条件下暂无课程。</p>
         <nav id="lessons" aria-label="客户支持门户课程"></nav>
-        <p class="reserved">ERP · 预留，功能目录待核</p>
       </aside>
     </div>
   </section>
   <section id="paths" class="section">
     <h2>岗位学习路径</h2>
-    <p>按列表顺序学习现有门户课。公共基础课和其他产品课程待制作及核验。</p>
+    <p>按所在岗位顺序观看，快速上手日常协作与管理操作。</p>
     <div id="path-content" class="paths"></div>
   </section>
-  <section id="coverage" class="section">
-    <details id="coverage-panel" class="section-fold">
-      <summary class="section-summary"><h2>功能覆盖矩阵</h2><span class="fold-hint" aria-hidden="true"></span></summary>
-      <p id="statistics"></p>
-      <p>统计范围为下表已登记功能；ERP 预留。<a href="系列规划.md#覆盖与升级复核">查看统计口径</a></p>
-      <div class="scroll" role="region" aria-label="功能覆盖矩阵" tabindex="0">
-        <table><thead><tr><th scope="col">分类与功能</th><th scope="col">功能操作课</th><th scope="col">业务流程课</th><th scope="col">原理讲解课</th></tr></thead><tbody id="matrix"></tbody></table>
-      </div>
-    </details>
-  </section>
-  <section id="ledger" class="section">
-    <details id="ledger-panel" class="section-fold">
-      <summary class="section-summary"><h2>课程台账</h2><span class="fold-hint" aria-hidden="true"></span></summary>
-      <p>永久编号和 P1 历史别名均可定位同一播放条目。</p>
-      <div class="scroll" role="region" aria-label="课程台账" tabindex="0">
-        <table><thead><tr><th scope="col">永久课号与旧别名</th><th scope="col">课程</th><th scope="col">适用产品基线</th><th scope="col">教材</th><th scope="col">主要受众</th></tr></thead><tbody id="records"></tbody></table>
-      </div>
-    </details>
-  </section>
-  <noscript><p>课程目录需要 JavaScript。可查看 <a href="README.md">系列与制作规范</a>。</p></noscript>
+  <noscript><p>请启用 JavaScript 以浏览和播放培训课程。</p></noscript>
 </main>
-<footer class="wrap footer"><a href="模板/六版式.html">七版式预览 V2.0</a><a href="模板/逐课审片清单.html">逐课审片清单</a><a href="README.md">系列与制作规范</a></footer>
 </body>
 </html>
