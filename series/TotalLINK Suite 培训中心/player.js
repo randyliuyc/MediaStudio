@@ -68,9 +68,6 @@ function showLesson(lesson) {
   const module = academy.modules[lesson.group];
   const folder = lesson.reviewFolder || module.reviewFolder;
   const base = new URL(encodeURIComponent(folder) + "/" + lesson.id + "/", academy.mediaRoot);
-  const original = lesson.filename
-    ? new URL(encodeURIComponent(module.mediaFolder) + "/成片/" + encodeURIComponent(lesson.filename + ".mp4"), academy.mediaRoot)
-    : null;
   const media = new URL(lesson.id + ".mp4", base);
   const subtitle = new URL(lesson.id + ".srt", base);
   const poster = new URL("封面.jpg", base);
@@ -80,9 +77,6 @@ function showLesson(lesson) {
   video.src = media.href;
   byId("open-media").href = media.href;
   byId("open-master").href = new URL(lesson.id + "-master.mp4", base).href;
-  const legacyLink = byId("open-legacy");
-  if (original) { legacyLink.href = original.href; legacyLink.hidden = false; }
-  else { legacyLink.hidden = true; }
   byId("open-srt").href = subtitle.href;
   byId("open-poster").href = poster.href;
   byId("lesson-meta").textContent = [lesson.id, lesson.alias, lesson.edition || module.materialVersion, lesson.duration].join(" ／ ");
@@ -109,8 +103,18 @@ function showLesson(lesson) {
   markCurrent();
 }
 
+function openPanelForHash(key) {
+  if (key === "coverage") { byId("coverage-panel").open = true; return true; }
+  if (key === "ledger") { byId("ledger-panel").open = true; return true; }
+  return false;
+}
+
 function navigate() {
   const key = location.hash.slice(1);
+  if (openPanelForHash(key)) {
+    if (!current) showLesson(academy.lessons[0]);
+    return;
+  }
   const lesson = lessonById.get(key) || academy.lessons.find(item => item.alias === key);
   if (lesson) {
     showLesson(lesson);
@@ -193,3 +197,6 @@ navigate();
 roles.addEventListener("change", filterLessons);
 types.addEventListener("change", filterLessons);
 window.addEventListener("hashchange", navigate);
+document.querySelectorAll('.mast nav a[href^="#"]').forEach(link => {
+  link.addEventListener("click", () => { openPanelForHash(link.hash.slice(1)); });
+});

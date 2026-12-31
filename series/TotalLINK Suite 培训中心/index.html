@@ -30,7 +30,7 @@
         <div class="lesson-info">
           <p id="lesson-meta" class="lesson-meta"></p>
           <h3 id="lesson-title"></h3><p id="lesson-detail"></p>
-          <div class="links"><a id="open-media">打开成片</a><a id="open-master">无字幕母版</a><a id="open-legacy">原版对照</a><a id="open-srt">打开 SRT</a><a id="open-poster">打开封面</a></div>
+          <div class="links"><a id="open-media">打开成片</a><a id="open-master">无字幕母版</a><a id="open-srt">打开 SRT</a><a id="open-poster">打开封面</a></div>
           <p id="media-error" class="notice" hidden>当前页面无法读取私有媒体。可用桌面浏览器打开本页，或在 Orca 中直接打开<a id="archive">私有库全屏审看页</a>。</p>
           <p id="seek-error" class="notice" role="status" hidden>视频尚未加载，请先确认私有媒体可访问。</p>
           <details><summary>操作时间点</summary><ol id="chapters"></ol></details>
@@ -54,22 +54,26 @@
     <div id="path-content" class="paths"></div>
   </section>
   <section id="coverage" class="section">
-    <h2>功能覆盖矩阵</h2>
-    <p id="statistics"></p>
-    <p>统计范围为下表已登记功能；ERP 预留，旧片局部示范只作为参考。<a href="系列规划.md#覆盖与升级复核">查看统计口径</a></p>
-    <div class="scroll" role="region" aria-label="功能覆盖矩阵" tabindex="0">
-      <table><thead><tr><th scope="col">分类与功能</th><th scope="col">功能操作课</th><th scope="col">业务流程课</th><th scope="col">原理讲解课</th></tr></thead><tbody id="matrix"></tbody></table>
-    </div>
+    <details id="coverage-panel" class="section-fold">
+      <summary class="section-summary"><h2>功能覆盖矩阵</h2><span class="fold-hint" aria-hidden="true"></span></summary>
+      <p id="statistics"></p>
+      <p>统计范围为下表已登记功能；ERP 预留。<a href="系列规划.md#覆盖与升级复核">查看统计口径</a></p>
+      <div class="scroll" role="region" aria-label="功能覆盖矩阵" tabindex="0">
+        <table><thead><tr><th scope="col">分类与功能</th><th scope="col">功能操作课</th><th scope="col">业务流程课</th><th scope="col">原理讲解课</th></tr></thead><tbody id="matrix"></tbody></table>
+      </div>
+    </details>
   </section>
   <section id="ledger" class="section">
-    <h2>课程台账</h2>
-    <p>永久编号和 P1 历史别名均可定位同一播放条目。旧版成片可从各课「原版对照」打开。</p>
-    <div class="scroll" role="region" aria-label="课程台账" tabindex="0">
-      <table><thead><tr><th scope="col">永久课号与旧别名</th><th scope="col">课程</th><th scope="col">适用产品基线</th><th scope="col">教材</th><th scope="col">主要受众</th></tr></thead><tbody id="records"></tbody></table>
-    </div>
+    <details id="ledger-panel" class="section-fold">
+      <summary class="section-summary"><h2>课程台账</h2><span class="fold-hint" aria-hidden="true"></span></summary>
+      <p>永久编号和 P1 历史别名均可定位同一播放条目。</p>
+      <div class="scroll" role="region" aria-label="课程台账" tabindex="0">
+        <table><thead><tr><th scope="col">永久课号与旧别名</th><th scope="col">课程</th><th scope="col">适用产品基线</th><th scope="col">教材</th><th scope="col">主要受众</th></tr></thead><tbody id="records"></tbody></table>
+      </div>
+    </details>
   </section>
-  <noscript><p>课程目录需要 JavaScript。可使用<a href="../TotalLINK%20Suite%20操作培训/README.md">旧版文字目录</a>查看课名。</p></noscript>
+  <noscript><p>课程目录需要 JavaScript。可查看 <a href="README.md">系列与制作规范</a>。</p></noscript>
 </main>
-<footer class="wrap footer"><a href="模板/六版式.html">七版式预览 V2.0</a><a href="模板/逐课审片清单.html">逐课审片清单</a><a href="../TotalLINK%20Suite%20操作培训/打开培训.html">旧版入口</a></footer>
+<footer class="wrap footer"><a href="模板/六版式.html">七版式预览 V2.0</a><a href="模板/逐课审片清单.html">逐课审片清单</a><a href="README.md">系列与制作规范</a></footer>
 </body>
 </html>

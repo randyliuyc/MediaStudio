@@ -37,6 +37,16 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; 
 .lesson-meta, small, .notice { font-size: .88rem; }
 details { margin-top: .9em; }
 summary, button, select { cursor: pointer; font: inherit; }
+.section-fold { margin-top: 0; }
+.section-summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding: 2px 0; user-select: none; }
+.section-summary::-webkit-details-marker { display: none; }
+.section-summary h2 { margin: 0; display: inline-flex; align-items: center; gap: 10px; }
+.section-summary h2::before { content: "▸"; color: var(--accent); font-size: .78em; transition: transform .16s ease; }
+.section-fold[open] .section-summary h2::before { transform: rotate(90deg); }
+.section-summary .fold-hint { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.section-fold:not([open]) .section-summary .fold-hint::before { content: "展开查看"; }
+.section-fold[open] .section-summary .fold-hint::before { content: "收起"; }
+.section-fold[open] .section-summary { margin-bottom: .65em; }
 #chapters { padding-left: 1.25em; }
 #chapters button { border: 0; background: transparent; color: var(--accent); padding: .25em; text-align: left; text-decoration: underline; text-underline-offset: .18em; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 14px; }
