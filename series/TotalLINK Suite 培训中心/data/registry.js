@@ -5,7 +5,8 @@
   "use strict";
 
   const registry = {
-    mediaRoot: "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20操作培训/",
+    localMediaRoot: "file:///Users/liuyongchao/Library/Application%20Support/MediaStudio/PrivateMedia/internal-selects/TotalLINK%20Suite%20操作培训/",
+    onlineMediaRoot: "media/",
     types: {
       principle: "原理讲解课",
       operation: "功能操作课",
@@ -55,6 +56,36 @@
       const existing = this.products.findIndex(item => item.id === product.id);
       if (existing >= 0) this.products[existing] = product;
       else this.products.push(product);
+    },
+    resolveLessonMedia(lesson) {
+      const override = typeof window !== "undefined" && typeof window.ACADEMY_MEDIA_ROOT === "string" && window.ACADEMY_MEDIA_ROOT.trim()
+        ? window.ACADEMY_MEDIA_ROOT.trim()
+        : "";
+      const isLocal = !override && typeof location !== "undefined" && location.protocol === "file:";
+      const ensureSlash = value => value.endsWith("/") ? value : value + "/";
+      const version = lesson.mediaVersion ? "?v=" + encodeURIComponent(lesson.mediaVersion) : "";
+
+      if (isLocal) {
+        const root = ensureSlash(this.localMediaRoot);
+        const base = new URL(encodeURIComponent(lesson.reviewFolder) + "/" + encodeURIComponent(lesson.id) + "/", root);
+        return {
+          video: new URL(encodeURIComponent(lesson.id) + ".mp4", base).href,
+          subtitle: new URL(encodeURIComponent(lesson.id) + ".srt", base).href,
+          poster: new URL(encodeURIComponent("封面.jpg"), base).href
+        };
+      }
+
+      const rawRoot = override || this.onlineMediaRoot;
+      const pageBase = typeof location !== "undefined" && location.href ? location.href : "https://totallinkroaster.com:9543/";
+      const rootUrl = new URL(ensureSlash(rawRoot), pageBase);
+      const productPath = encodeURIComponent(lesson.mediaPath || lesson.productCode || lesson.productId);
+      const lessonPath = encodeURIComponent(lesson.id);
+      const base = new URL(productPath + "/" + lessonPath + "/", rootUrl);
+      return {
+        video: new URL(lessonPath + ".mp4" + version, base).href,
+        subtitle: new URL(lessonPath + ".srt" + version, base).href,
+        poster: new URL("cover.jpg" + version, base).href
+      };
     }
   };
 

@@ -2,6 +2,8 @@
 academyRegistry.registerProduct({
   id: "csp",
   code: "CSP",
+  mediaPath: "CSP",
+  mediaVersion: "r03",
   name: "客户支持门户",
   subtitle: "全景导览与日常操作",
   summary: "覆盖客户提单、顾问协同、状态闭环、组织账号管理与异常恢复。",

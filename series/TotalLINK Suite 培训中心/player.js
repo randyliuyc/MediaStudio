@@ -32,6 +32,8 @@
       allLessons.push(Object.assign({}, lesson, {
         productId: product.id,
         productCode: product.code,
+        mediaPath: lesson.mediaPath || product.mediaPath || product.code,
+        mediaVersion: lesson.mediaVersion || product.mediaVersion || "",
         productName: product.name,
         reviewFolder: lesson.reviewFolder || product.reviewFolder
       }));
@@ -290,15 +292,12 @@
     saveState();
 
     if (!isSame) {
-      const base = new URL(encodeURIComponent(lesson.reviewFolder) + "/" + lesson.id + "/", registry.mediaRoot);
-      const media = new URL(lesson.id + ".mp4", base);
-      const subtitle = new URL(lesson.id + ".srt", base);
-      const poster = new URL("封面.jpg", base);
+      const assets = registry.resolveLessonMedia(lesson);
 
       byId("media-error").hidden = true;
       byId("seek-error").hidden = true;
-      video.poster = poster.href;
-      video.src = media.href;
+      video.poster = assets.poster;
+      video.src = assets.video;
       lastSavedSec = 0;
 
       const savedPos = progress.positions[lesson.id];
@@ -308,8 +307,8 @@
         }, { once: true });
       }
 
-      byId("open-media").href = media.href;
-      byId("open-srt").href = subtitle.href;
+      byId("open-media").href = assets.video;
+      byId("open-srt").href = assets.subtitle;
       byId("lesson-id").textContent = lesson.id;
       const typeEl = byId("lesson-type");
       typeEl.textContent = lesson.overview ? "全景导览 · " + registry.types[lesson.type] : registry.types[lesson.type];
