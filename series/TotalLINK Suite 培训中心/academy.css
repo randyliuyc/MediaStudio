@@ -32,7 +32,7 @@ h3 { line-height: 1.35; }
 .module-heading { justify-content: space-between; }
 .learning { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); align-items: start; gap: clamp(20px, 3vw, 40px); }
 .player { border: 1px solid var(--line); background: var(--white); }
-video { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: contain; background: #0b242e; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0b242e; }
 .lesson-info { padding: 16px clamp(14px, 3vw, 26px); }
 .lesson-meta, small, .notice { font-size: .88rem; }
 details { margin-top: .9em; }

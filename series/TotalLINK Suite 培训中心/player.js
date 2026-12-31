@@ -29,7 +29,7 @@ for (const role of new Set(academy.lessons.flatMap(lesson => lesson.roles))) {
 for (const [key, type] of Object.entries(academy.types)) {
   types.add(new Option(type, key));
 }
-byId("archive").href = new URL(academy.modules.portal.reviewFolder + "/index.html", academy.mediaRoot).href;
+byId("archive").href = new URL((academy.modules.portal.r03Folder || academy.modules.portal.reviewFolder) + "/index.html", academy.mediaRoot).href;
 video.addEventListener("error", () => { byId("media-error").hidden = false; });
 
 function markCurrent() {
@@ -66,8 +66,11 @@ function showLesson(lesson) {
   if (lesson === current) return;
   current = lesson;
   const module = academy.modules[lesson.group];
-  const base = new URL(encodeURIComponent(module.reviewFolder) + "/" + lesson.id + "/", academy.mediaRoot);
-  const original = new URL(encodeURIComponent(module.mediaFolder) + "/成片/" + encodeURIComponent(lesson.filename + ".mp4"), academy.mediaRoot);
+  const folder = lesson.reviewFolder || module.reviewFolder;
+  const base = new URL(encodeURIComponent(folder) + "/" + lesson.id + "/", academy.mediaRoot);
+  const original = lesson.filename
+    ? new URL(encodeURIComponent(module.mediaFolder) + "/成片/" + encodeURIComponent(lesson.filename + ".mp4"), academy.mediaRoot)
+    : null;
   const media = new URL(lesson.id + ".mp4", base);
   const subtitle = new URL(lesson.id + ".srt", base);
   const poster = new URL("封面.jpg", base);
@@ -77,10 +80,12 @@ function showLesson(lesson) {
   video.src = media.href;
   byId("open-media").href = media.href;
   byId("open-master").href = new URL(lesson.id + "-master.mp4", base).href;
-  byId("open-legacy").href = original.href;
+  const legacyLink = byId("open-legacy");
+  if (original) { legacyLink.href = original.href; legacyLink.hidden = false; }
+  else { legacyLink.hidden = true; }
   byId("open-srt").href = subtitle.href;
   byId("open-poster").href = poster.href;
-  byId("lesson-meta").textContent = [lesson.id, lesson.alias, module.materialVersion, lesson.duration].join(" ／ ");
+  byId("lesson-meta").textContent = [lesson.id, lesson.alias, lesson.edition || module.materialVersion, lesson.duration].join(" ／ ");
   byId("lesson-title").textContent = lesson.title;
   byId("lesson-detail").textContent = lesson.details;
 
@@ -173,7 +178,7 @@ function renderLedger() {
     const title = make("td", lesson.title);
     title.append(make("small", [module.product, module.name, academy.types[lesson.type], lesson.duration].join(" ／ ")));
     row.append(title, make("td", module.productBaseline));
-    const version = make("td", module.materialVersion);
+    const version = make("td", lesson.edition || module.materialVersion);
     version.append(make("small", module.delivery));
     row.append(version, make("td", lesson.audiences.join("、")));
     byId("records").append(row);

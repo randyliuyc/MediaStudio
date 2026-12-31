@@ -3,134 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>六版式 · TotalLINK Suite 培训中心</title>
+<title>七版式预览 V2.0 · TotalLINK Suite 培训中心</title>
 <link rel="stylesheet" href="../academy.css">
 <style>
 :root {
-  --action: #008C87; --data: #3478D4; --attention: #D97706; --error: #C83C3C;
-  --success: #21875A; --neutral: #F3F7F9; --text: #183247;
+  --action: #008C87; --action-ink: #006B67;
+  --data: #3478D4; --data-ink: #1E5BB8;
+  --attention: #D97706; --attention-ink: #A15200;
+  --error: #C83C3C; --error-ink: #B42323;
+  --success: #21875A; --success-ink: #176B45;
+  --neutral: #F3F7F9; --text: #183247;
 }
 main { padding: 28px 0 45px; }
-main > p { max-width: 48rem; }
+main > p { max-width: 54rem; }
 .variants { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 24px; }
 .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
 figure { margin: 0; scroll-margin-top: 12px; min-width: 0; }
 figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .55em; flex-wrap: wrap; margin: 0 0 .4em; }
 figcaption strong { font-size: 1.05rem; }
-.frame { background: white; border: 1px solid var(--line); aspect-ratio: 16 / 9; container-type: inline-size; position: relative; overflow: hidden; color: var(--text); }
-.stage {
-  --cover: 3.75cqw; --section: 2.91667cqw; --heading: 2.5cqw;
-  --diagram: 1.875cqw; --subtitle: 2.1875cqw; --note: 1.5625cqw;
-  height: 100%; padding: 4cqw 4.5cqw; display: flex; flex-direction: column; gap: 2.5cqw;
+.frame { background: #F4F9FA; border: 1px solid var(--line); aspect-ratio: 16 / 9; container-type: inline-size; position: relative; overflow: hidden; color: var(--text); }
+.grid-bg {
+  background-color: #F4F9FA;
+  background-image: linear-gradient(to right, rgba(0,140,135,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,140,135,.06) 1px, transparent 1px);
+  background-size: 3.8cqw 3.8cqw;
 }
-.stage h2 { font-size: var(--heading); font-weight: 700; margin: 0; line-height: 1.15; }
+.stage {
+  --cover: 3.6cqw; --section: 2.8cqw; --heading: 2.55cqw;
+  --diagram: 1.78cqw; --subtitle: 2.15cqw; --note: 1.48cqw;
+  height: 100%; padding: 4cqw 4.8cqw; display: flex; flex-direction: column; gap: 2cqw; position: relative;
+}
+.stage h2 { font-size: var(--heading); font-weight: 800; margin: 0; line-height: 1.18; }
 .stage p { margin: 0; }
-.caption { position: absolute; left: 13%; right: 13%; bottom: 3%; text-align: center; background: rgb(24 50 71 / 87%); color: white; padding: .55cqw 1cqw; font-size: var(--subtitle); font-weight: 500; line-height: 1.32; }
-.brand-slot { align-self: flex-end; border: 1px dashed #6d8c9b; padding: .7cqw 1.25cqw; font-size: var(--note); font-weight: 400; color: var(--muted); background: white; }
-.brand-slot.pin { position: absolute; top: 3cqw; right: 4.5cqw; }
-.cover { background: linear-gradient(110deg, white 63%, var(--neutral) 63%); }
-.cover h2 { font-size: var(--cover); font-weight: 900; }
-.cover .module { font-size: var(--section); font-weight: 900; }
-.cover .info { font-size: var(--note); }
-.cover .illustration { position: absolute; top: 24cqw; right: 6cqw; width: 26cqw; height: 20cqw; }
-.art-object { width: 55%; position: absolute; padding: 1cqw 1.4cqw; background: white; border: 1px solid var(--line); border-left: .65cqw solid var(--action); font-size: var(--diagram); font-weight: 500; }
-.art-object:nth-child(2) { top: 7.5cqw; left: 8cqw; border-left-color: var(--data); }
-.art-object:nth-child(3) { top: 15cqw; left: 4cqw; border-left-color: var(--success); }
-.placeholder { background: repeating-linear-gradient(-45deg, white, white 3cqw, var(--neutral) 3cqw, var(--neutral) 6cqw); border: 1px dashed #6d8c9b; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: var(--note); }
-.screen { margin: 0 auto; width: 69%; aspect-ratio: 16/9; position: relative; }
-.screen span { background: white; padding: .6cqw 1cqw; }
-.click { position: absolute; bottom: 16%; left: 8%; border-left: .6cqw solid var(--action); color: var(--text); font-size: var(--diagram); font-weight: 500; }
-.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 2cqw; align-items: center; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
-.node { padding: 2.3cqw 1.4cqw; background: var(--neutral); border-top: .6cqw solid var(--data); display: grid; gap: .6cqw; }
+.caption { position: absolute; left: 10%; right: 10%; bottom: 3.5%; text-align: center; background: rgb(18 42 56 / 89%); color: white; padding: .6cqw 1.3cqw; border-radius: .7cqw; font-size: var(--subtitle); font-weight: 500; line-height: 1.32; }
+.brand-pill { display: inline-flex; align-items: center; gap: .8cqw; font-size: var(--note); font-weight: 700; color: var(--action-ink); }
+.brand-mark { display: inline-block; padding: .35cqw .85cqw; border: 1px solid #9cc2c4; background: white; border-radius: .4cqw; color: #16489a; font-weight: 800; letter-spacing: .02em; }
+.brand-pin { position: absolute; top: 3.2cqw; right: 4.8cqw; }
+/* Cover V2.0 */
+.cover-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: 3.5cqw; align-items: center; height: 100%; padding-bottom: 5.5cqw; }
+.cover-left { display: flex; flex-direction: column; gap: 1.4cqw; }
+.cover-left h2 { font-size: var(--cover); font-weight: 900; }
+.cover-meta { font-size: var(--note); color: var(--action-ink); font-weight: 600; }
+.cover-chip { display: inline-block; align-self: flex-start; padding: .4cqw 1cqw; background: white; border: 1px solid #c4dce0; border-radius: .5cqw; font-size: var(--note); color: #3d5a6c; }
+.task-card { background: white; border: 1px solid #d4e4e8; border-radius: 1.2cqw; padding: 2.2cqw; box-shadow: 0 .6cqw 1.8cqw rgba(18,50,71,.07); display: flex; flex-direction: column; gap: 1.3cqw; }
+.task-card h3 { margin: 0; font-size: 1.9cqw; font-weight: 800; padding-bottom: .9cqw; border-bottom: 1px solid #e4eff2; }
+.task-row { display: flex; justify-content: space-between; align-items: center; font-size: var(--diagram); font-weight: 500; }
+.badge { font-size: 1.35cqw; font-weight: 700; padding: .2cqw .7cqw; border-radius: .4cqw; }
+.b-act { background: #e3f5f3; color: var(--action-ink); }
+.b-att { background: #fef3dc; color: var(--attention-ink); }
+.b-ok { background: #e4f4ec; color: var(--success-ink); }
+.b-err { background: #fdeaea; color: var(--error-ink); }
+/* Real screen */
+.placeholder { background: repeating-linear-gradient(-45deg, white, white 2.5cqw, var(--neutral) 2.5cqw, var(--neutral) 5cqw); border: 1px dashed #6d8c9b; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: var(--note); }
+.full { padding: 0; }
+.shot { position: absolute; inset: 0; transform-origin: 30% 28%; transition: transform .75s ease-in-out; }
+.shot .focus-tag { position: absolute; left: 18%; top: 22%; border: .28cqw solid var(--action); padding: .55cqw 1.1cqw; color: var(--action-ink); background: white; border-radius: .6cqw; font-size: 1.85cqw; font-weight: 700; box-shadow: 0 .4cqw 1cqw rgba(0,140,135,.18); }
+.shot .ok-tag { position: absolute; left: 22%; top: 24%; border: .28cqw solid var(--success); padding: .55cqw 1.1cqw; color: white; background: var(--success); border-radius: .6cqw; font-size: 1.85cqw; font-weight: 700; }
+.near .shot { transform: scale(1.65); }
+/* Flow & Overview */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1.6cqw; align-items: center; margin: auto 0; padding-bottom: 5.5cqw; font-size: var(--diagram); }
+.node { padding: 2cqw 1.4cqw; background: white; border: 1px solid #d4e4e8; border-top: .55cqw solid var(--data); border-radius: .9cqw; display: grid; gap: .5cqw; box-shadow: 0 .4cqw 1cqw rgba(18,50,71,.05); }
 .node:first-child { border-top-color: var(--action); }
 .node:last-child { border-top-color: var(--success); }
-.node span { font-size: var(--note); }
-.arrow { color: var(--data); font-size: 3cqw; }
-.frame[data-active] .node { transition: transform .25s ease, background .25s ease; }
-.frame[data-active="1"] .node:nth-of-type(1),
-.frame[data-active="2"] .node:nth-of-type(2),
-.frame[data-active="3"] .node:nth-of-type(3) { transform: translateY(-1cqw); background: var(--tint); }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin: auto 0; padding-bottom: 5cqw; font-size: var(--diagram); }
-.panel { border: 1px solid var(--line); border-top: .6cqw solid var(--action); font-size: var(--diagram); padding: 2cqw; background: var(--neutral); }
-.panel p { font-weight: 500; }
-.panel small { display: block; font-size: var(--note); margin-top: .9cqw; }
-.compare .panel:last-child { border-top-color: var(--attention); }
-.zoom .placeholder { min-height: 17cqw; }
-.zoom .panel { border-top-color: var(--error); }
-.recap ul { font-size: var(--diagram); margin: 0; padding-left: 2.5cqw; }
-.recap li + li { margin-top: .6cqw; }
-.recap .next { margin-top: auto; padding: 1.15cqw 1.5cqw; background: var(--neutral); border-left: .6cqw solid var(--action); font-size: var(--diagram); }
-.recap .lockup { display: flex; align-items: center; gap: 1.5cqw; font-size: var(--note); }
-figcaption button { padding: .15em .5em; border: 1px solid var(--line); background: white; color: var(--accent); }
-@media (max-width: 720px) { .previews { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .frame[data-active] .node { transition: none; } }
-.full{padding:0}.shot{position:absolute;inset:0;transform-origin:27% 24%;transition:transform .75s ease-in-out}.shot span{position:absolute;left:18%;top:20%;border:.28cqw solid #008c87;padding:.6cqw 1.1cqw;color:#006961;background:white;border-radius:.6cqw;font-size:1.9cqw}.near .shot{transform:scale(1.7)}@media(prefers-reduced-motion:reduce){.shot{transition:none}}</style>
+.node span { font-size: var(--note); color: #466173; }
+.arrow { color: var(--data); font-size: 2.8cqw; font-weight: 700; }
+/* Compare (Counter-example) */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2cqw; margin: auto 0; padding-bottom: 5.5cqw; font-size: var(--diagram); }
+.panel { background: white; border: 1px solid #d4e4e8; border-top: .6cqw solid var(--success); border-radius: .9cqw; padding: 2cqw; box-shadow: 0 .4cqw 1cqw rgba(18,50,71,.05); }
+.panel.bad { border-top-color: var(--error); }
+.panel p { font-weight: 600; margin-top: .7cqw; }
+.panel small { display: block; font-size: var(--note); margin-top: .7cqw; color: #466173; }
+/* Overview Panorama */
+.pano-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; margin: auto 0; padding-bottom: 5.5cqw; }
+.pano-step { background: white; border: 1px solid #d4e4e8; border-radius: .8cqw; padding: 1.4cqw 1.1cqw; display: flex; flex-direction: column; gap: .55cqw; }
+.pano-step strong { font-size: 1.65cqw; }
+.pano-step small { font-size: 1.32cqw; color: #466173; line-height: 1.35; }
+/* Recap V2.0 */
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8cqw; margin: auto 0; padding-bottom: 1cqw; }
+.recap-card { background: white; border: 1px solid #d4e4e8; border-radius: 1cqw; padding: 1.8cqw 1.5cqw; display: flex; flex-direction: column; gap: .7cqw; box-shadow: 0 .4cqw 1cqw rgba(18,50,71,.05); }
+.recap-card strong { font-size: 1.9cqw; }
+.recap-card small { font-size: var(--note); color: #466173; }
+.next-bar { margin-top: auto; margin-bottom: 5cqw; padding: 1cqw 1.5cqw; background: white; border: 1px solid #d4e4e8; border-left: .55cqw solid var(--action); border-radius: .6cqw; font-size: var(--diagram); display: flex; justify-content: space-between; align-items: center; }
+figcaption button { padding: .15em .55em; border: 1px solid var(--line); background: white; color: var(--accent); border-radius: 4px; }
+@media (max-width: 780px) { .previews { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
+</style>
 </head>
 <body>
-<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html">TotalLINK Suite Academy</a><a href="../视觉规范.md">视觉规范</a></div></header>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html">TotalLINK Suite Academy</a><nav><a href="../视觉规范.md">视觉规范 V2.0</a><a href="逐课审片清单.html">逐课审片清单</a></nav></div></header>
 <main class="wrap">
-<h1>六版式预览</h1>
-<p>V1.1 全屏实操版。按 1920×1080 的字体比例预览；正式制作时替换 Logo、真实录屏与截图占位。</p>
+<h1>七版式预览 · V2.0 统一视觉体系</h1>
+<p>按 1920×1080 比例呈现，统一封面、全屏实操、局部推近、原理流转、正反对照、产品全景导览动画及三栏图标回顾。正式渲染加载官方 <code>totallink-logo.png</code> 与思源黑体 CN 2.005，并在解码成片复测对比度。</p>
 <nav class="variants" aria-label="版式导航">
-  <a href="#cover">封面</a><a href="#operation">实操</a><a href="#principle">原理动画</a><a href="#compare">左右对照</a><a href="#zoom">局部放大</a><a href="#recap">总结</a>
+  <a href="#cover">1 统一封面</a><a href="#operation">2 全屏实操</a><a href="#zoom">3 同界面推近</a><a href="#principle">4 原理流转</a><a href="#compare">5 正反对照</a><a href="#panorama">6 全景导览动画</a><a href="#recap">7 统一回顾</a>
 </nav>
 <div class="previews">
   <figure id="cover">
-    <figcaption><strong>封面</strong></figcaption>
-    <div class="frame"><div class="stage cover">
-      <span class="brand-slot">官方 Logo 占位</span>
-      <p class="module">客户支持门户 · 问题单</p>
-      <h2>顾问领取、公开回复<br>与内部备注</h2>
-      <p class="info">CSP-TKT-003 ／ 教材版本 v1.1</p>
-      <div class="illustration" aria-label="问题单处理主题插图"><div class="art-object">问题单</div><div class="art-object">内部备注</div><div class="art-object">公开回复</div></div>
+    <figcaption><strong>1 · 统一封面（全系列复用）</strong></figcaption>
+    <div class="frame grid-bg"><div class="stage">
+      <div class="cover-grid">
+        <div class="cover-left">
+          <span class="brand-pill"><span class="brand-mark">totallink</span> TotalLINK Suite 培训中心</span>
+          <h2>编辑冲突保留草稿<br>与断网重试</h2>
+          <p class="cover-meta">客户支持门户 · 异常恢复</p>
+          <span class="cover-chip">CSP-TKT-007 / P1-07 · R03</span>
+        </div>
+        <div class="task-card">
+          <h3>出库数量待核对</h3>
+          <div class="task-row"><span>页内刷新保草稿</span><span class="badge b-act">操作</span></div>
+          <div class="task-row"><span>逐项核对再保存</span><span class="badge b-att">判断</span></div>
+          <div class="task-row"><span>断网恢复一键查</span><span class="badge b-ok">恢复</span></div>
+        </div>
+      </div>
+      <p class="caption">两人同时改同一张工单，怎样不丢草稿和附件？</p>
     </div></div>
   </figure>
-  <figure id="operation"><figcaption><strong>全屏实操</strong></figcaption><div class="frame"><div class="stage full"><div class="shot placeholder">真实系统全屏画面占位<span>选择内部备注</span></div><p class="caption">打开添加记录，选择内部备注。</p></div></div></figure>
+
+  <figure id="operation">
+    <figcaption><strong>2 · 全屏真机实操（原生 2×/1080p）</strong></figcaption>
+    <div class="frame"><div class="stage full"><div class="shot placeholder">本机真实门户全屏实录（澄川精造有限公司）<span class="focus-tag">点击「刷新详情」</span></div><p class="caption">点击提示里的刷新详情，先保住草稿和已选附件。</p></div></div>
+  </figure>
+
+  <figure id="zoom">
+    <figcaption><strong>3 · 同一界面推近与结果标注</strong><button type="button" onclick="this.closest('figure').classList.toggle('near')">放大 / 还原</button></figcaption>
+    <div class="frame"><div class="stage full"><div class="shot placeholder">同一高清界面平滑推近（1.65× 无模糊）<span class="ok-tag">✓ 两份附件均已保留</span></div><p class="caption">回到详情核对，自己的描述与两份附件都已保留。</p></div></div>
+  </figure>
+
   <figure id="principle">
-    <figcaption><strong>原理动画</strong><button type="button" id="advance" aria-controls="sequence">下一步</button></figcaption>
-    <div class="frame" id="sequence" data-active="1"><div class="stage">
-      <span class="brand-slot pin">Logo 占位</span>
-      <h2>一条公开回复如何流转</h2>
+    <figcaption><strong>4 · 原理与状态流转动画</strong></figcaption>
+    <div class="frame grid-bg"><div class="stage">
+      <span class="brand-mark brand-pin">totallink</span>
+      <p class="cover-meta">工单状态流转</p>
+      <h2>一张问题单怎样走完闭环？</h2>
       <div class="flow">
-        <div class="node"><strong>顾问</strong><span>生成公开回复</span></div><span class="arrow" aria-hidden="true">→</span>
-        <div class="node"><strong>问题单</strong><span>写入公开记录</span></div><span class="arrow" aria-hidden="true">→</span>
-        <div class="node"><strong>客户</strong><span>详情页可查阅</span></div>
+        <div class="node"><strong>待处理 → 处理中</strong><span>顾问领取并排查</span></div><span class="arrow">→</span>
+        <div class="node"><strong>已回复 → 已解决</strong><span>客户复核确认</span></div><span class="arrow">→</span>
+        <div class="node"><strong>已关闭 / 重开</strong><span>复发一键回处理中</span></div>
       </div>
-      <p class="caption" id="flow-line" role="status">顾问发布公开回复。</p>
+      <p class="caption">每个状态变更都有时间线留痕，复发重开也不会丢失历史记录。</p>
     </div></div>
   </figure>
+
   <figure id="compare">
-    <figcaption><strong>左右对照</strong></figcaption>
-    <div class="frame"><div class="stage">
-      <span class="brand-slot pin">Logo 占位</span>
-      <h2>可见范围随记录类型变化</h2>
+    <figcaption><strong>5 · 正反反例对照（双编码去色可辨）</strong></figcaption>
+    <div class="frame grid-bg"><div class="stage">
+      <span class="brand-mark brand-pin">totallink</span>
+      <p class="cover-meta">编辑冲突 · 关键判断</p>
+      <h2>提示「详情已有变更」，该点哪里？</h2>
       <div class="compare">
-        <div class="panel"><strong>公开回复</strong><p>顾问和客户可见</p><small>适合告知处理进度与结果。</small></div>
-        <div class="panel"><strong>内部备注</strong><p>限顾问侧查阅</p><small>适合记录内部调查进展。</small></div>
+        <div class="panel"><span class="badge b-ok">✓ 正确做法</span><p>点击页内「刷新详情」</p><small>拉取最新正文与附件，同时完整保留本地草稿和待上传文件。</small></div>
+        <div class="panel bad"><span class="badge b-err">✕ 常见误操作</span><p>刷新整个浏览器或切换页面</p><small>当前编辑会话立即终止，未保存的草稿与已选附件都会丢失。</small></div>
       </div>
-      <p class="caption">发送前检查记录类型。</p>
+      <p class="caption">遇到并发冲突，千万不要刷新整个浏览器，请点页内的刷新详情。</p>
     </div></div>
   </figure>
-  <figure id="zoom"><figcaption><strong>同一界面推近结果</strong><button type="button" onclick="this.closest(&quot;figure&quot;).classList.toggle(&quot;near&quot;)">放大 / 还原</button></figcaption><div class="frame"><div class="stage full"><div class="shot placeholder">真实系统全屏画面占位<span>处理中 → 已回复</span></div><p class="caption">发送后，在原工单上核对已回复状态。</p></div></div></figure>
+
+  <figure id="panorama">
+    <figcaption><strong>6 · 产品全景动画导览（售前与入门）</strong></figcaption>
+    <div class="frame grid-bg"><div class="stage">
+      <span class="brand-mark brand-pin">totallink</span>
+      <p class="cover-meta">CSP-OVW-001 · 产品功能全景</p>
+      <h2>客户支持门户：四步管清全部客户问题</h2>
+      <div class="pano-grid">
+        <div class="pano-step"><span class="badge b-act">01 隔离</span><strong>组织与五角色</strong><small>邀请开通、按组织隔离</small></div>
+        <div class="pano-step"><span class="badge b-att">02 协作</span><strong>双通道不混发</strong><small>内部备注隔离、公开回复透明</small></div>
+        <div class="pano-step"><span class="badge b-ok">03 闭环</span><strong>五态与重开</strong><small>7天自动闭环、复发留痕</small></div>
+        <div class="pano-step"><span class="badge b-act">04 兜底</span><strong>冲突与断网</strong><small>保草稿、一键重试、全审计</small></div>
+      </div>
+      <p class="caption">从提单到闭环，每条沟通与附件都有归属、有边界、可追溯。</p>
+    </div></div>
+  </figure>
+
   <figure id="recap">
-    <figcaption><strong>总结与片尾</strong></figcaption>
-    <div class="frame"><div class="stage recap">
-      <h2>领取之后，按可见范围分类</h2>
-      <ul><li>打开待领取工单并确认领取</li><li>内部进展记录在内部备注</li><li>需要客户看到的内容使用公开回复</li></ul>
-      <p class="next">下一课　客户确认解决、关闭与重开</p>
-      <p class="lockup"><span class="brand-slot">官方 Logo 占位</span> TotalLINK Suite 培训中心</p>
+    <figcaption><strong>7 · 统一三栏回顾与片尾引导</strong></figcaption>
+    <div class="frame grid-bg"><div class="stage">
+      <span class="brand-mark brand-pin">totallink</span>
+      <p class="cover-meta">CSP-TKT-007 · 操作回顾</p>
+      <h2>冲突保草稿，断网原条件重试</h2>
+      <div class="recap-grid">
+        <div class="recap-card"><span class="badge b-act">01 页内刷新</span><strong>先保草稿</strong><small>保持弹窗打开，拉取最新内容</small></div>
+        <div class="recap-card"><span class="badge b-att">02 对照选择</span><strong>保留修改</strong><small>确认描述与两份附件再保存</small></div>
+        <div class="recap-card"><span class="badge b-ok">03 恢复重试</span><strong>不丢条件</strong><small>网络恢复后点重新加载</small></div>
+      </div>
+      <div class="next-bar"><span>客户支持门户 P1 · 全部 7 课已完成</span><span class="badge b-act">可回看全景导览 CSP-OVW-001</span></div>
+      <p class="caption">遇到冲突先页内刷新，遇到断网等恢复后直接重新加载。</p>
     </div></div>
   </figure>
 </div>
 </main>
-<script>
-const lines = ["顾问发布公开回复。", "问题单写入一条公开记录。", "客户打开详情，能查阅这条回复。"];
-const sequence = document.getElementById("sequence");
-document.getElementById("advance").addEventListener("click", () => {
-  const next = Number(sequence.dataset.active) % lines.length;
-  sequence.dataset.active = String(next + 1);
-  document.getElementById("flow-line").textContent = lines[next];
-});
-</script>
 </body>
 </html>
