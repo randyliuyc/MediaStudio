@@ -10,7 +10,7 @@
 
 - [系列规划与统计口径](系列规划.md)
 - [Q1–20 决策与落地文件](决策与落地.md)
-- [课程台账、覆盖矩阵和岗位路径](index.html#ledger)以 [catalog.js](catalog.js) 为单一数据源。
+- 课程目录与岗位学习路径以 [data/registry.js](data/registry.js) 与分产品清单（如 [data/csp.js](data/csp.js)）为单一数据源，支持多模块无冲突扩展及 `?embed=1#<课号>` 内嵌播放。
 - [统一模拟数据与案例](模拟数据.md)
 - [视觉与声音规范 V2.0（全屏实操与动画导览版）](视觉规范.md)
 - [课程制作模板 V2.0](模板/课程制作.md) · [逐课制作与审片清单](模板/逐课审片清单.html) · [系列制作与审片技能](../../.agents/skills/totallink-academy/SKILL.md)
