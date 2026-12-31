@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>老刘和他的 AI 团队 · 首季选集</title>
+<title>老刘的 AI 团队 · 首季选集</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--background,#fff);color:var(--foreground,#222522);font:14px/1.65 var(--font-sans,system-ui),sans-serif;--line:var(--border,#dededb);--s:var(--muted,#f4f5f6);--dim:var(--muted-foreground,#616771);--r:var(--radius,10px);--p:var(--chart-2,#087c77);--d:var(--chart-1,#ba4c26);--o:var(--chart-4,#6455b1)}
@@ -87,14 +87,14 @@ h1{font-size:clamp(20px,4.8vw,31px)}
 </style>
 </head>
 <body>
-<header><div><small>第一季 ／ 五章十六集 · 2026.12.26</small><h1>老刘和他的 AI 团队</h1></div>
+<header><div><small>第一季 ／ 五章十六集 · 2026.12.29</small><h1>老刘的 AI 团队</h1></div>
 <div class="heads">
 <figure><img alt="萧何，赭黄底，文冠" src="分集资料/laoliu-593-xiaohe.png"/><figcaption>萧何</figcaption></figure>
 <figure><img alt="韩信，朱红底，武盔" src="分集资料/laoliu-593-hanxin.png"/><figcaption>韩信</figcaption></figure>
 <figure><img alt="张良，青绿底，白衣" src="分集资料/laoliu-593-zhangliang.png"/><figcaption>张良</figcaption></figure>
 </div></header><p class="caption">我写过程序，做过项目经理，也带过团队。这一次，我想把工厂里的经验做进软件，看看自己还得重新学些什么。</p>
 <div class="lead">
-<p>《这一次，轮到我自己了》 <a href="序章-这一次轮到我自己了-产品定位与时代见证增补试读稿-多张色纺订单修订版.md">增补试读稿 · 多张色纺订单修订版</a> · 24 段，预计 06:29，待讨论</p>
+<p>序章《这一次，轮到我自己了》随第 01 集开头播出，独立分章。<a href="../序章-这一次轮到我自己了/定稿-R11/README.md">序章 R11 横竖屏定稿 · 08:21.500</a> · <a href="系列总规划.md#review-current">系列规范</a> · <a href="序章-这一次轮到我自己了-产品定位与时代见证增补试读稿-多张色纺订单修订版.md">多张色纺订单增补试读稿</a> · 历史文字版</p>
 <details id="序章早期试读"><summary>早期试读存档　这一次，轮到我自己了</summary>
 <small>原试读安排 · 约 4～5 分钟 · 放在第 01 集片头</small>
 <p>旧稿参考 · <a href="序章-这一次轮到我自己了-产品定位与时代见证增补试读稿.md">原 24 段增补稿</a> · <a href="序章-这一次轮到我自己了-纪录片分镜文稿-试读版.md">原 21 段分镜稿</a> · <a href="序章-纪录片声音分工试读稿.md">原分声试读稿</a> · <a href="序章旁白-这一次轮到我自己了-口播校订稿V2.1.md">V2.1 原始定稿</a> · <a href="第01集-两张色纺订单-试拍分镜建议.md">第 01 集原四镜稿</a></p>
@@ -118,29 +118,16 @@ h1{font-size:clamp(20px,4.8vw,31px)}
 <p>能赶上这么一个大变革的时代，我特别激动，也特别荣幸。我也想做整个洪流中的一滴水，为这场变革做一点小小的贡献。</p>
 <p>这是我的一个理想，也是我的一份执着。</p>
 <p class="turn">〔片名后，桌上出现两张示意订单〕</p><p>咱们就从我当年在一家色纺企业碰到的问题讲起。我先请你帮我排两张订单。</p></details>
-<details><summary>第 08 集　我认同土豆姐的理念，为什么还要自己做取舍？</summary>
-<p>AI 告诉我，工作台改好了。测试有记录，截图一共八张。你觉得这次交付，我可以收了吗？</p><p><strong>我这边碰到的问题特别简单。我打不开它。</strong></p>
-<p>你要问按钮放得对不对、页面排得清不清楚，截图能帮上忙。你要问我晚一点回来，能不能打开这个版本亲手试一遍，哪张截图能回答？</p>
-<p class="turn">先替下面三个问题选一种证据，再点开看。</p>
-<details><summary>①　我只改供应商名称，为什么还要看账期？</summary><p>两个人先后编辑时，旧档案可能把另一个人刚改好的账期覆盖掉。验证时把“应当改变”和“绝不能跟着变”都写下来，保存以后再读一遍。该场景来自隔离测试库的返修记录。</p></details>
-<details><summary>②　移动一个按钮，要跑三组盲评吗？</summary><p>先在不同屏宽下核对位置、可见性、操作与权限。三组盲评用来比较不同说明对 AI 完成任务的帮助。先想清要作哪个决定，再选证据。</p></details>
-<details><summary>③　每项验收都要从头再做一遍吗？</summary><p>先检查现有证据是否对应本次版本、覆盖这次风险。证据冲突或缺失时补验，关键业务保留独立复核。问答、布局和数据写入适用的材料不同。</p></details>
-<small>历史回顾与教学演示分开。完整专题稿附两段跟做提问和材料出处。</small></details>
-<details><summary>取材簿　从日常会话里找下一期</summary>
-<p><strong>只点了一下停用，为什么还要核重量？</strong> 一份物料档案只变了状态，未编辑的高精度重量末位也变了。给验收表加一栏“必须保持原样的字段”。</p>
-<p><strong>数据保护住了，人为什么还不能继续干活？</strong> 切换公司时，先验证不会把草稿写错地方，再检查迟迟等不到结果时，用户有没有恢复操作的办法。</p>
-<p><strong>同一个问题连续退回几次，要不要换人？</strong> 每次检查是否排除了一个可能，是否有下一步能验证的假设。把有进展的排查和重复尝试分开。</p>
-<small>前两条来自隔离环境的验证。后一条是团队的介入原则，不能据此声称换人更快。</small>
-</details></div>
+</div>
 <main>
 <div class="nav" role="group" aria-label="按学习方向查找选集">
 <input id="all" type="radio" checked="checked" name="way"/><label for="all">顺着看 16</label>
-<input id="prod" type="radio" name="way"/><label for="prod">产品设计 5</label>
-<input id="dev" type="radio" name="way"/><label for="dev">带队开发 6</label>
-<input id="orca" type="radio" name="way"/><label for="orca">Orca 实操 5</label>
+<input id="prod" type="radio" name="way"/><label for="prod">产品设计 3</label>
+<input id="dev" type="radio" name="way"/><label for="dev">带队开发 10</label>
+<input id="orca" type="radio" name="way"/><label for="orca">Orca 实操 3</label>
 </div>
-<p class="help">点章节或集名看选题和练习。最下方可以试算一道生产题。</p>
-<section class="unit"><input type="checkbox" id="unit1" checked/><label for="unit1" class="heading"><span class="n">壹</span>车间里的多张订单<small>01 – 04</small></label>
+<p class="help">展开章节或集名看选题和练习。片名仍可调整。另见<a href="#shorts">两支配套实操短片</a>和<a href="#demo">后续专题的旧待检练习</a>。</p>
+<section class="unit"><input type="checkbox" id="unit1" checked/><label for="unit1" class="heading"><span class="n">壹</span>从一叠订单到一支队伍<small>01 – 04</small></label>
 <details class="ep p" id="ep01"><summary><span class="n">01</span><span class="tag">产品</span>多张色纺订单，哪一步才分开？</summary>
 <p>假如客户只改了外箱上的一张标签，前面那批棉花也得重新排吗？从一叠匿名订单里取四张，看看各单在哪道工序才分开。</p>
 <div class="inside order-flow">
@@ -157,37 +144,48 @@ h1{font-size:clamp(20px,4.8vw,31px)}
 </table>
 <p>先只改丁单的外箱标签，再试试同色但配比不同。哪一步会变？若要求换筒管或改筒重，要在络筒前核对。</p>
 <p>若从头按成品逐单排，计划员还得汇总前纺需求、协调机台和交期，完工后再按单分摊和核对报工。试着沿“订单来源 → 生产任务 → 机台排程”把各单的数量对回去。图表供练习，排程与报工回写均待验证。</p>
-<p><a href="第01集-多张色纺订单-四镜试拍分镜修订版.md">第 01 集四镜修订版</a> · <a href="分集资料/首章与跟做练习.md">首章与跟做练习</a> · <a href="史料/多张色纺订单-业务核对与拍摄依据.md">业务核对与拍摄依据</a></p>
+<p><a href="第01集-多张色纺订单-四镜试拍分镜修订版.md">第 01 集四镜修订版</a> · <a href="分集资料/首章与跟做练习.md">原首章跟做资料</a> · <a href="史料/多张色纺订单-业务核对与拍摄依据.md">业务核对与拍摄依据</a></p>
 </div></details>
 <details class="ep d"><summary><span class="n">02</span><span class="tag">带队</span>AI 建议先验一张单，我为什么没同意？</summary>
-<p>一张单可以先查投料与报工。用多张订单，才能验共用工序后数量怎样逐单核对与回写。还要单独验一道工序分给多台机器。<em>带走第一轮验收表。这一段只确认了验证范围。</em></p></details>
-<details class="ep o"><summary><span class="n">03</span><span class="tag">Orca</span>我要组支小队，先把哪件事交给谁？</summary>
-<p>拿上集的验收表，在练习项目里写职责、交付物、请示条件。让负责人安排一次只读走查，再找人独立复核丁单的配比变化会影响哪些安排。<em>带走可套用的角色说明和派工消息。按后来的分工做教学复演。</em></p></details>
-<details class="ep o"><summary><span class="n">04</span><span class="tag">Orca</span>我给 AI 起了名字，还画了头像</summary>
-<p>从 12 月 24 日原话和上方三张原头像出发。拍一次起名、写提示词、选图、换图、核对小圆头像的过程。<em>带走“姓名 · 职责”命名表和一份可替换的绘图提示词。</em></p></details>
+<p>一张单可以先查投料与报工。用多张订单，才能验共用工序后的逐单回写。把跨单合做、同工序分机、逐单追溯写进一张色纺验收表，结果栏暂空。<em>第 11 集短回看一行责任，第 16 集带证据回来填结果。</em></p></details>
+<details class="ep o"><summary><span class="n">03</span><span class="tag">Orca</span>我要组支 AI 小队，第一件事交给谁？</summary>
+<p>用丁单标签和配比两次变更练习分工。先认谁交付、谁执行、谁复核，再回看后来的命名和头像。<em>完整操作见<a href="#short-avatar">命名头像短片</a>。</em></p></details>
+<details class="ep d"><summary><span class="n">04</span><span class="tag">带队</span>今天，换 AI 来采访我</summary>
+<p>跟一次 AI 的需求追问，看老刘怎样把省略的业务条件说清。<em>访谈问题与试点决定分开读，第 12 集再看授权。</em></p></details>
 </section>
-<section class="unit"><input type="checkbox" id="unit2"/><label for="unit2" class="heading"><span class="n">贰</span>一套系统的边界<small>05 – 07</small></label>
-<details class="ep p"><summary><span class="n">05</span><span class="tag">产品</span>工厂已经有 ERP，为什么还需要我这套？</summary><p>回到已有系统的工厂，问谁管主数据、谁排产、谁回写。把计划中的模拟回执与真实接入分开。<em>带走两套系统的数据分工表。</em></p></details>
+<section class="unit"><input type="checkbox" id="unit2"/><label for="unit2" class="heading"><span class="n">贰</span>把工厂里的经验做进软件<small>05 – 07</small></label>
+<details class="ep p"><summary><span class="n">05</span><span class="tag">产品</span>企业换软件，一定要推倒重来吗？</summary><p>从色纺转到咖啡，沿一锅豆子看谁下任务、谁称重、谁打标签。画出套件与专业系统的分工。<em>现场联调和其他 ERP 接入分别待回访。</em></p></details>
 <details class="ep d"><summary><span class="n">06</span><span class="tag">带队</span>我说 Linux 也可以，方案里怎么只剩一种？</summary><p>数据库改选，两条原批注与三个建表模板的临时库执行回报。同一天的组件库比较却保留原方案。<em>带走选型记录和影响清单。</em></p></details>
-<details class="ep p"><summary><span class="n">07</span><span class="tag">产品</span>同一家公司，同一种料，均价算几个？</summary><p>两地进价不同，按公司与按地点分别算一遍。回到单据为什么要记地点。<em>带走一张两地计价例题。</em></p></details>
+<details class="ep p"><summary><span class="n">07</span><span class="tag">产品</span>AI 会写代码，可它真的懂业务吗？</summary><p>用盘点与仅退差价两组假设，看看 AI 会先问哪些业务条件。<em>实验待做，会保留第一次就答对的结果。</em></p></details>
 </section>
-<section class="unit"><input type="checkbox" id="unit3"/><label for="unit3" class="heading"><span class="n">叁</span>从提高要求到全面停工<small>08 – 10</small></label>
-<details class="ep d"><summary><span class="n">08</span><span class="tag">带队</span>我认同土豆姐的理念，为什么还要自己做取舍？</summary><p>八张截图和一个打不开的预览，带我们回到采购收货、退货与两份提示词。对照别人的建议、业务风险和真正需要的证据。<em>带走四类验证取舍表和开工、交付两段练习。</em></p></details>
+<section class="unit"><input type="checkbox" id="unit3"/><label for="unit3" class="heading"><span class="n">叁</span>为什么停下来<small>08 – 10</small></label>
+<details class="ep d"><summary><span class="n">08</span><span class="tag">带队</span>我认同土豆姐的理念，为什么还要自己做取舍？</summary><p>八张截图和一个打不开的预览，带我们回到采购收货、退货与两份提示词。对照别人的建议、业务风险和真正需要的证据。<em>带走四类验证取舍表和开工、交付两段练习。</em></p>
+<div class="inside">
+<details><summary>截图能证明晚一点也能打开吗？</summary><p>让体验者从自己的入口再走一遍，记下时间、版本和结果。</p></details>
+<details><summary>移动一个按钮，要看什么证据？</summary><p>在不同屏宽试用，检查位置、操作和可见性。</p></details>
+<details><summary>什么时候需要重新验证？</summary><p>先核已有证据的版本与范围。条件改变、有冲突或覆盖缺口时补验。</p></details>
+</div></details>
 <details class="ep d"><summary><span class="n">09</span><span class="tag">带队</span>12 月 22 日，我让团队停了下来</summary><p>生成、盘查、收尾工具越来越多。保留停工前的观察，翻到当晚指令，再翻到事后清点。<em>带走两次盘点的时间线。</em></p></details>
 <details class="ep o"><summary><span class="n">10</span><span class="tag">Orca</span>一个助手开三个会话，怎么查同一笔改动？</summary><p>用脱敏期初导入记录，在分支、合并请求、工作区三张表中找同一笔工作。<em>带走三份只读核查提问和一张汇总表。</em></p></details>
 </section>
-<section class="unit"><input type="checkbox" id="unit4"/><label for="unit4" class="heading"><span class="n">肆</span>重新分工，再把业务走一遍<small>11 – 13</small></label>
-<details class="ep d"><summary><span class="n">11</span><span class="tag">带队</span>缺料转采购，谁把整条流程验一遍？</summary><p>计划员勾选确认后，再确认一次。让实现者、联调人、负责人和独立复核人各说应提交什么证据。<em>带走一张验收分工表。防重复是待验要求。</em></p></details>
-<details class="ep p"><summary><span class="n">12</span><span class="tag">产品</span>一件都不能发，怎么只建议再做 40 件？</summary><p>区分待检、可发和在制，切换下方的检验结果，观察计划员与仓库的答案。<em>带走一组业务验算题。</em></p></details>
-<details class="ep o"><summary><span class="n">13</span><span class="tag">Orca</span>两个会话，怎样认准同一条决定？</summary><p>一边算补产，一边核发货。两边查同一份决定，换会话再让负责人复述规则和依据。<em>带走记忆、事项和本次会话的分工示例。</em></p></details>
+<section class="unit"><input type="checkbox" id="unit4"/><label for="unit4" class="heading"><span class="n">肆</span>重新分工，哪些权交出去<small>11 – 13</small></label>
+<details class="ep d"><summary><span class="n">11</span><span class="tag">带队</span>缺料转采购，谁把整条流程验一遍？</summary><p>再确认一次同一笔缺口，防重仍待验。回看色纺验收表“逐单追溯”一行，标出执行、复核与负责的人。<em>完整的<a href="#short-handoff">跨会话交接练习</a>另列短片。</em></p></details>
+<details class="ep d"><summary><span class="n">12</span><span class="tag">带队</span>我开始给 AI 放权了</summary><p>接回第 04 集。请画出哪些明确事项能交给负责人、哪些影响其他业务的判断需要请示。<em>练习画一条管理授权的分界。</em></p></details>
+<details class="ep d"><summary><span class="n">13</span><span class="tag">带队</span>只让 AI 看代码，它还能接触什么？</summary><p>用脱敏示意追问任务范围与工具可接触范围。<em>技术权限靠证据核实。</em></p></details>
 </section>
-<section class="unit"><input type="checkbox" id="unit5"/><label for="unit5" class="heading"><span class="n">伍</span>我亲手验收以后<small>14 – 16</small></label>
-<details class="ep p"><summary><span class="n">14</span><span class="tag">产品</span>这两排金额，原来是我让它这么放的</summary><p>从原币与本位币对齐，到同币且三项金额齐全、逐项相同才合并。用同币异额的模拟反例检查公共组件。<em>带走金额显示条件表。</em></p></details>
-<details class="ep d"><summary><span class="n">15</span><span class="tag">带队</span>512 项前端测试通过，为什么还得退回？</summary><p>重看第一轮复验查出的大小写差异，跟着同一批证据走到修复、再验和开发分支推送。<em>带走一张“换个条件再试”的复验单。</em></p></details>
-<details class="ep o"><summary><span class="n">16</span><span class="tag">Orca</span>过几天再问 AI，怎样查清究竟交到了哪一步？</summary><p>从事项查到交付回报，核对体验、复验、推送、合并和上线。换个会话再查一遍。<em>带走一条可复用的交付追问。未验证的格子留空。</em></p></details>
+<section class="unit"><input type="checkbox" id="unit5"/><label for="unit5" class="heading"><span class="n">伍</span>我拿什么说交付了<small>14 – 16</small></label>
+<details class="ep d"><summary><span class="n">14</span><span class="tag">带队</span>AI 还在努力，我为什么要叫停它？</summary><p>请找出哪条新证据支持了继续尝试。<em>单项任务实际叫停的对照仍待取材。</em></p></details>
+<details class="ep d"><summary><span class="n">15</span><span class="tag">带队</span>512 项前端测试通过，为什么还得退回？</summary><p>先看老刘为什么改了金额展示要求，再转到另一轮复验，分别标明范围与版本。追到大小写反例、修复和再验。<em>带走一张“换个条件再试”的复验单。</em></p></details>
+<details class="ep o"><summary><span class="n">16</span><span class="tag">Orca</span>我的 AI 团队，到底干完了多少？</summary><p>换个会话查交付证据，分清产品已有成果、试点验收与色纺示例。回到第 02 集的验收表，按证据写通过或未通过。<em>待验的格子留空。季末把问题交回观众。</em></p></details>
 </section>
 </main>
-<details class="test" id="demo" open><summary>试做第 12 集　这批货检完了，数字怎么变？</summary>
+<section class="lead" id="shorts" aria-label="两支配套实操短片">
+<h2>两支配套实操短片</h2>
+<details id="short-avatar"><summary>我给 AI 起了名字，还画了头像</summary><p>接第 03 集。给练习小队取名、裁切头像，再从侧栏找出该协调返修的人。</p></details>
+<details id="short-handoff"><summary>两个会话，怎样认准同一条决定？</summary><p>接第 11 集。关掉原会话，用已有记录找回原决定、修订依据和待验条件，第 16 集再用它回查交付。</p></details>
+</section>
+<details class="test" id="demo" open><summary>后续专题旧练习　这批货检完了，数字怎么变？</summary>
+<p>这道推演原用于旧目录第 12 集，现随待检补产独立专题保留。</p>
 <p>订单还欠 100 件。已安排的 60 件中，20 件尚未完工，40 件等检验。无其他库存、占用或供给。切换这 40 件的状态。</p>
 <div class="choices" role="group" aria-label="选择检验状态">
 <input type="radio" id="hold" name="s" checked="checked"/><label for="hold">还在待检</label>

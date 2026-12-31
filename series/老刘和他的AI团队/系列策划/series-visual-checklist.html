@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《老刘》逐集制作与审片清单 v1.6</title>
+<style>
+:root{color-scheme:light;background:#efece4;color:#19372e;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;padding:22px 12px}main{max-width:790px;margin:auto;background:#f9f7f0;padding:24px clamp(16px,4vw,34px);border:1px solid #cbd5ca}h1{font:700 clamp(22px,4vw,31px)/1.2 "Songti SC",serif;margin:0 0 6px}h2{font-size:1em;margin:12px 0 4px;border-top:1px solid #b7c9bc;padding-top:7px}p{margin:4px 0}a{color:#185344}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.fields label{display:flex;gap:5px;align-items:baseline}.fields input{flex:1;min-width:0;border:0;border-bottom:1px solid #778d82;background:transparent;font:inherit;color:inherit}.item{display:flex;gap:6px;align-items:baseline}.item input{margin:0;accent-color:#13674f}textarea{width:100%;min-height:60px;border:1px solid #a6b8ac;background:transparent;color:inherit;font:inherit;resize:vertical}.help{font-size:.88em;color:#49655b}button{font:inherit;color:#19493e;background:#e4f1e9;border:1px solid #8aa699;border-radius:4px;padding:3px 9px;margin-top:10px}
+#portrait{border-top:2px solid #296957;margin:16px 0 6px;padding-top:7px}#portrait h2{border:0;margin:0 0 5px}.decision{margin:8px 0}.decision input{accent-color:#13674f}.decision label{display:block;padding:2px 0}.decision .fields label{display:flex}.stage{font-weight:600;color:#155647;padding:5px 0}.checks{border:0;padding:0;margin:0;min-width:0}.checks:disabled{display:none}.checks legend{padding:0;font-weight:600}.fields label{min-width:0}h2,legend{break-after:avoid}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+@page{size:A4;margin:13mm}@media print{body{padding:0;background:white;font-size:10pt}main{width:100%;max-width:none;border:0;padding:0}button{display:none}section,.item{break-inside:avoid}}
+</style>
+<main>
+<h1>《老刘》逐集制作与审片清单</h1>
+<p class="help">按实际验收勾选，未测或未通过写到末栏。可打印或存为 PDF。 <a href="series-visual-v1.md#production-workflow">系列视觉规范 v1.6</a></p>
+<div class="fields">
+<label>集名／镜组 <input type="text"></label><label>底版／输出版 <input type="text"></label>
+<label>负责人／复审者 <input type="text"></label><label>日期／时码制式 <input type="text"></label>
+</div>
+<section id="portrait">
+<h2>本集画幅与交付顺序</h2>
+<p class="help">每集先定横屏，老刘明确要求后再做竖版。横屏的两种播放文件和手机缩览均不计作竖屏正片。<a href="series-visual-v1.md#portrait">查看竖屏规范</a></p>
+<div class="decision">
+<label><input id="wide" type="checkbox"> 老刘已确认本集横屏定稿</label>
+<label><input id="request" type="checkbox"> 老刘已明确要求以本集定稿制作竖屏全片</label>
+<div class="fields">
+<label>横屏版次与确认出处 <input type="text" id="base"></label>
+<label>竖版要求出处 <input type="text" id="brief"></label>
+</div>
+</div>
+<p id="phase" class="stage" role="status">两项都确认后才进入竖屏制作。</p>
+<fieldset id="portraitChecks" class="checks">
+<legend>竖版适配与独立验收</legend>
+<div class="fields">
+<label>竖版版次与成片 <input type="text"></label>
+<label>验收状态与出处 <input type="text"></label>
+</div>
+<label class="item"><input type="checkbox">核底版摘要和时码，另存 9∶16 全片。逐镜重排人物、证据、流程、图解、字幕与首尾。</label>
+<label class="item"><input type="checkbox">查实际编码 1080×1920、方向、音画同步、音轨、字幕文字和时间。保留横竖逐镜对照。</label>
+<label class="item"><input type="checkbox">核手机缩览、低清、平台遮挡与原速播放。实体设备和未测项分记。竖版已交付与已验收分开登记。</label>
+</fieldset>
+</section>
+<section><h2>开工与代表帧</h2>
+<label class="item"><input type="checkbox"><span><a href="series-visual-v1.md#series-identity">开题五问</a>写明人、条件、判断、复验与证据边界。核原版、最新底版和逐条反馈映射。</span></label>
+<label class="item"><input type="checkbox"><span>缩小封面看两秒。检查节目字标、真实头像、产品原标与名称、片尾提问和连播。</span></label>
+
+<label class="item"><input type="checkbox">锁定版次、授权、证据类型和镜表。记录镜号、原声入点、观众问题、版式与出处。</label>
+<label class="item"><input type="checkbox">校封面、片名、首个现场、最密图解、双行字幕和片尾。例外有证据及确认人。</label>
+</section>
+<section><h2>制作中</h2>
+<label class="item"><input type="checkbox"><span><a href="series-visual-v1.md#physical-consistency">逐物核对</a>屏幕四边、侧标方向、筒芯遮挡、辊面落点和反向运动。低清压缩复看浅深底与照片。</span></label>
+<label class="item"><input type="checkbox"><span>核订单和工单语境。分清实测、计划、回忆、假设、原文与改写。</span></label>
+
+<label class="item"><input type="checkbox"><span>按<a href="series-visual-v1.md#story-explanation">系列讲法</a>留判断时间，跟住实物、展开一层、核反例和交接凭据。回到老刘的选择，分清假设、实践与待验。</span></label>
+<label class="item"><input type="checkbox">右上默认留空，逐镜查首、中、末和动效边界，删掉整块底、边、影及残字，保留内容层。保留提示记具体误解或必留依据。</label>
+<label class="item"><input type="checkbox">四单分别映射甲→A、乙→B、丙→C、丁→D；数值、分类色和动线一致，C 和 D 到贴箱签才分开。</label>
+<label class="item"><input type="checkbox">复听英文字母名，核脚本、音轨、画内字、SRT 和图形。护住“甲方、乙方”、真实单号、P-01／Q-01、罗马数字、原文与历史素材。</label>
+<label class="item"><input type="checkbox">核字体、安全带、手眼光影、箭头和顺逆查。静音懂动作，原声与动词、字幕、气口及接点对齐。</label>
+</section>
+<section><h2>声音与停顿</h2>
+<label class="item"><input type="checkbox"><span><a href="series-visual-v1.md#theme-review">复听已选音乐</a>核编号、授权、前奏、尾韵和下一句。无乐底轨单独核，旧曲无叠加。</span></label>
+<label class="item"><input type="checkbox"><span>比较前后同窗人声，避免补高房间声。复听气口、刻意的停顿和切点两侧。</span></label>
+
+<label class="item"><input type="checkbox">按场景选乐，锁定收尾与承接声。检查解说、字母、气口和结尾引导。</label>
+<label class="item"><input type="checkbox">分轨听末音，各交付版原速听上下句。排查底声突断、抽吸及余响盖字，记录有意静默。</label>
+</section>
+<section><h2>看实际交付件</h2>
+<label class="item"><input type="checkbox"><span>标清自检、独审、主编复审和终审各自结论，注明推荐版、待核范围及发行边界。</span></label>
+
+<label class="item"><input type="checkbox">横屏普通版与 Mac 兼容版均由高清源输出 1920×1080。各自核解码、时码、首尾、声画、外置字幕和原生播放记录。</label>
+<label class="item"><input type="checkbox">解码取样分类签的字实心笔画与标签实心底，纸面不计。校手机缩览、去色复读、实际播放。实体设备、人耳和独立复审分别记录。</label>
+<label class="item"><input type="checkbox">换一个条件复述为什么改、怎样验。自检和观众反馈分开记，误解落到时码。</label>
+</section>
+<section><h2>定稿后归档</h2>
+<label class="item"><input type="checkbox"><span>按<a href="../../../.agents/skills/laoliu-visual-review/references/delivery.md#archive">归档步骤</a>锁定实际交付和授权范围，核对批次、同帧多条、内外字幕及例外用词。</span></label>
+<label class="item"><input type="checkbox"><span>新目录复建并比对摘要，更新现行入口。归档与发行分记。<a href="../序章-这一次轮到我自己了/定稿-R11/README.md">序章范例</a></span></label>
+</section>
+<section><h2>例外、实际证据与未验项</h2>
+<p class="help" id="field-help">镜号／时码 · 具体误解或未测原因 · 取样点、比值或证据 · 处理／确认人</p>
+<textarea rows="3" aria-label="例外、实际证据与未验项" aria-describedby="field-help"></textarea>
+</section>
+<button type="button" onclick="window.print()">打印清单</button>
+</main>
+<script>
+const wide = document.getElementById('wide');
+const request = document.getElementById('request');
+const checks = document.getElementById('portraitChecks');
+function updatePhase() {
+  checks.disabled = !(wide.checked && request.checked);
+  document.getElementById('phase').textContent = !wide.checked
+    ? '横屏待定稿。先完成横屏，竖屏暂不开工。'
+    : !request.checked ? '横屏已定稿，竖屏待指示。'
+    : '两项已确认。按本集横屏定稿制作竖屏全片，单独记录验收。';
+}
+wide.addEventListener('change', updatePhase);
+request.addEventListener('change', updatePhase);
+window.addEventListener('pageshow', updatePhase);
+updatePhase();
+</script>
+</html>
