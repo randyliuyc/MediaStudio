@@ -76,7 +76,7 @@
       }
 
       const rawRoot = override || this.onlineMediaRoot;
-      const pageBase = typeof location !== "undefined" && location.href ? location.href : "https://totallinkroaster.com:9543/";
+      const pageBase = typeof location !== "undefined" && location.href ? location.href : "https://totallinkroaster.com:9045/";
       const rootUrl = new URL(ensureSlash(rawRoot), pageBase);
       const productPath = encodeURIComponent(lesson.mediaPath || lesson.productCode || lesson.productId);
       const lessonPath = encodeURIComponent(lesson.id);
