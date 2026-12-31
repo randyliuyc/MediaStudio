@@ -2,7 +2,7 @@ name: Laoliu archive
 on:
   pull_request:
     paths:
-      - "series/老刘和他的AI团队/**"
+      - "series/老刘的AI团队/**"
       - ".agents/skills/laoliu-visual-review/**"
       - ".github/workflows/laoliu-archive.yml"
 permissions:

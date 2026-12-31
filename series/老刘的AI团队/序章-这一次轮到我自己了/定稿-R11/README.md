@@ -39,7 +39,7 @@ python3 -B "$checks/check_archive.py" --media "$media"
 ## 从全新目录复建
 
 ```sh
-episode='series/老刘和他的AI团队/序章-这一次轮到我自己了/定稿-R11'
+episode='series/老刘的AI团队/序章-这一次轮到我自己了/定稿-R11'
 export PYTHON="$HOME/Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python"
 zsh "$episode/工程/重建.zsh" "$media" "$(mktemp -d)/R11"
 ```

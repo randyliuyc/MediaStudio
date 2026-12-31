@@ -11,7 +11,7 @@ import sys
 from check_subtitles import read_srt
 
 ROOT = Path(__file__).resolve().parents[4]
-SERIES = ROOT / "series/老刘和他的AI团队"
+SERIES = ROOT / "series/老刘的AI团队"
 PLAN = SERIES / "系列策划"
 R11 = SERIES / "序章-这一次轮到我自己了/定稿-R11"
 PORTRAIT = R11 / "竖屏"
