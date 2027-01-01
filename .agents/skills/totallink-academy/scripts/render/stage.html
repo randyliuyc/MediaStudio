@@ -1,0 +1,170 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:SHS;src:url('/shs-m.otf');font-weight:500}
+@font-face{font-family:SHS;src:url('/shs-b.otf');font-weight:700}
+@font-face{font-family:SHS;src:url('/shs-h.otf');font-weight:900}
+*{box-sizing:border-box}
+body{width:1920px;height:1080px;margin:0;color:#183247;overflow:hidden;font:500 36px/1.35 SHS;background:linear-gradient(90deg,#008c870d 1px,transparent 1px),linear-gradient(0deg,#008c870d 1px,transparent 1px),#f3f9fa;background-size:64px 64px}
+main{position:absolute;inset:0;padding:56px 96px 0}
+.row,.lane{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.crumb{font-size:28px;font-weight:700;color:#006662;letter-spacing:.02em;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.crumb .pill{background:#E1F4F2;color:#006662;padding:4px 16px;border-radius:8px;font-size:24px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:22px;white-space:nowrap}
+.disclosure{font-size:24px;font-weight:500;color:#4A6678}
+.top-logo{height:38px;display:block}
+h1{font-size:58px;line-height:1.18;margin:24px 0 28px;font-weight:900}
+.canvas{height:492px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.cell,.slot,.tag,.value{--t:#006661;--p:#e0f4f0}
+.blue{--t:#1d57ad;--p:#e7f1ff}
+.gold{--t:#904600;--p:#fff1d6}
+.ok{--t:#126040;--p:#e2f4eb}
+.red{--t:#a82323;--p:#fde9e9}
+.ghost{--t:#526772;--p:#eef2f4}
+.row>div{flex:1;min-width:0}
+.cell{position:relative;background:white;box-shadow:0 8px 20px #153a5109;border-radius:22px;border:2px solid #cddfe3;padding:38px 36px;min-height:266px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.cell b{font-size:49px;line-height:1.25;color:var(--t)}
+.cell label,.lane label{font-size:32px;color:#36586a}
+.cell small{font-size:32px;font-weight:500}
+.cell.active{background:var(--p);border:4px solid var(--t);padding:36px 34px}
+.cell.dash,.slot.dash{border-style:dashed}
+.note{position:absolute;left:96px;right:96px;top:744px;height:91px;display:flex;align-items:center;gap:24px;font-size:38px;font-weight:700}
+.tag{font-size:29px;color:white;background:var(--t);padding:10px 23px;border-radius:9px}
+.arrow{font-size:62px;font-weight:900;color:#006b67}
+.lane{background:#fff;border-radius:16px;border:2px solid #cedfe3;padding:24px 30px}
+.lane>strong{width:312px;display:block;font-size:44px}
+.lane label{display:block;font-weight:500;margin-top:12px}
+.slot{display:flex;min-height:114px;align-items:center;justify-content:center;flex-direction:column;flex:1;border:3px solid var(--t);border-radius:12px;font-size:40px;font-weight:700;color:var(--t);background:var(--p)}
+.slot small{font-size:30px;margin-top:5px;color:#304b5a;font-weight:500}
+.route .cell{padding:22px 8px;text-align:center;min-height:248px}
+.route .cell b{font-size:47px}
+.route .cell small{font-size:30px}
+.route .arrow{font-size:38px}
+.hero{display:flex;gap:78px;height:685px;align-items:center}
+.hero>div:first-child{flex:1}
+.hero h1{font-size:76px;margin:22px 0}
+.hero aside{width:700px;background:white;border-radius:30px;border:2px solid #c7dedf;padding:26px 50px;box-shadow:0 12px 35px #1832470d}
+.hero aside p{display:flex;align-items:center;gap:25px;margin:0;padding:36px 0;font-size:41px;font-weight:700}
+.hero aside p+p{border-top:2px solid #dae8ea}
+.hero aside b{color:#006662;background:#def4f0;border-radius:50%;width:68px;line-height:68px;text-align:center;font-size:34px}
+.hero aside p.current{color:#006662}
+.hero aside p.current b{color:#fff;background:#006662}
+.kicker{font-size:32px;color:#006662;font-weight:700}
+.question{font-size:52px;font-weight:900;margin:10px auto 25px;text-align:center;color:#183247}
+.sachets{display:flex;gap:14px;margin:0 30px}
+.sachets span{flex:1;border-radius:12px;background:#006662;color:white;text-align:center;line-height:148px;border-block:10px double #ddf1ee;font-size:40px;font-weight:700}
+.sachets span:nth-child(n+9){background:#1d57ad}
+.end{height:900px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.end img{width:550px}.end h1{margin:46px 0 24px}
+/* 统一封面（与 CSP R03 同一模板） */
+.cover-wrap{width:100%;height:860px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:68px;align-items:center;padding-top:10px}
+.cover-brand{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.cover-brand img{height:52px;display:block}
+.cover-brand span{font-size:32px;font-weight:700;color:#006662;padding-left:22px;border-left:3px solid #CFE0E5}
+.cover-bar{width:120px;height:8px;border-radius:4px;background:#008C87;margin-bottom:28px}
+.cover-title{font-size:74px;font-weight:900;line-height:1.16;margin:0 0 24px;color:#183247}
+.cover-sub{font-size:36px;font-weight:700;color:#006662;margin:0 0 34px}
+.cover-meta{display:inline-flex;align-items:center;gap:16px;background:#FFF;border:2px solid #CFE0E5;border-radius:14px;padding:12px 24px;font-size:26px;font-weight:700;color:#4A6678}
+.cover-card{background:#FFF;border:2px solid #CFE0E5;border-radius:22px;box-shadow:0 12px 32px rgba(24,50,71,0.07);padding:38px 42px}
+.cover-card h3{font-size:34px;font-weight:900;padding-bottom:20px;border-bottom:2px solid #E6F0F2;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cover-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;font-size:29px;font-weight:700;border-bottom:1px dashed #E4EFF2}
+.cover-row:last-child{border-bottom:none}
+.cover-row.current>span:first-child{color:#006662}
+.cover-row.current .ktag{box-shadow:0 0 0 2px currentColor inset}
+.ktag{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;padding:6px 16px;border-radius:10px;font-size:24px;font-weight:700}
+.kt-act{background:#E1F4F2;color:#006662}
+.kt-data{background:#E5F0FC;color:#1D57AD}
+.kt-att{background:#FEF2DA;color:#9A4E00}
+.kt-ok{background:#E2F4EB;color:#156743}
+.kt-err{background:#FDE9E9;color:#A82323}
+
+.sources{display:grid;grid-template-columns:290px 285px 285px 285px 1fr;gap:14px;text-align:center;align-items:stretch}
+.sources>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:158px;border-radius:15px;background:white;color:#19354a;border:2px solid #d0e2e6;font-size:40px;font-weight:700}
+.sources .key{background:none;border:0;min-height:66px;font-size:33px;color:#36586a}
+.sources .hit{border:4px solid var(--t);background:var(--p);color:var(--t)}
+.sources .total{background:var(--t);color:white;border:none}
+.sources small{font-size:29px;margin-top:10px;font-weight:500}
+.sources .empty{background:#edf2f4;color:#546f7b;font-size:31px;font-weight:500}
+.sources .focus{box-shadow:inset 0 0 0 5px #a15200}
+</style>
+<main id="stage"></main>
+<script>
+const logo='<img src="/logo.png">';
+const arrow='<span class="arrow">→</span>';
+const row=(...items)=>'<div class="row">'+items.join('')+'</div>';
+const card=(cap,value,detail,theme='',on=true)=>'<div class="cell '+theme+(on?' active':'')+'"><label>'+cap+'</label><b>'+value+'</b><small>'+detail+'</small></div>';
+const slot=(main,sub,theme='')=>'<div class="slot '+theme+'">'+main+'<small>'+sub+'</small></div>';
+const lane=(name,meta,...list)=>'<div class="lane"><strong>'+name+'<label>'+meta+'</label></strong>'+list.join('')+'</div>';
+const theme=(n,match,color='')=>n===match?color:'ghost';
+const route=(start=false)=>'<div class="row route">'+['烘焙','养豆','磨粉','内包','装盒'].map((op,i)=>card('工序 '+(i+1),op, start?(i===3?'排到机台':'按工序报工'):['熟豆','养豆完成','咖啡粉','360 袋','30 盒'][i],i===4?'blue':'', i===3||(!start&&i===4))).join(arrow)+'</div>';
+const box12=(z=false)=>'<div class="sachets">'+Array.from({length:12},(_,i)=>'<span>'+(i<8?'P1':'P2')+'</span>').join('')+'</div>';
+const map5=(on=[])=>'<div class="row route">'+['生产来源','生产任务','任务工序','排程任务','排程明细'].map((v,i)=>card('0'+(i+1),v,['谁要货','做什么、做多少','经过哪些工序','本次排多少','在哪儿、何时做'][i],i<3?'':'blue',on.includes(i))).join(arrow)+'</div>';
+const table=(heads,rows,on=[],hue='')=>'<div class="board">'+[heads,...rows].map((r,i)=>'<div class="tr '+(!i?'th':on.includes(i-1)?'value selected '+hue:'')+'">'+r.map(x=>'<div>'+x+'</div>').join('')+'</div>').join('')+'</div>';
+document.head.insertAdjacentHTML('beforeend','<style>.board{border:2px solid #cbdee1;border-radius:20px;background:white;overflow:hidden}.tr{display:grid;grid-template-columns:24% 40% 36%;font-size:35px;line-height:1.25;padding:23px 0}.tr>div{padding:0 25px}.tr>div:first-child{font-weight:700}.th{background:#193548;color:white;font-size:30px;padding:17px 0}.selected{background:var(--p);box-shadow:inset 10px 0 var(--t);color:var(--t);font-weight:700}.tr+.tr{border-top:2px solid #dae8ea}.row.route{gap:15px}.route .cell b{font-size:44px}.note{font-size:36px}.mini{font-size:33px;text-align:center;color:#246377;font-weight:700}.lane strong{font-size:40px}.slot{padding:8px}.cell b{font-size:46px}</style>');
+function render(ch,n){
+  let title='', content='',tip='',tag='计划员',color='',extra='';
+  const sheet=(h,body,txt,caption='计划员',shade='')=>{title=h;content=body;tip=txt;tag=caption;color=shade};
+  const CHAPTERS=['排程功能的基本逻辑','生产来源怎样合成生产任务','任务工序与半成品管理','排程任务与排程明细的两次拆分','产能试算、暂排与下达','三张订单合并为两项生产任务','两条排程任务、三张卡与分次报工','工作台怎么看当天计划与实际产出','工作台怎样核对计划完成率','工作台汇集哪些异常','来源变化与人工改排','备料跟踪与用料双向查询','工厂如何选择管理深度','组合装的需求怎样安排'];
+  const topbar=ch=>'<div class="topbar"><div class="crumb"><span class="pill">'+String(ch).padStart(2,'0')+'　'+CHAPTERS[ch-1]+'</span><span>生产排程　·　ERP-SCH-001</span></div><div class="top-right"><span class="disclosure">功能规划导览　·　教学示例　·　AI 合成旁白</span><img class="top-logo" src="/logo.png"></div></div>';
+  if(ch===1&&n<3){
+    const rows=[['需求怎么合并？','合并规则','kt-act'],['工序做了多少？','按卡报工','kt-ok'],['哪台机、哪个班来做？','两次拆分','kt-data'],['工作台怎样跟进进度与异常？','跟进边界','kt-att']];
+    extra='<div class="cover-wrap"><div><div class="cover-brand"><img src="/logo.png"><span>TotalLINK Suite 培训中心</span></div><div class="cover-bar"></div><h1 class="cover-title">生产排程<br>全景导览</h1><p class="cover-sub">从生产来源到计划完成情况</p><div class="cover-meta"><span>ERP-SCH-001</span><span>·</span><span>业务流程课 · 功能规划导览</span><span>·</span><span>澄川精造有限公司</span></div></div><div class="cover-card"><h3><span>本课核心主线</span><span class="ktag kt-act">约 10 分钟</span></h3>'+rows.map((r,i)=>'<div class="cover-row'+(n===i?' current':'')+'"><span>0'+(i+1)+'　'+r[0]+'</span><span class="ktag '+r[2]+'">'+r[1]+'</span></div>').join('')+'</div></div>';
+  }else if(ch===1){
+    sheet('同一家工厂，各道工序可以管到不同程度',row(card('先看产量','任务工序报工','按工序记下做了多少','',n===4),card('还要协调设备','排机台与班次','把占用时段安排清楚','blue',n===5),card('再看材料','跟踪物料流转','核对投料和半成品','gold',n===5)),['按生产方式和管理需要选择','从生产任务和工序报工开始','需要时，再把关键工序排细'][n-3],'管理选择')
+  }else if(ch===2){
+    const notes=['合并需求　→　按工序拆分数量　→　安排机台和时段','一笔订单可以有多条产品明细','保留来源系统、单据和明细行','工厂按产品和目标数量组织生产','多条来源可以合成一项生产任务','减少零碎工单，仍能逐笔查数量和交期'];
+    sheet('从需求到生产安排，依次回答五个问题',map5(!n?[]:n<3?[0]:n===3?[1]:[0,1])+row(...(n<4?[slot('生产来源','原单据中的需求',n===3?'ghost':''),arrow,slot('生产任务','工厂要完成的目标',n===3?'':'ghost')]:[slot('客户 A ＋ 客户 B','同产品、同要求、产出可互用'),arrow,slot('一项生产任务','保留两条来源','blue')])),notes[n],n<4?'基本关系':'合并需求')
+  }else if(ch===3){
+    if(n<2||n===5)sheet('生产任务展开后，每道工序单独设目标',map5([2])+row(slot('任务工序','产出物 · 单位 · 目标量'),arrow,slot('无需细排','按任务工序直接报工',n===5?'':'ghost'),slot('需要细排','建立排程任务','blue')),['一个生产任务可以包含多道工序','每道工序分别决定是否需要排程','','','','直接报工也能留下生产实绩'][n],'任务工序')
+    else if(n===2)sheet('工序变了，衡量产量的单位也会变',row(card('磨粉','公斤','咖啡粉'),arrow,card('内包','袋','独立包装'),arrow,card('装盒','盒','盒装成品','blue')),'不同产出单位分开统计','产出单位')
+    else sheet('半成品要不要单独管库存？',row(card('无需独立库存，也无独立物料清单','记录产出与交接','名称、单位、数量，随工序跟踪','',n===3),card('需要独立库存','管理收发和结存','按实际业务办理入库、领用或移库','blue',n===4)),'根据半成品实际用途选择管理方式','半成品')
+  }else if(ch===4){
+    const notes=['第一次拆分，确定这次安排的数量','每条排程任务只属于一道任务工序','先安排急需部分，余量另排','第二次拆分，安排具体的生产时段','每段连续生产对应一行明细','分机台或时段不连续，都可以拆成多行','一次分数量，一次分机台和时段'];
+    const below=n<3?row(slot('一道任务工序','工序目标量'),arrow,slot('排程任务 1','先安排的量','blue'),slot('排程任务 2','另行安排的量','blue')):row(slot('一条排程任务','本次安排量','blue'),arrow,slot('明细 1','机台、班组、班次'),slot('明细 2','起止时间、数量'));
+    sheet(n<3?'从任务工序到排程任务，这次先排多少？':'从排程任务到排程明细，具体怎么做？',map5(n<3?[2,3]:n===6?[2,3,4]:[3,4])+below,notes[n],'两次拆分','blue')
+  }else if(ch===5){
+    if(n<3)sheet('选定机台，产能可以从两个方向试算',row(card('按数量试算','要用多久？','计划数量 ÷ 标准产能','',n===0),card('按时段试算','能做多少？',n===2?'120 袋 / 小时 × 1 小时 ＝ 120 袋':'标准产能 × 可用时长','blue',n>0)),n===2?'教学示例，假设这一小时全部用于生产':'计划员对照机台的标准产能和空档，自主选机','产能试算')
+    else if(n===3)sheet('整批生产，保留原目标才能看出多做了多少',row(card('原计划','工序目标','保持原数量'),arrow,card('分批安排','按整批取整','汇总预计产出','blue'),arrow,card('核对差额','预计超产量','由计划员决定是否调整','gold')),'预计产出超过目标，原计划仍可对照','批量约束','gold')
+    else sheet('什么时候占用机台？什么时候车间接单？',row(card('试算','未占用','比较不同安排','ghost',false),arrow,card('确认并保存','暂排','已占用，尚未下达','blue',n===4),arrow,card('下达明细','工序卡','车间按卡执行','',n===5)),n===4?'保存暂排后，机台占用表才显示这段安排':'每下达一条明细，对应一张工序卡','人工调度')
+  }else if(ch===6){
+    const block=(a,b,k)=>'<div class="'+k+'">'+a+'<small>'+b+'</small></div>';
+    const none='<div class="empty">—</div>';
+    const grid='<div class="sources">'+['单品','客户 A','客户 B','客户 C','生产任务'].map(x=>'<div class="key">'+x+'</div>').join('')+['P1','P2'].map((v,i)=>{
+      const k=i?'blue':'value';
+      return block(v,'12 袋 / 盒',k+' hit')+(n?block(i?'8 盒':'10 盒','第 '+(i+1)+' 行',k+' hit')+(i?none:'')+block(i?'12 盒':'20 盒','第 1 行',k+' hit')+(i?'':none):none.repeat(3))+(n>=2?block(i?'P2　20 盒':'P1　30 盒',i?'内包 240 袋':'内包 360 袋',k+' total') :none)
+    }).join('')+'</div>';
+    sheet(n===4?'五道工序，只细排内包':'三张订单，怎样合并生产？',n===4?route(true):grid,['澄川精造有限公司 · 模拟订单 · 挂耳咖啡每盒 12 袋','客户 A 的订单里有两条不同的产品明细','按单品合并，四条来源变成两项生产任务','接下来只看 P1，30 盒 × 12 袋 ＝ 360 袋','其他四道工序直接按任务工序报工'][n],'教学示例')
+  }else if(ch===7){
+    if(n<3)sheet('内包 360 袋，分两次排，落到三段生产安排',lane('排程任务 1','240 袋',...(n?[slot('白班 · 1 号机','120 袋'+(n===2?'　工序卡 1':'')),slot('白班 · 2 号机','120 袋'+(n===2?'　工序卡 2':''))]:[slot('白班','安排 240 袋','blue')]))+lane('排程任务 2','120 袋',slot(n?'晚班 · 1 号机':'晚班',n===2?'120 袋　工序卡 3':'安排 120 袋','blue')),['先拆数量，240 袋 ＋ 120 袋 ＝ 360 袋','再拆明细，白班两行，晚班一行','全部下达，三条明细对应三张工序卡'][n],'P1 内包')
+    else sheet('白班 1 号机，同一张卡分两次报工',row(card('第一次','50 袋','按卡报工'),'<span class="arrow">＋</span>',card('第二次','70 袋','仍用原卡'),arrow,card('累计报产','120 袋',n===5?'其中多少袋合格？':'计划 120 袋',n===5?'gold':'blue')),['工序卡 1　白班 · 1 号机 · 计划 120 袋','同卡分次投料和报工，分别累计','报产量和合格量，要分开核对'][n-3],'按卡报工')
+  }else if(ch===8){
+    if(n<4)sheet('生产进度工作台，先分清三个问题',table(['查看内容','计划员关心什么','先看哪里'],[['当天计划','今天该做完的，做完了吗？','计划完工日、原卡累计合格量'],['当天实产','今天现场做了多少？','实际生产日、机台、班次、班组'],['异常与变化','哪件事要先跟进？','往日未解除项、最新变化']],n===2?[0]:n===3?[1]:[]),['每天先看计划、实产和变化','计划完成情况和现场实绩分开看','每条明细的全量归入计划完工的生产日','按实际生产日，记给真正完成生产的机台和班组'][n],'工作台')
+    else sheet('一张昨天到期的卡，今天又报了 20 袋',row(card('昨天 · 计划完工日','原计划仍在昨天','查原卡累计合格量','blue',n!==5),arrow,card('今天 · 实际生产日','今日实产 ＋20 袋','这次报工也记回原卡','',n!==4)),['跨日续做，原计划归哪一天？','同一笔产出只计一次，原卡累计报工同步更新','今日实产 ÷ 今日计划，不能用来判断原计划完成情况'][n-4],'跨日报工','blue')
+  }else if(ch===9){
+    if(n===1||n===2)sheet('一张卡报了 120 袋，能算全部合格吗？',row(card('累计报产','120 袋','含待检','blue'),'<span class="arrow">＝</span>',card('已确认合格','110 袋','计入达标量','',n===2),'<span class="arrow">＋</span>',card('待检','10 袋','等检验结果','gold',n===1)),n===1?'回到白班 1 号机，假设有 10 袋待检':'当前只能按 110 袋合格量核对达标','工作台')
+    else if(n===5)sheet('成品做完多少，看哪道工序？',row(card('内包','按袋报工','内包产出是装盒的用料','',false),arrow,card('指定成品产出工序','装盒 · 按盒核对','用装盒合格量核对成品目标','blue')),'每道工序各有目标，内包完成不代表装盒完成','成品进度')
+    else if(n===0)sheet('计划完成情况，先按工序和产出单位分组',row(card('磨粉','公斤','单独核对','',false),card('内包','袋','同工序、同单位一起看'),card('装盒','盒','单独核对','blue',false)),'不同单位分组看，避免把公斤、袋和盒混成一个百分比','工作台')
+    else sheet('同组完成率，先逐项核对，再合计',table(['独立算例 · 同工序','目标量与合格量','计入完成量'],[['任务工序一','目标 100 袋　合格 120 袋','计 100 袋，保留超产记录'],['任务工序二','目标 100 袋　合格 80 袋','计 80 袋，仍差 20 袋'],['同组汇总','目标 200 袋　计入 180 袋','180 ÷ 200 ＝ 90%']],n===3?[0]:[1,2],n===3?'blue':''),n===3?'同一任务工序内先汇总可互用的合格量，最多计到目标量':'一项超产不能抵另一项的缺口，超产仍计入实产','完成率')
+  }else if(ch===10){
+    const focus=[[],[],[0],[1],[1],[2],[2],[0,1,2]][n];
+    const cues=['进度默认查今天，未解除的异常包含往日记录','正常待办单独统计，不计入异常数','预计延期量单列，不重复计入待排量','计划完工时间已过，交期还没到，缺少报工和新预估','先向车间核实实际进度，再判断是否影响交期','上一班到期、报工不足、卡未关，工作台继续提醒','接班表单列“交接待核实”，差额不自动加进本班计划','同卡可有多条异常，条件消除后刷新移出'];
+    sheet('工作台上的异常，分别要查什么？',table(['关注项','看到的信号','下一步'],[['预计延期','预计完工晚于要求完工日','核对受影响数量和交期'],['进度待核实','过计划时间，缺最新进度','问现场，补充实际进度'],['交接待核实','上一班到期未报足，卡未关','查原卡，确认余量和接班人'],['来源变化','客户修改了原需求','对照改动，查受影响的任务']],focus,n===2?'red':'gold'),cues[n],n===1?'待办另列':'异常跟踪','gold')
+  }else if(ch===11){
+    if(n<2)sheet('来源变化单独看，哪条需求改了？',table(['变化类型','核对什么','怎么追查'],[['数量','增加或减少多少','核对当前目标与合格量'],['交期','要求完工日是否提前','核对未完成的生产安排'],['备注','生产要求有何改动','向业务人员确认'],['取消','原需求是否还需要生产','核对在制与未关卡']],n?[1]:[],'gold'),n?'同一来源多次变化，集中对照上次核对值与最新值':'核对需求变化后，再决定是否调整生产','来源变化','gold')
+    else if(n<4)sheet('客户 B 希望提前收货，先查哪几张卡？',row(card('变化来源','客户 B · P1','20 盒，要求提前','gold',n===2),arrow,card('合并后的生产任务','P1 共 30 盒','客户 A 10 盒 ＋ B 20 盒','blue'),arrow,card('现场进度','未关工序卡','班组、状态、累计报工','',n===3)),n===2?'先定位变化的那条来源，再看整项任务':'沿任务查现场，确认剩余工作由哪个班组接手','来源变化')
+    else if(n<6)sheet('核对提示和调整排程，是两次不同的操作',table(['操作人','操作','结果'],[['计划员','在来源变化中点“已核对”','移除提示，原排程不动'],['计划员','返回排程，手动调整并保存',n===4?'等待计划员决定':'按新安排重新计算'],['机台占用示意','原安排　16:00 – 17:00',n===4?'仍为 16:00 – 17:00':'改为 14:00 – 15:00']],n===4?[0,2]:[1,2],n===4?'gold':''),n===4?'核对不改变占用，也不触发延期重算':'调整并保存后，才按新安排核对交期影响',n===4?'已核对':'已保存',n===4?'gold':'')
+    else sheet('同一份进度，计划员和班组长怎样配合？',row(card('计划员','查任务、调排程','核对影响，回原业务页调整','blue'),card('班组长','查本组、核现场','授权车间内只读，默认看本组已下达')),'必要时包含暂排，提前核对后续安排','协同跟进')
+  }else if(ch===12){
+    if(n<2)sheet('备料看计划开工日，跨日安排只计一次',table(['备料查询','查看内容','核对重点'],[['已下达','已交给车间的计划用量','按材料和单位汇总'],['暂排','尚未下达的计划用量','与已下达分列'],['累计净耗用','现场已经实际耗用的量','对照报工与投料记录'],['用量未明确','缺少计划用量的安排','单独提示，回排程核对']],n?[0,1,2]:[3],'blue'),n?'计划用量减实耗，不能直接当作需要再备的数量':'按开工日、车间查用料，留意尚未明确用量的安排','备料跟踪')
+    else sheet(n===2?'从装盒用料，往上查内包进度':'从内包产出，往下查谁要用',row(card('上游 · 内包','单袋产出','查预计完工与实际产出','',n===2),'<span class="arrow">'+(n===2?'←':'→')+'</span>',card('关联依据','相同物料编码','按编码查相关记录','gold',n===4),'<span class="arrow">'+(n===2?'←':'→')+'</span>',card('下游 · 装盒','单袋用料','查哪天用、用多少','blue',n===3)),['没有排程的部分，尚无排程日期','不同工序都排程时，可查看下游计划用料','关联查询不预留库存，也不代表已完成分配'][n-2],'双向查询')
+  }else if(ch===13){
+    if(n===0||n===5)sheet('从生产来源到排程明细，按工序选择管理深度',map5(n?[0,1,3,4]:[2])+row(slot('直接报工','无需细排的任务工序'),slot('按卡执行','每条已下达明细一张卡','blue'),slot('工作台跟进','查完成情况、异常与变化','gold')),n?'需求可以合，数量可以拆，现场变化可以追到原记录':'各道工序按需选择，两种报工方式可以并用','课程回顾')
+    else sheet('工厂可以从哪一步开始？',table(['管理需要','怎么安排','能核对什么'],[['简单生产管理','按任务工序报工','每道工序做了多少'],['关键工序管理','只细排瓶颈工序','关键机台何时有空'],['精细生产管理','按机台、班次和时段下达','每张卡的执行情况'],['深入过程管理','跟踪投料、批次和半成品','物料流转和进度偏差']],[n-1]),['','从任务与报工开始','先管最影响交付的一道工序','分开记录每台机、每个班的实际产出','现场需要追溯时，再细化物料管理'][n],'按需选择')
+  }else if(n<2){
+    sheet('组合装 Z1，每盒仍是 12 袋',box12()+row(slot('P1　8 袋','同一盒中的第一种单品'),slot('P2　4 袋','同一盒中的第二种单品','blue')),n?'单品和组合装的需求，能不能合并生产？':'如果还接到一笔组合装订单……','留个问题')
+  }else{
+    extra='<div class="end">'+logo+'<h1>TotalLINK Suite 培训中心</h1><div class="kicker">组合装的装盒时间，又该怎样安排？</div></div>';
+  }
+  stage.innerHTML=(((ch===1&&n<3)||(ch===14&&n>=2))?'':topbar(ch))+(extra||'<h1>'+title+'</h1><div class="canvas">'+content+'</div><div class="note"><span class="tag '+color+'">'+tag+'</span>'+tip+'</div>');
+}
+</script>

@@ -1,0 +1,35 @@
+name: Academy check
+on:
+  pull_request:
+    paths:
+      - "series/TotalLINK Suite 培训中心/**"
+      - ".agents/skills/totallink-academy/**"
+      - ".github/workflows/academy-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "series/TotalLINK Suite 培训中心/**"
+      - ".agents/skills/totallink-academy/**"
+      - ".github/workflows/academy-check.yml"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install check dependencies
+        run: python3 -m pip install --quiet fonttools brotli playwright && python3 -m playwright install --with-deps chromium
+      - name: Static check and unit tests
+        working-directory: .agents/skills/totallink-academy/scripts/academy
+        run: |
+          python3 -B check_academy.py --strict
+          python3 -B test_academy.py
+      - name: UI smoke (no private media)
+        working-directory: .agents/skills/totallink-academy/scripts/academy
+        run: python3 -B ui_smoke.py

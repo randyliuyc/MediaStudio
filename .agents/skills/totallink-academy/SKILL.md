@@ -24,12 +24,19 @@ description: 为 MediaStudio 的 TotalLINK Suite 培训中心策划、制作和�
 - **多模块数据与双环境媒体**：新增产品模块只需新增 `data/<产品代码>.js`（配置 `mediaPath` 与 `mediaVersion`）并在 `index.html` 引入；前端按 `location.protocol === "file:"` 自动切换本机离线目录（`封面.jpg`）与线上相对路径 `media/<产品代码>/<课号>/`（ASCII `cover.jpg`），并保留 `window.ACADEMY_MEDIA_ROOT` 供后续迁 CDN。
 - **线上白名单与缓存刷新**：推送至云服务器只同步带字幕播放版 `<课号>.mp4`、`<课号>.srt` 与 `cover.jpg`（单课约 10 MB），严禁将 `-master.mp4` 与 WAV 分轨推上云主机；替换单课时递增对应 `mediaVersion`（如 `r03` → `r04`），通过 `?v=` 自动刷新长缓存。线上运维口径见[上线与运维说明](../../../series/TotalLINK%20Suite%20培训中心/上线与运维说明.md)。
 
+## 自检、发布核对与重渲染脚本
+
+- **静态自检与单测**：`uv run --with fonttools --with brotli python -B .agents/skills/totallink-academy/scripts/academy/check_academy.py --strict` 与同目录 `test_academy.py`；CI 由 `.github/workflows/academy-check.yml` 在培训中心或本技能变动时运行。覆盖课程数据、资产引用、缩略图、章节时间、岗位路径覆盖、用户页面边界（不外露批次号、审片与内部台账）与字体字形覆盖。
+- **交互冒烟**：`uv run --with playwright python -B .agents/skills/totallink-academy/scripts/academy/ui_smoke.py --shots <截图目录>`，查 1440/1024/390 三档无横向溢出、课程目录无裁切、字体与缩略图加载、倍速/剧场/章节/页签/搜索/已学与内嵌模式；本地媒体可读时加测进度条、章节跳转与播放。页面或 `data/*.js` 改动交付前须跑静态自检与冒烟并附三档结果。
+- **发布前核对**：`python3 -B .agents/skills/totallink-academy/scripts/academy/release_check.py --media-root "<私有媒体库根目录>" --out <清单> --state-out <状态.json>`；`--compare <服务器 sha256sum 清单>` 核对服务器与白名单，`--previous-state <上次状态.json>` 在媒体已变更但未递增 `mediaVersion` 时报错。
+- **课件重渲染工程**：`.agents/skills/totallink-academy/scripts/render/`（ERP-SCH-001 R03 统一模板：统一封面、章节胶囊页眉、悬浮字幕胶囊），输入、步骤、验收参考值与发布口径见其中 `README.md`，入口 `run.sh`。
+
 ## 制作与提交防踩坑检查
 
 - **字体强校验**：无头 Chrome 打开 `file://` 中文路径时本地 OTF 字体可能静默回退；渲染须经本地 HTTP 服务加载字体，并在日志确认 `document.fonts` 已实际加载思源黑体 CN（500/700/900）。
 - **字幕对比度按字幕段中点抽样**：量化脚本测有效字幕对比度须按 SRT 字幕段中点时间戳取样，避免按整片固定比例落到无字幕气口帧产生误报。
 - **叠框偏移联系表目检**：2× 4K 实机画面叠加高亮框或提示气泡后，必须导出全课代表帧联系表人工逐镜目检，确认无偏移和遮挡后再定稿。
-- **静态图资产防被忽略**：`MediaStudio` 根 `.gitignore` 默认忽略 `*.png`，页面新增图片资产（如官方 Logo `assets/totallink-logo.png`）提交前须核对 `git diff --cached --stat`，必要时使用 `git add -f`。
+- **静态图资产防被忽略**：`MediaStudio` 根 `.gitignore` 默认忽略 `*.png`/`*.jpg`（仅 `assets/thumbs/*.jpg` 已加例外）；页面新增图片资产（如官方 Logo `assets/totallink-logo.png`）提交前须核对 `git diff --cached --stat`，必要时使用 `git add -f`。
 
 ## 全屏实操与图解检查
 
