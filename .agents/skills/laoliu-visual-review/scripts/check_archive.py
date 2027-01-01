@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -38,6 +39,53 @@ def hashes(path):
         result[name] = sha
     require(result, f"空清单 {path}")
     return result
+
+
+class LibraryIndex(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.anchors = set()
+        self.images = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.anchors.add(attrs["id"])
+        if tag == "img":
+            self.images.append(attrs.get("src", ""))
+        elif tag == "a":
+            self.links.append(attrs.get("href", ""))
+
+
+def check_library_index(root, names):
+    page = LibraryIndex()
+    page.feed((root/"index.html").read_text(encoding="utf-8"))
+    page.close()
+    require(sorted(page.images) == sorted(names), "定稿缩览与清单不符")
+    require(set(names) <= set(page.links), "缺少原图链接")
+    for link in page.links:
+        if link.startswith("#"):
+            require(link[1:] in page.anchors, f"离线锚点无效 {link}")
+            continue
+        target = (root/link).resolve()
+        require(not Path(link).is_absolute() and target.is_relative_to(root.resolve())
+                and target.is_file(), f"离线链接无效 {link}")
+
+
+def check_characters(root):
+    # Only the digest of the approved manifest is stored in Git.
+    manifest = root/"清单.tsv"
+    require(digest(manifest) == "e12080dac4f870b86dbbc98ff23cbbbafa5344c6d1144d19f5bce9ed3266427d",
+            "V2.0 定稿清单不符")
+    with manifest.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source, delimiter="\t"))
+    for row in rows:
+        image = root/row["文件"]
+        require(image.resolve().is_relative_to(root.resolve())
+                and digest(image) == row["SHA256"], f"原图不符 {image.name}")
+    check_library_index(root, [row["文件"] for row in rows])
+    print(f"人物形象库 V2.0 已核验 {len(rows)} 张原图和离线入口。")
 
 
 def check_text(srt, header):
@@ -111,6 +159,13 @@ def check_docs():
         require("R11 的片头、订单和停工段已经主编抽核，待老刘终审" not in text,
                 f"终审状态过时 {page.name}")
     skill = Path(__file__).resolve().parents[1]
+    character = skill/"references/character.md"
+    require("标准形象库V2.0-定稿/index.html" in character.read_text(), "人物定稿目录缺失")
+    for page in [SERIES/"README.md", PLAN/"先看这里.md", PLAN/"系列总规划.md",
+                 PLAN/"series-visual-v1.md", PLAN/"series-visual-checklist.html", skill/"SKILL.md"]:
+        links = re.findall(r'[("]([^()"\s]*references/character\.md)[)"]', page.read_text())
+        require(links and all((page.parent/name).resolve() == character for name in links),
+                f"人物取图入口错误 {page.name}")
     for page in [skill/"SKILL.md", *sorted((skill/"references").glob("*.md")),
                  R11.parent/"README.md", PORTRAIT/"README.md", R11/"README.md",
                  R11/"制作复盘.md", PLAN/"series-visual-checklist.html"]:
@@ -197,7 +252,10 @@ def check_movies(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--media", type=Path, help="私有库中的序章-R11 目录")
+    parser.add_argument("--characters", type=Path, help="私有库中的标准形象库V2.0-定稿目录")
     args = parser.parse_args()
+    if args.characters:
+        check_characters(args.characters)
     inventory = check_source()
     if args.media:
         check_media(args.media, inventory)
@@ -205,8 +263,8 @@ def main():
         check_media(portrait, hashes(PORTRAIT/"竖屏校验.txt"))
         check_portrait_sources(portrait)
         check_movies(args.media)
-    else:
-        print("仅核仓库。带 --media 才检查私有文件和解码。")
+    elif not args.characters:
+        print("仅核仓库。用 --media 核序章，用 --characters 核人物库。")
 
 
 if __name__ == "__main__":

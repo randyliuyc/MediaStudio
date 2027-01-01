@@ -1,8 +1,9 @@
-"""Regression samples for the prologue, without private audio or video."""
+"""Archive regressions using repository files and synthetic fixtures only."""
 import tempfile
 import unittest
 from pathlib import Path
 
+from check_archive import check_characters, check_library_index
 from check_archive import (PORTRAIT, R11, STEM, check_notes, check_portrait,
                            check_portrait_frames, check_portrait_text, check_text, hashes)
 from check_subtitles import read_srt
@@ -15,6 +16,38 @@ class TestArchive(unittest.TestCase):
         self.fixture = Path(self.tmp.name) / "test.txt"
         self.srt = R11 / "序章·R11.srt"
         self.header = (R11 / "工程/fulltext.hpp").read_text()
+
+    def test_library_links(self):
+        root = self.fixture.parent
+        self.fixture.touch()
+        page = root/"index.html"
+        page.write_text('<a href="test.txt"><img src="test.txt"></a>')
+        check_library_index(root, ["test.txt"])
+        with self.assertRaisesRegex(ValueError, "缩览"):
+            check_library_index(root, ["other.png"])
+        page.write_text('<img src="test.txt">')
+        with self.assertRaisesRegex(ValueError, "原图链接"):
+            check_library_index(root, ["test.txt"])
+
+    def test_library_anchor(self):
+        root = self.fixture.parent
+        (root/"index.html").write_text('<a href="#change">历史对照</a>')
+        with self.assertRaisesRegex(ValueError, "离线锚点"):
+            check_library_index(root, [])
+
+    def test_library_must_open_without_drafts(self):
+        root = self.fixture.parent
+        self.fixture.touch()
+        (root/"index.html").write_text(
+            '<a href="test.txt"><img src="test.txt"></a><a href="../候选/index.html">旧稿</a>')
+        with self.assertRaisesRegex(ValueError, "离线链接"):
+            check_library_index(root, ["test.txt"])
+
+    def test_library_rejects_unapproved_manifest(self):
+        root = self.fixture.parent
+        (root/"清单.tsv").write_text("test")
+        with self.assertRaisesRegex(ValueError, "清单不符"):
+            check_characters(root)
 
     def test_reference(self):
         check_text(self.srt, self.header)
