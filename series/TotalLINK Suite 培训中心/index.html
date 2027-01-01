@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TotalLINK 培训中心</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3679'/%3E%3Cpath d='M7 11h10v3h-3.5v10h-3V14H7v-3zm12 4h3v9h-3v-9z' fill='%23ffffff'/%3E%3Crect x='19' y='9' width='3.2' height='3.2' rx='.6' fill='%23e87d1e'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/academy-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/academy-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="academy.css">
 <script defer src="data/registry.js"></script>
 <script defer src="data/csp.js"></script>
+<script defer src="data/erp.js"></script>
 <script defer src="player.js"></script>
 </head>
 <body>
@@ -44,10 +47,41 @@
       <button id="exit-path" type="button" class="btn-ghost btn-sm">退出路径</button>
     </div>
 
-    <div class="learning">
+    <div id="learning" class="learning">
       <section id="player" class="card player" aria-labelledby="lesson-title">
-        <div class="video-frame">
-          <video id="media" controls playsinline preload="metadata" aria-labelledby="lesson-title"></video>
+        <div id="video-frame" class="video-frame" tabindex="0" role="region" aria-label="视频播放器">
+          <video id="media" playsinline preload="metadata" aria-labelledby="lesson-title"></video>
+          <button id="big-play" type="button" class="big-play" aria-label="播放本课视频">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+          </button>
+          <div id="vctrl" class="vctrl">
+            <div class="vctrl-progress">
+              <div class="vctrl-track">
+                <div id="vctrl-buffer" class="vctrl-buffer"></div>
+                <div id="vctrl-fill" class="vctrl-fill"></div>
+              </div>
+              <div id="vctrl-ticks" class="vctrl-ticks" aria-hidden="true"></div>
+              <input id="vctrl-seek" class="vctrl-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度">
+            </div>
+            <div class="vctrl-row">
+              <button id="vctrl-play" type="button" class="vctrl-btn" aria-label="播放"></button>
+              <span class="vctrl-time"><span id="vctrl-cur">0:00</span> / <span id="vctrl-dur">0:00</span></span>
+              <button id="vctrl-mute" type="button" class="vctrl-btn" aria-label="静音" aria-pressed="false"></button>
+              <span class="vctrl-spacer"></span>
+              <label class="vctrl-speed">
+                <span class="sr-only">播放倍速</span>
+                <select id="vctrl-speed" aria-label="播放倍速">
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2.0×</option>
+                </select>
+              </label>
+              <button id="vctrl-theater" type="button" class="vctrl-btn vctrl-theater" aria-label="剧场模式" aria-pressed="false"></button>
+              <button id="vctrl-fullscreen" type="button" class="vctrl-btn" aria-label="全屏"></button>
+            </div>
+          </div>
         </div>
         <div class="lesson-info">
           <div class="lesson-top">

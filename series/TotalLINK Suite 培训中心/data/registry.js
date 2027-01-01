@@ -15,6 +15,12 @@
     products: [],
     paths: [
       {
+        id: "production",
+        audience: "生产计划与车间管理",
+        role: "计划员、生产主管、厂长",
+        lessons: ["ERP-SCH-001"]
+      },
+      {
         id: "presales",
         audience: "售前顾问与客户决策层",
         role: "产品推广与快速了解",
@@ -24,6 +30,7 @@
         id: "user",
         audience: "普通用户",
         role: "客户联系人",
+        recommended: true,
         lessons: ["CSP-OVW-001", "CSP-TKT-001", "CSP-TKT-002", "CSP-TKT-004", "CSP-TKT-007"]
       },
       {
